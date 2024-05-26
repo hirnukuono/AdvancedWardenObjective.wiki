@@ -126,14 +126,14 @@ SetLevelFailWhenAnyPlayerDowned
 KillAllPlayers
 ```json
 {
-	"Type": 10013, // "KillAllPlayers"
+  "Type": 10013, // "KillAllPlayers"
 }
 ```
 \
 KillPlayersInZone
 ```json
 {
-	"Type": 10014, // "KillPlayersInZone"
+  "Type": 10014, // "KillPlayersInZone"
   "Layer": 0,
   "DimensionIndex": 0,
   "LocalIndex": 0
@@ -148,27 +148,27 @@ SolveSingleObjectiveItem
 SetLightDataInZone
 ```json
 {
-	"Type": 10016, // "SetLightDataInZone"
-	"Layer": 0,
-	"DimensionIndex": 0,
-	"LocalIndex": 4,
-	"SetZoneLight": {
-		"Type": "SetZoneLightData", // RevertToOriginal, SetZoneLightData
-		"LightDataID": 20,
-		"TransitionDuration": 1.0,
-		"Seed": 0 
+  "Type": 10016, // "SetLightDataInZone"
+  "Layer": 0,
+  "DimensionIndex": 0,
+  "LocalIndex": 4,
+  "SetZoneLight": {
+    "Type": "SetZoneLightData", // RevertToOriginal, SetZoneLightData
+    "LightDataID": 20,
+    "TransitionDuration": 1.0,
+    "Seed": 0 
     // 0 means it's random each time event has triggered
-	}
+  }
 }
 ```
 \
 AlertEnemiesInZone
 ```json
 {
-	"Type": 10017, // "AlertEnemiesInZone"
-	"Layer": 0,
-	"DimensionIndex": 0,
-	"LocalIndex": 0,
+  "Type": 10017, // "AlertEnemiesInZone"
+  "Layer": 0,
+  "DimensionIndex": 0,
+  "LocalIndex": 0,
   "Enabled": true // use weakdoor wakeup mechanism
 }
 ```
@@ -176,78 +176,78 @@ AlertEnemiesInZone
 CleanupEnemiesInZone
 ```json
 {
-	"Type": 10018, // "CleanupEnemiesInZone"
-	"Layer": 0,
-	"DimensionIndex": 0,
-	"LocalIndex": 0,
-	"CleanupEnemies": {
-		"Type": "Despawn", // Despawn, Kill
-		"IncludeHibernate": true,
-		"IncludeAggressive": true,
-		"IncludeScout": true,
-		"ExcludeEnemyID": [ 0 ]
-	}
+  "Type": 10018, // "CleanupEnemiesInZone"
+  "Layer": 0,
+  "DimensionIndex": 0,
+  "LocalIndex": 0,
+  "CleanupEnemies": {
+    "Type": "Despawn", // Despawn, Kill
+    "IncludeHibernate": true,
+    "IncludeAggressive": true,
+    "IncludeScout": true,
+    "ExcludeEnemyID": [ 0 ]
+  }
 }
 ```
 \
 SpawnHibernateInZone
 ```json
 {
-	"Type": 10019, // "SpawnHibernateInZone"
-	"Layer": 0,
-	"DimensionIndex": 0,
-	"LocalIndex": 0,
-	"SpawnHibernates": {
-		"AreaIndex": -1, // -1 means random area
-		"EnemyID": 0,
-		"Count": 1,
-		// Position and Rotation is used when Count is 1
-		"Position": {
-			"x": 0.0,
-			"y": 0.0,
-			"z": 32.0
-		},
-		"Rotation": {
-			"x": 0.0,
-			"y": 90.0,
-			"z": 0.0
-		}
-	}
+  "Type": 10019, // "SpawnHibernateInZone"
+  "Layer": 0,
+  "DimensionIndex": 0,
+  "LocalIndex": 0,
+  "SpawnHibernates": {
+    "AreaIndex": -1, // -1 means random area
+    "EnemyID": 0,
+    "Count": 1,
+    // Position and Rotation is used when Count is 1
+    "Position": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 32.0
+    },
+    "Rotation": {
+      "x": 0.0,
+      "y": 90.0,
+      "z": 0.0
+    }
+  }
 }
 ```
 \
 SpawnScoutInZone
 ```json
 {
-	"Type": 10020, // "SpawnScoutInZone"
-	"Layer": 0,
-	"DimensionIndex": 0,
-	"LocalIndex": 0,
-	"SpawnScouts": {
-		"GroupType": 3,
-		"Difficulty": 4,
-		"AreaIndex": -1, 
+  "Type": 10020, // "SpawnScoutInZone"
+  "Layer": 0,
+  "DimensionIndex": 0,
+  "LocalIndex": 0,
+  "SpawnScouts": {
+    "GroupType": 3,
+    "Difficulty": 4,
+    "AreaIndex": -1, 
     "Count": 1
-	}
+  }
 }
 ```
 \
 SaveCheckpoint
 ```json
 {
-	"Type": 10021, // "SaveCheckpoint"
+  "Type": 10021, // "SaveCheckpoint"
 }
 ```
 \
 MoveExtractionWorldPosition
 ```json
 {
-	"Type": 10021, // "MoveExtractionWorldPosition"
-	"Position": {
-		"x": 0.0,
-		"y": 0.939,
-		"z": 248.54
-	}
+  "Type": 10021, // "MoveExtractionWorldPosition"
+  "Position": {
+    "x": 0.0,
+    "y": 0.939,
+    "z": 248.54
+  }
 }
 ```
 \
@@ -256,8 +256,8 @@ SetBlackoutEnabled
 // Does not change the light state, but only make things inacessible
 // Includes: Terminal, WeakDoor Button, Hacking Lock, HSUActivator, LabDisplay
 {
-	"Type": "SetBlackoutEnabled",
-	"Enabled": true
+  "Type": "SetBlackoutEnabled",
+  "Enabled": true
 }
 ```
 \
@@ -265,37 +265,37 @@ SetBlackoutEnabled
 AddTerminalCommand
 ```json
 {
- "Type": 10024, // or "AddTerminalCommand"
- "LocalIndex": 0,
- "Dimension": 0,
- "Layer": 0,
- "AddTerminalCommand": {
-   "TerminalIndex": 0, // first terminal in zone
-   "CommandNumber": 6, // custom command number
-   "Command": "UNIQUECOMMAND6",
-   "CommandDesc": "Command defined with AWO 10024 AddTerminalCommand", // not using TextDB localization so give it a "string" not an Id. sorry.
-   "PostCommandOutputs": [
-     {
-       "LineType": 0,
-       "Output": "Line 1 of output",
-       "Time": 0.0
-     },
-     {
-       "LineType": 0,
-       "Output": "Line 2 of output",
-       "Time": 3.0
-     }
-   ],
-   "CommandEvents": [
-     {
-       "Type": 0,
-       "LocalIndex": 0,
-       "Layer": 0,
-       "WardenIntel": "IT WORKS :D"
-     }
-   ],
-   "SpecialCommandRule": 0
- }
+"Type": 10024, // or "AddTerminalCommand"
+"LocalIndex": 0,
+"Dimension": 0,
+"Layer": 0,
+"AddTerminalCommand": {
+  "TerminalIndex": 0, // first terminal in zone
+  "CommandNumber": 6, // custom command number
+  "Command": "UNIQUECOMMAND6",
+  "CommandDesc": "Command defined with AWO 10024 AddTerminalCommand", // not using TextDB localization so give it a "string" not an Id. sorry.
+  "PostCommandOutputs": [
+    {
+      "LineType": 0,
+      "Output": "Line 1 of output",
+      "Time": 0.0
+    },
+    {
+      "LineType": 0,
+      "Output": "Line 2 of output",
+      "Time": 3.0
+    }
+  ],
+  "CommandEvents": [
+    {
+      "Type": 0,
+      "LocalIndex": 0,
+      "Layer": 0,
+      "WardenIntel": "IT WORKS :D"
+    }
+  ],
+  "SpecialCommandRule": 0
+}
 }
 ```
 \
@@ -303,33 +303,33 @@ HideTerminalCommand
 ```json
 // This time around, you can use commandnumber x = 1-2147483647, and uniquecommandX will be hidden. OR, you can define CommandEnum other than 0, then only that command is hidden.
 {
- "Type": 10025, // or "HideTerminalCommand"
- "LocalIndex": 0,
- "Dimension": 0,
- "Layer": 0,
- "WardenIntel": "Command has been hidden",
- "HideTerminalCommand": {
-   "TerminalIndex": 0, // first terminal in zone
-   "CommandNumber": 6, // custom command number
-   "CommandEnum": 22, // <- ReactorStartup command 
-   "DeleteCommand": true
- }
+"Type": 10025, // or "HideTerminalCommand"
+"LocalIndex": 0,
+"Dimension": 0,
+"Layer": 0,
+"WardenIntel": "Command has been hidden",
+"HideTerminalCommand": {
+  "TerminalIndex": 0, // first terminal in zone
+  "CommandNumber": 6, // custom command number
+  "CommandEnum": 22, // <- ReactorStartup command 
+  "DeleteCommand": true
+}
 }
 ```
 \
 UnhideTerminalCommand
 ```json
 {
- "Type": 10026, // or "UnhideTerminalCommand"
- "LocalIndex": 0,
- "Dimension": 0,
- "Layer": 0,
- "WardenIntel": "Command is visible",
- "UnhideTerminalCommand": {
-   "TerminalIndex": 0, // first terminal in zone
-   "CommandNumber": 6, // custom command number
-   "CommandEnum": 22 // <- ReactorStartup command
- }
+"Type": 10026, // or "UnhideTerminalCommand"
+"LocalIndex": 0,
+"Dimension": 0,
+"Layer": 0,
+"WardenIntel": "Command is visible",
+"UnhideTerminalCommand": {
+  "TerminalIndex": 0, // first terminal in zone
+  "CommandNumber": 6, // custom command number
+  "CommandEnum": 22 // <- ReactorStartup command
+}
 }
 ```
 \
