@@ -1,2 +1,464 @@
-Welcome to the AdvancedWardenObjective wiki!
-placeholder, come back later yeah?
+# Advanced Warden Objective
+__Flowaria__\
+__Hirnukuno, Amorously__
+
+## List of AWO Events
+CloseSecurityDoor
+```json
+{
+  "Type": 10000, // or "CloseSecurityDoor"
+  "Layer": 0,
+  "DimensionIndex": 0,
+  "LocalIndex": 0,
+  "CleanUpEnemiesBehind": true
+}
+```
+\
+LockSecurityDoor
+```json
+{
+  "Type": 10001, // "LockSecurityDoor"
+  "Layer": 0,
+  "DimensionIndex": 0,
+  "LocalIndex": 0
+}
+```
+\
+SetDoorInteraction
+```
+  - unused?
+```
+\
+TriggerSecurityDoorAlarm
+```json
+{
+  "Type": 10003, // "TriggerSecurityDoorAlarm"
+  "Layer": 0,
+  "DimensionIndex": 0,
+  "LocalIndex": 0
+}
+```
+\
+SolveSecurityDoorAlarm
+```json
+// Can only solve "displayed" door alarm rn, not active CP
+{
+  "Type": 10004, // "TriggerSecurityDoorAlarm"
+  "Layer": 0,
+  "DimensionIndex": 0,
+  "LocalIndex": 0
+}
+```
+\
+StartReactor
+```json
+{
+  "Type": 10005, //"StartReactor"
+  "Layer": 0
+}
+```
+\
+ModifyReactorWaveState
+```json
+{
+  "Type": 10006, // "ModifyReactorWaveState"
+  "Layer": 0,
+  "Reactor": {
+    "State": "Intro", // Intro, Wave, Verify
+    "Wave": 1, // New Wave Index, Start from 1
+    "Progress": 0.0 // New Wave Progress, 0.0 ~ 1.0
+  }
+}
+```
+\
+ForceCompleteReactor
+```json
+{
+  "Type": 10007, // "ForceCompleteReactor"
+  "Layer": 0
+}
+```
+\
+ForceCompleteLevel
+```json
+// vanilla type 27 should also be sufficient
+{
+  "Type": 10008, // "ForceCompleteLevel"
+}
+```
+\
+ForceFailLevel
+```json
+{
+  "Type": 10009, // "ForceFailLevel"
+}
+```
+\
+Countdown
+```json
+{
+  "Type": 10010, // "Countdown"
+  "Countdown": {
+    "Duration": 60.0,
+    "TimerText": "Time Until Ends:", // Also can use TextDataBlock ID
+    "TimerColor": "red"
+  }
+}
+```
+\
+SetLevelFailCheckEnabled
+```json
+{
+  "Type": 10011, // "SetLevelFailCheckEnabled"
+  "Enabled": true
+  // If Enabled is false, level does not end even if all players are downed
+}
+```
+\
+SetLevelFailWhenAnyPlayerDowned
+```json
+{
+  "Type": 10012, // "SetLevelFailWhenAnyPlayerDowned"
+  "Enabled": true
+}
+```
+\
+KillAllPlayers
+```json
+{
+	"Type": 10013, // "KillAllPlayers"
+}
+```
+\
+KillPlayersInZone
+```json
+{
+	"Type": 10014, // "KillPlayersInZone"
+  "Layer": 0,
+  "DimensionIndex": 0,
+  "LocalIndex": 0
+}
+```
+\
+SolveSingleObjectiveItem
+```
+  - deprecate? just use vanilla type 12
+```
+\
+SetLightDataInZone
+```json
+{
+	"Type": 10016, // "SetLightDataInZone"
+	"Layer": 0,
+	"DimensionIndex": 0,
+	"LocalIndex": 4,
+	"SetZoneLight": {
+		"Type": "SetZoneLightData", // RevertToOriginal, SetZoneLightData
+		"LightDataID": 20,
+		"TransitionDuration": 1.0,
+		"Seed": 0 
+    // 0 means it's random each time event has triggered
+	}
+}
+```
+\
+AlertEnemiesInZone
+```json
+{
+	"Type": 10017, // "AlertEnemiesInZone"
+	"Layer": 0,
+	"DimensionIndex": 0,
+	"LocalIndex": 0,
+  "Enabled": true // use weakdoor wakeup mechanism
+}
+```
+\
+CleanupEnemiesInZone
+```json
+{
+	"Type": 10018, // "CleanupEnemiesInZone"
+	"Layer": 0,
+	"DimensionIndex": 0,
+	"LocalIndex": 0,
+	"CleanupEnemies": {
+		"Type": "Despawn", // Despawn, Kill
+		"IncludeHibernate": true,
+		"IncludeAggressive": true,
+		"IncludeScout": true,
+		"ExcludeEnemyID": [ 0 ]
+	}
+}
+```
+\
+SpawnHibernateInZone
+```json
+{
+	"Type": 10019, // "SpawnHibernateInZone"
+	"Layer": 0,
+	"DimensionIndex": 0,
+	"LocalIndex": 0,
+	"SpawnHibernates": {
+		"AreaIndex": -1, // -1 means random area
+		"EnemyID": 0,
+		"Count": 1,
+		// Position and Rotation is used when Count is 1
+		"Position": {
+			"x": 0.0,
+			"y": 0.0,
+			"z": 32.0
+		},
+		"Rotation": {
+			"x": 0.0,
+			"y": 90.0,
+			"z": 0.0
+		}
+	}
+}
+```
+\
+SpawnScoutInZone
+```json
+{
+	"Type": 10020, // "SpawnScoutInZone"
+	"Layer": 0,
+	"DimensionIndex": 0,
+	"LocalIndex": 0,
+	"SpawnScouts": {
+		"GroupType": 3,
+		"Difficulty": 4,
+		"AreaIndex": -1, 
+    "Count": 1
+	}
+}
+```
+\
+SaveCheckpoint
+```json
+{
+	"Type": 10021, // "SaveCheckpoint"
+}
+```
+\
+MoveExtractionWorldPosition
+```json
+{
+	"Type": 10021, // "MoveExtractionWorldPosition"
+	"Position": {
+		"x": 0.0,
+		"y": 0.939,
+		"z": 248.54
+	}
+}
+```
+\
+SetBlackoutEnabled
+```json
+// Does not change the light state, but only make things inacessible
+// Includes: Terminal, WeakDoor Button, Hacking Lock, HSUActivator, LabDisplay
+{
+	"Type": "SetBlackoutEnabled",
+	"Enabled": true
+}
+```
+\
+## Hirnu's Events
+AddTerminalCommand
+```json
+{
+ "Type": 10024, // or "AddTerminalCommand"
+ "LocalIndex": 0,
+ "Dimension": 0,
+ "Layer": 0,
+ "AddTerminalCommand": {
+   "TerminalIndex": 0, // first terminal in zone
+   "CommandNumber": 6, // custom command number
+   "Command": "UNIQUECOMMAND6",
+   "CommandDesc": "Command defined with AWO 10024 AddTerminalCommand", // not using TextDB localization so give it a "string" not an Id. sorry.
+   "PostCommandOutputs": [
+     {
+       "LineType": 0,
+       "Output": "Line 1 of output",
+       "Time": 0.0
+     },
+     {
+       "LineType": 0,
+       "Output": "Line 2 of output",
+       "Time": 3.0
+     }
+   ],
+   "CommandEvents": [
+     {
+       "Type": 0,
+       "LocalIndex": 0,
+       "Layer": 0,
+       "WardenIntel": "IT WORKS :D"
+     }
+   ],
+   "SpecialCommandRule": 0
+ }
+}
+```
+\
+HideTerminalCommand
+```json
+// This time around, you can use commandnumber x = 1-2147483647, and uniquecommandX will be hidden. OR, you can define CommandEnum other than 0, then only that command is hidden.
+{
+ "Type": 10025, // or "HideTerminalCommand"
+ "LocalIndex": 0,
+ "Dimension": 0,
+ "Layer": 0,
+ "WardenIntel": "Command has been hidden",
+ "HideTerminalCommand": {
+   "TerminalIndex": 0, // first terminal in zone
+   "CommandNumber": 6, // custom command number
+   "CommandEnum": 22, // <- ReactorStartup command 
+   "DeleteCommand": true
+ }
+}
+```
+\
+UnhideTerminalCommand
+```json
+{
+ "Type": 10026, // or "UnhideTerminalCommand"
+ "LocalIndex": 0,
+ "Dimension": 0,
+ "Layer": 0,
+ "WardenIntel": "Command is visible",
+ "UnhideTerminalCommand": {
+   "TerminalIndex": 0, // first terminal in zone
+   "CommandNumber": 6, // custom command number
+   "CommandEnum": 22 // <- ReactorStartup command
+ }
+}
+```
+\
+AddChainPuzzleToSecurityDoor 
+```json
+{
+  "Type": 10027, // "AddChainPuzzleToSecurityDoor",
+  "Layer": 0,
+  "DimensionIndex": 0,
+  "LocalIndex": 1,
+  "WardenIntel": "door is rigged noob",
+  "ChainPuzzle": 139
+}
+```
+\
+## Amor's Events
+NestedEvent
+```json
+// Useful for multi-conditioned events, or checking a condition after a delay
+// Recommend not nesting events more than 2 or 3 times
+{
+  "Type": 20000, // "NestedEvent" 
+  "NestedEvent": {
+    "EventsToActivate": [] // list of events
+  }
+}
+```
+\
+StartEventLoop
+```json
+{
+  "Type": 20001, // "StartEventLoop"
+  "StartEventLoop": {
+    "LoopIndex": 0,
+    "LoopDelay": 1.0, // time between loops. can't be less than 1.0 second
+    "LoopCount": -1, // amount of loops. -1 = infinite but will stop after 20,000
+    "EventsToActivate": []
+  }
+}
+```
+\
+StopEventLoop
+```json
+{
+  "Type": 20002, // "StopEventLoop"
+  "Count": 0 // stop specified index. -1 stops all event loops
+}
+```
+\
+TeleportPlayer
+```json
+{
+  "Type": 20003, // "TeleportPlayer"
+  "DimensionIndex": 0, // REQUIRED! if using multiple dims, you must have multiple events
+  "Duration": 0.0,
+  "TeleportPlayer": {
+    "PlayerFilter": [], // list of players to TP. accepted values: [0, 1, 2, 3]
+    "PlayWarpAnimation": true, 
+    "FlashTeleport": false, // TP players back to their original positions
+    "WarpSentries": true, 
+    "WarpBigPickups": true, 
+    /* will warp BPUs if they are dropped on ground, and # of players teleporting = lobby size. randomly pickS a player to send each BPU to. won't warp anything if FlashTeleport is true. */
+    "SendBPUsToHost": false, // send all BPUs to host, instead
+    "Player0Position": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "Player0LookDir": 0, // 0 forward, 1 left, 2 right, 3 backward, 4 retain current look direction
+    "Player1Position": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "Player1LookDir": 0,
+    "Player2Position": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "Player2LookDir": 0,
+    "Player3Position": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "Player3LookDir": 0
+  }
+}
+```
+\
+InfectPlayer
+```json
+{
+  "Type": 20004, // "InfectPlayer"
+  "LocalIndex": 0,
+  "Duration": 0.0,
+  "InfectPlayer": {
+    "PlayerFilter": [0, 1, 2, 3], 
+    "InfectionAmount": 0.0,
+    // value between 0-100. internally divided by 100. adds to current infection level (for now)
+    "InfectOverTime": false, 
+    "UseZone": false
+  }
+}
+```
+DamagePlayer
+```json
+{
+  "Type": 20005, // "DamagePlayer"
+  "LocalIndex": 0,
+  "Duration": 0.0,
+  "DamagePlayer": {
+    "PlayerFilter": [0, 1, 2, 3],
+    "DamageAmount": 0.0, 
+    // value between 0-100. internally divided by 4. you can kill players with this
+    "DamageOverTime": false, 
+    "UseZone": false
+  }
+}
+```
+\
+RevivePlayer
+```json
+{
+  "Type": 20007, // "RevivePlayer"
+  "RevivePlayer": {
+    "PlayerFilter": [0, 1, 2, 3] 
+    // default, so optional if you want to only revive certain players, for some reason…
+  }
+}
+```
