@@ -142,7 +142,7 @@ KillPlayersInZone
 \
 SolveSingleObjectiveItem
 ```
-  - should deprecate? just use vanilla type 12
+  - I'm not really sure? use vanilla type 12
 ```
 \
 SetLightDataInZone
@@ -242,7 +242,7 @@ SaveCheckpoint
 MoveExtractionWorldPosition
 ```
 {
-  "Type": 10021, // "MoveExtractionWorldPosition"
+  "Type": 10022, // "MoveExtractionWorldPosition"
   "Position": {
     "x": 0.0,
     "y": 0.939,
@@ -256,11 +256,11 @@ SetBlackoutEnabled
 // Does not change the light state, only makes things inaccessible
 // Includes: Terminal, WeakDoor Button, Hacking Lock, HSUActivator, LabDisplay
 {
-  "Type": "SetBlackoutEnabled",
+  "Type": 10023, // "SetBlackoutEnabled"
   "Enabled": true
 }
 ```
-\
+
 ## Hirnu's Events
 AddTerminalCommand
 ```
@@ -393,7 +393,7 @@ TeleportPlayer
     "WarpSentries": true, 
     "WarpBigPickups": true, 
     /* will warp BPUs if they are dropped on ground, and # of players teleporting = lobby size. 
-    randomly pickS a player to send each BPU to. won't warp anything if FlashTeleport is true. */
+    randomly picks a player to send each BPU to. won't warp anything if FlashTeleport is true. */
     "SendBPUsToHost": false, // send all BPUs to host, instead
     "Player0Position": {
       "x": 0,
@@ -457,7 +457,7 @@ DamagePlayer
 RevivePlayer
 ```
 {
-  "Type": 20007, // "RevivePlayer"
+  "Type": 20006, // "RevivePlayer"
   "RevivePlayer": {
     "PlayerFilter": [0, 1, 2, 3] 
     // default, so optional if you want to only revive certain players, for some reason…
