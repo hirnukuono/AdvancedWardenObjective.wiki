@@ -4,7 +4,7 @@ __Hirnukuno, Amorously__
 
 ## List of AWO Events
 CloseSecurityDoor
-```json
+```
 {
   "Type": 10000, // or "CloseSecurityDoor"
   "Layer": 0,
@@ -15,7 +15,7 @@ CloseSecurityDoor
 ```
 \
 LockSecurityDoor
-```json
+```
 {
   "Type": 10001, // "LockSecurityDoor"
   "Layer": 0,
@@ -30,7 +30,7 @@ SetDoorInteraction
 ```
 \
 TriggerSecurityDoorAlarm
-```json
+```
 {
   "Type": 10003, // "TriggerSecurityDoorAlarm"
   "Layer": 0,
@@ -40,7 +40,7 @@ TriggerSecurityDoorAlarm
 ```
 \
 SolveSecurityDoorAlarm
-```json
+```
 // Can only solve "displayed" door alarm rn, not active CP
 {
   "Type": 10004, // "TriggerSecurityDoorAlarm"
@@ -51,7 +51,7 @@ SolveSecurityDoorAlarm
 ```
 \
 StartReactor
-```json
+```
 {
   "Type": 10005, //"StartReactor"
   "Layer": 0
@@ -59,7 +59,7 @@ StartReactor
 ```
 \
 ModifyReactorWaveState
-```json
+```
 {
   "Type": 10006, // "ModifyReactorWaveState"
   "Layer": 0,
@@ -72,7 +72,7 @@ ModifyReactorWaveState
 ```
 \
 ForceCompleteReactor
-```json
+```
 {
   "Type": 10007, // "ForceCompleteReactor"
   "Layer": 0
@@ -80,22 +80,22 @@ ForceCompleteReactor
 ```
 \
 ForceCompleteLevel
-```json
-// vanilla type 27 should also be sufficient
+```
+// Vanilla type 27 should also be sufficient
 {
   "Type": 10008, // "ForceCompleteLevel"
 }
 ```
 \
 ForceFailLevel
-```json
+```
 {
   "Type": 10009, // "ForceFailLevel"
 }
 ```
 \
 Countdown
-```json
+```
 {
   "Type": 10010, // "Countdown"
   "Countdown": {
@@ -107,7 +107,7 @@ Countdown
 ```
 \
 SetLevelFailCheckEnabled
-```json
+```
 {
   "Type": 10011, // "SetLevelFailCheckEnabled"
   "Enabled": true
@@ -116,7 +116,7 @@ SetLevelFailCheckEnabled
 ```
 \
 SetLevelFailWhenAnyPlayerDowned
-```json
+```
 {
   "Type": 10012, // "SetLevelFailWhenAnyPlayerDowned"
   "Enabled": true
@@ -124,14 +124,14 @@ SetLevelFailWhenAnyPlayerDowned
 ```
 \
 KillAllPlayers
-```json
+```
 {
   "Type": 10013, // "KillAllPlayers"
 }
 ```
 \
 KillPlayersInZone
-```json
+```
 {
   "Type": 10014, // "KillPlayersInZone"
   "Layer": 0,
@@ -142,11 +142,11 @@ KillPlayersInZone
 \
 SolveSingleObjectiveItem
 ```
-  - deprecate? just use vanilla type 12
+  - should deprecate? just use vanilla type 12
 ```
 \
 SetLightDataInZone
-```json
+```
 {
   "Type": 10016, // "SetLightDataInZone"
   "Layer": 0,
@@ -163,7 +163,7 @@ SetLightDataInZone
 ```
 \
 AlertEnemiesInZone
-```json
+```
 {
   "Type": 10017, // "AlertEnemiesInZone"
   "Layer": 0,
@@ -174,7 +174,7 @@ AlertEnemiesInZone
 ```
 \
 CleanupEnemiesInZone
-```json
+```
 {
   "Type": 10018, // "CleanupEnemiesInZone"
   "Layer": 0,
@@ -191,7 +191,7 @@ CleanupEnemiesInZone
 ```
 \
 SpawnHibernateInZone
-```json
+```
 {
   "Type": 10019, // "SpawnHibernateInZone"
   "Layer": 0,
@@ -217,7 +217,7 @@ SpawnHibernateInZone
 ```
 \
 SpawnScoutInZone
-```json
+```
 {
   "Type": 10020, // "SpawnScoutInZone"
   "Layer": 0,
@@ -233,14 +233,14 @@ SpawnScoutInZone
 ```
 \
 SaveCheckpoint
-```json
+```
 {
   "Type": 10021, // "SaveCheckpoint"
 }
 ```
 \
 MoveExtractionWorldPosition
-```json
+```
 {
   "Type": 10021, // "MoveExtractionWorldPosition"
   "Position": {
@@ -252,8 +252,8 @@ MoveExtractionWorldPosition
 ```
 \
 SetBlackoutEnabled
-```json
-// Does not change the light state, but only make things inacessible
+```
+// Does not change the light state, only makes things inaccessible
 // Includes: Terminal, WeakDoor Button, Hacking Lock, HSUActivator, LabDisplay
 {
   "Type": "SetBlackoutEnabled",
@@ -263,7 +263,7 @@ SetBlackoutEnabled
 \
 ## Hirnu's Events
 AddTerminalCommand
-```json
+```
 {
 "Type": 10024, // or "AddTerminalCommand"
 "LocalIndex": 0,
@@ -300,8 +300,9 @@ AddTerminalCommand
 ```
 \
 HideTerminalCommand
-```json
-// This time around, you can use commandnumber x = 1-2147483647, and uniquecommandX will be hidden. OR, you can define CommandEnum other than 0, then only that command is hidden.
+```
+// This time around, you can use commandnumber x = 1-2147483647, and uniquecommandX will be hidden. 
+// OR, you can define CommandEnum other than 0. Then that command is hidden.
 {
 "Type": 10025, // or "HideTerminalCommand"
 "LocalIndex": 0,
@@ -318,7 +319,7 @@ HideTerminalCommand
 ```
 \
 UnhideTerminalCommand
-```json
+```
 {
 "Type": 10026, // or "UnhideTerminalCommand"
 "LocalIndex": 0,
@@ -334,7 +335,7 @@ UnhideTerminalCommand
 ```
 \
 AddChainPuzzleToSecurityDoor 
-```json
+```
 {
   "Type": 10027, // "AddChainPuzzleToSecurityDoor",
   "Layer": 0,
@@ -347,7 +348,7 @@ AddChainPuzzleToSecurityDoor
 \
 ## Amor's Events
 NestedEvent
-```json
+```
 // Useful for multi-conditioned events, or checking a condition after a delay
 // Recommend not nesting events more than 2 or 3 times
 {
@@ -359,7 +360,7 @@ NestedEvent
 ```
 \
 StartEventLoop
-```json
+```
 {
   "Type": 20001, // "StartEventLoop"
   "StartEventLoop": {
@@ -372,7 +373,7 @@ StartEventLoop
 ```
 \
 StopEventLoop
-```json
+```
 {
   "Type": 20002, // "StopEventLoop"
   "Count": 0 // stop specified index. -1 stops all event loops
@@ -380,7 +381,7 @@ StopEventLoop
 ```
 \
 TeleportPlayer
-```json
+```
 {
   "Type": 20003, // "TeleportPlayer"
   "DimensionIndex": 0, // REQUIRED! if using multiple dims, you must have multiple events
@@ -391,7 +392,8 @@ TeleportPlayer
     "FlashTeleport": false, // TP players back to their original positions
     "WarpSentries": true, 
     "WarpBigPickups": true, 
-    /* will warp BPUs if they are dropped on ground, and # of players teleporting = lobby size. randomly pickS a player to send each BPU to. won't warp anything if FlashTeleport is true. */
+    /* will warp BPUs if they are dropped on ground, and # of players teleporting = lobby size. 
+    randomly pickS a player to send each BPU to. won't warp anything if FlashTeleport is true. */
     "SendBPUsToHost": false, // send all BPUs to host, instead
     "Player0Position": {
       "x": 0,
@@ -422,7 +424,7 @@ TeleportPlayer
 ```
 \
 InfectPlayer
-```json
+```
 {
   "Type": 20004, // "InfectPlayer"
   "LocalIndex": 0,
@@ -437,7 +439,7 @@ InfectPlayer
 }
 ```
 DamagePlayer
-```json
+```
 {
   "Type": 20005, // "DamagePlayer"
   "LocalIndex": 0,
@@ -453,12 +455,20 @@ DamagePlayer
 ```
 \
 RevivePlayer
-```json
+```
 {
   "Type": 20007, // "RevivePlayer"
   "RevivePlayer": {
     "PlayerFilter": [0, 1, 2, 3] 
     // default, so optional if you want to only revive certain players, for some reason…
   }
+}
+```
+\
+AdjustAWOTimer
+```
+{
+  "Type": 20007, // "AdjustAWOTimer"
+  "Duration": 0.0 // can be positive or negative
 }
 ```
