@@ -185,7 +185,8 @@ CleanupEnemiesInZone
     "IncludeHibernate": true,
     "IncludeAggressive": true,
     "IncludeScout": true,
-    "ExcludeEnemyID": [ 0 ]
+    "ExcludeEnemyID": [ 0 ],
+    "IncludeOnlyID": [ 0 ]
   }
 }
 ```
@@ -345,7 +346,7 @@ AddChainPuzzleToSecurityDoor
   "ChainPuzzle": 139
 }
 ```
-\
+
 ## Amor's Events
 NestedEvent
 ```
