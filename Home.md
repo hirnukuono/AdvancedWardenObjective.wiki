@@ -275,7 +275,7 @@ AddTerminalCommand
   "TerminalIndex": 0, // first terminal in zone
   "CommandNumber": 6, // custom command number
   "Command": "UNIQUECOMMAND6",
-  "CommandDesc": "Command defined with AWO 10024 AddTerminalCommand", // not using TextDB localization so give it a "string" not an Id. sorry.
+  "CommandDesc": "Command defined with AWO 10024 AddTerminalCommand",
   "PostCommandOutputs": [
     {
       "LineType": 0,
@@ -479,7 +479,7 @@ AdjustAWOTimer
   "Type": 20007,
   "AdjustTimer": {
     "Duration": 0.0,
-    "Speed": 1.0,
+    "Speed": 0.0,
     "UpdateText": true, // Note you must include both CustomText and TimerColor
     "CustomText": "[COUNTUP]°C / [CMAX] ~~ Cooling...",
     "TimerColor": "white"
@@ -492,7 +492,7 @@ Countup
 {
   "Type": 20008, // "Countup"
   "Countup": {
-    "Duration": 3599.0, // Optional: can put outside of Countup
+    "Duration": 3000.0, // (Optional) can put outside of Countup, like Countdown/AdjustTimer
     "StartValue": -100.0,
     "Speed": 10.0,
     "TimerText": "<u>Reactor Core Status</u>", // Accepts TextDB
@@ -509,7 +509,7 @@ ForceCompleteChainPuzzle
 {
   "Type": 20009, // "ForceCompleteChainPuzzle"
   "ChainPuzzle": 249,
-  "Count": 2 // Complete X number of scans
+  "Count": 0 // Complete X number of scans, if not 0
 }
 ```
 \
