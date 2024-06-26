@@ -1,6 +1,7 @@
 # Advanced Warden Objective
 __Flowaria__\
-__Hirnukuno, Amorously__
+__Hirnukuno__\
+__Amorously__
 
 ## List of AWO Events
 CloseSecurityDoor
@@ -473,3 +474,54 @@ AdjustAWOTimer
   "Duration": 0.0 // can be positive or negative
 }
 ```
+```
+{
+  "Type": 20007,
+  "AdjustTimer": {
+    "Duration": 0.0,
+    "Speed": 1.0,
+    "UpdateText": true, // Note you must include both CustomText and TimerColor
+    "CustomText": "[COUNTUP]°C / [CMAX] ~~ Cooling...",
+    "TimerColor": "white"
+  }
+}
+```
+\
+Countup
+```
+{
+  "Type": 20008, // "Countup"
+  "Countup": {
+    "Duration": 3599.0, // Optional: can put outside of Countup
+    "StartValue": -100.0,
+    "Speed": 10.0,
+    "TimerText": "<u>Reactor Core Status</u>", // Accepts TextDB
+    "CustomText": "[COUNTUP]°C / [CMAX] ~~ Good", // MUST include [COUNTUP] to add in the counter. [CMAX] is optional
+    "TimerColor": "orange",
+    "DecimalPoints": 2,
+    "EventsOnDone": []
+  }
+}
+```
+\
+ForceCompleteChainPuzzle
+```
+{
+  "Type": 20009, // "ForceCompleteChainPuzzle"
+  "ChainPuzzle": 249,
+  "Count": 2 // Complete X number of scans
+}
+```
+\
+SpawnNavMarker
+```
+{
+  "Type": 20010, // "SpawnNavMarker"
+  "Count": 0, // Index of NavMarker
+  "Enabled": true,
+  "Position": {
+    "x": 0, 
+    "y": 0,
+    "z": 0
+  }
+}
