@@ -42,9 +42,9 @@ TriggerSecurityDoorAlarm
 \
 SolveSecurityDoorAlarm
 ```
-// Can only solve "displayed" door alarm rn, not active CP
+// Can only solve "displayed" door alarm, not active CP
 {
-  "Type": 10004, // "TriggerSecurityDoorAlarm"
+  "Type": 10004, // "SolveSecurityDoorAlarm"
   "Layer": 0,
   "DimensionIndex": 0,
   "LocalIndex": 0
@@ -82,7 +82,6 @@ ForceCompleteReactor
 \
 ForceCompleteLevel
 ```
-// Vanilla type 27 should also be sufficient
 {
   "Type": 10008, // "ForceCompleteLevel"
 }
@@ -352,7 +351,7 @@ AddChainPuzzleToSecurityDoor
 NestedEvent
 ```
 // Useful for multi-conditioned events, or checking a condition after a delay
-// Recommend not nesting events more than 2 or 3 times
+// Recommend not nesting events more than 2 or 3 times for readability
 {
   "Type": 20000, // "NestedEvent" 
   "NestedEvent": {
@@ -368,7 +367,7 @@ StartEventLoop
   "StartEventLoop": {
     "LoopIndex": 0,
     "LoopDelay": 1.0, // time between loops. can't be less than 1.0 second
-    "LoopCount": -1, // amount of loops. -1 = infinite but will stop after 20,000
+    "LoopCount": -1, // amount of loops. -1 = infinite, but will stop after 20,000
     "EventsToActivate": []
   }
 }
@@ -434,7 +433,7 @@ InfectPlayer
   "InfectPlayer": {
     "PlayerFilter": [0, 1, 2, 3], 
     "InfectionAmount": 0.0,
-    // value between 0-100. internally divided by 100. adds to current infection level (for now)
+    // value between 0-100. internally divided by 100 (as pInfection is a percentage). adds to current infection level (for now)
     "InfectOverTime": false, 
     "UseZone": false
   }
@@ -449,7 +448,7 @@ DamagePlayer
   "DamagePlayer": {
     "PlayerFilter": [0, 1, 2, 3],
     "DamageAmount": 0.0, 
-    // value between 0-100. internally divided by 4. you can kill players with this
+    // value between 0-100. internally divided by 4 (as Health is actually 25). you can kill players with this
     "DamageOverTime": false, 
     "UseZone": false
   }
@@ -462,7 +461,7 @@ RevivePlayer
   "Type": 20006, // "RevivePlayer"
   "RevivePlayer": {
     "PlayerFilter": [0, 1, 2, 3] 
-    // default, so optional if you want to only revive certain players, for some reason…
+    // default, so optional if you want to only revive certain players, for some reason…?
   }
 }
 ```
@@ -479,8 +478,8 @@ AdjustAWOTimer
   "Type": 20007,
   "AdjustTimer": {
     "Duration": 0.0,
-    "Speed": 0.0,
-    "UpdateText": true, // Note you must include both CustomText and TimerColor
+    "Speed": 0.0, // can be positive or negative
+    "UpdateText": true, // Note you must include both CustomText and TimerColor, when true
     "CustomText": "[COUNTUP]°C / [CMAX] ~~ Cooling...",
     "TimerColor": "white"
   }
