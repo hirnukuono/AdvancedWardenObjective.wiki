@@ -21,7 +21,8 @@ LockSecurityDoor
   "Type": 10001, // "LockSecurityDoor"
   "Layer": 0,
   "DimensionIndex": 0,
-  "LocalIndex": 0
+  "LocalIndex": 0,
+  "SpecialText": 0 // Accepts string or text
 }
 ```
 \
@@ -42,7 +43,6 @@ TriggerSecurityDoorAlarm
 \
 SolveSecurityDoorAlarm
 ```
-// Can only solve "displayed" door alarm, not active CP
 {
   "Type": 10004, // "SolveSecurityDoorAlarm"
   "Layer": 0,
@@ -142,7 +142,7 @@ KillPlayersInZone
 \
 SolveSingleObjectiveItem
 ```
-  - I'm not really sure? use vanilla type 12
+  - I'm not really sure? use vanilla Type 12
 ```
 \
 SetLightDataInZone
@@ -265,6 +265,7 @@ SetBlackoutEnabled
 ## Hirnu's Events
 AddTerminalCommand
 ```
+// May be incompatible with ExtraChainedPuzzleCustomization
 {
 "Type": 10024, // or "AddTerminalCommand"
 "LocalIndex": 0,
@@ -302,8 +303,6 @@ AddTerminalCommand
 \
 HideTerminalCommand
 ```
-// This time around, you can use commandnumber x = 1-2147483647, and uniquecommandX will be hidden. 
-// OR, you can define CommandEnum other than 0. Then that command is hidden.
 {
 "Type": 10025, // or "HideTerminalCommand"
 "LocalIndex": 0,
@@ -337,6 +336,7 @@ UnhideTerminalCommand
 \
 AddChainPuzzleToSecurityDoor 
 ```
+// May be incompatible with ExtraChainedPuzzleCustomization
 {
   "Type": 10027, // "AddChainPuzzleToSecurityDoor",
   "Layer": 0,
@@ -351,7 +351,6 @@ AddChainPuzzleToSecurityDoor
 NestedEvent
 ```
 // Useful for multi-conditioned events, or checking a condition after a delay
-// Recommend not nesting events more than 2 or 3 times for readability
 {
   "Type": 20000, // "NestedEvent" 
   "NestedEvent": {
@@ -367,7 +366,18 @@ StartEventLoop
   "StartEventLoop": {
     "LoopIndex": 0,
     "LoopDelay": 1.0, // time between loops. can't be less than 1.0 second
-    "LoopCount": -1, // amount of loops. -1 = infinite, but will stop after 20,000
+    "LoopCount": -1, // amount of loops. -1 = infinite
+    "EventsToActivate": []
+  }
+}
+```
+```
+{
+  "Type": 20001, 
+  "EventLoop": {
+    "LoopIndex": 0,
+    "LoopDelay": 1.0, 
+    "LoopCount": -1, 
     "EventsToActivate": []
   }
 }
@@ -524,3 +534,70 @@ SpawnNavMarker
     "z": 0
   }
 }
+```
+\
+ShakeScreen
+```
+{
+  "Type": 20011, // ShakeScreen
+  "Duration": 15.0,
+  "CameraShake": { // y.m.m.v.
+    "Radius": 100.0,
+    "Amplitude": 1.5,
+    "Frequency": 600.0,
+    "Directional": true
+  }
+}
+```
+\
+ModifyPortalMachine
+```
+{
+  "Type": 20012, // ModifyPortalMachine
+  "Layer": 0,
+  "DimensionIndex": 0,
+  "LocalIndex": 0,
+  "Enabled": true, // If false, don't auto start portal
+  "Portal": {
+    "TargetDimension": 1,
+    "TargetZone": 0
+  }
+}
+```
+\
+SetSuccessScreen
+```
+{
+  "Type": 20013, // SetSuccessScreen
+  "Duration": 0.0,
+  "SuccessScreen": {
+    "Type": "SetSuccessScreen", // Accepted values: SetSuccessScreen, FlashFakeScreen (kinda buggy)
+    "CustomSuccessScreen": 0, // Accepts: 0 = Default, 1 = Resources Expended, 2 = Signal Lost, 3 = Stack Empty, or a prefab path to a custom screen
+    "FakeEndScreen": "CMP_EXPEDITION_FAIL", // Accepts: CMP_EXPEDITION_FAIL, CMP_EXPEDITION_FAIL
+  }
+}
+```
+\
+PlaySubtitles
+```
+{
+  "Type": 20014, // PlaySubtitles
+  "Duration": 10.0,
+  "SoundSubtitle": "hello there\nhihi" // Accepts string or TextID
+}
+```
+\
+MultiProgression
+```
+{
+  "Type": 20015, // MultiProgression
+  "MultiProgression": [ // List of progressions, so can have as many as desired
+    {
+      "CustomSubObjectiveHeader": "Go to [ZONE_1]", // Accepts string or TextID
+      "CustomSubObjective": "Portal is there btw", // Set to 0 on both to clear
+      "Index": 0, // Req.
+      "OverrideTag": 0 // Change the tag text in [PROGRESSION]
+    }
+  ]
+}
+```
