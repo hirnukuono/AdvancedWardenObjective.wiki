@@ -550,10 +550,10 @@ ShakeScreen
 }
 ```
 \
-ModifyPortalMachine
+StartPortalMachine
 ```
 {
-  "Type": 20012, // ModifyPortalMachine
+  "Type": 20012, // StartPortalMachine
   "Layer": 0,
   "DimensionIndex": 0,
   "LocalIndex": 0,
@@ -599,5 +599,22 @@ MultiProgression
       "OverrideTag": 0 // Change the tag text in [PROGRESSION]
     }
   ]
+}
+```
+\
+PlayWaveRoarSound
+```
+{
+  "Type": 20016, // PlayWaveRoarSound
+  "WaveRoarSound": {
+    "RoarSound": "Immortal", // Accepted enums: Striker, Shooter, Birther, Shadow, Tank, Flyer, Immortal, Bullrush, Pouncer, Striker_Berserk, Shooter_Spread
+    "RoarSize": "Big", // Accepted enums: Small, Medium, Big
+    "IsOutside": false
+  },
+  "Position": { // World coords to play the sound from
+    "x": 0,
+    "y": 0,
+    "z": 0
+  }
 }
 ```
