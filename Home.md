@@ -28,7 +28,7 @@ LockSecurityDoor
 \
 SetDoorInteraction
 ```
-  - unused?
+  - unimplemented?
 ```
 \
 TriggerSecurityDoorAlarm
@@ -98,8 +98,8 @@ Countdown
 ```
 {
   "Type": 10010, // "Countdown"
-  "Countdown": {
-    "Duration": 60.0,
+  "Duration": 60.0,
+  "Countdown": {  
     "TimerText": "Time Until Ends:", // Also can use TextDataBlock ID
     "TimerColor": "red"
   }
@@ -142,7 +142,7 @@ KillPlayersInZone
 \
 SolveSingleObjectiveItem
 ```
-  - I'm not really sure? use vanilla Type 12
+  - I'm not really sure?
 ```
 \
 SetLightDataInZone
@@ -156,7 +156,7 @@ SetLightDataInZone
     "Type": "SetZoneLightData", // RevertToOriginal, SetZoneLightData
     "LightDataID": 20,
     "TransitionDuration": 1.0,
-    "Seed": 0 
+    "Seed": 0
     // 0 means it's random each time event has triggered
   }
 }
@@ -169,7 +169,7 @@ AlertEnemiesInZone
   "Layer": 0,
   "DimensionIndex": 0,
   "LocalIndex": 0,
-  "Enabled": true // use weakdoor wakeup mechanism
+  "Enabled": true // use weakdoor wakeup mechanism (might fix AlertEnemiesInZone not working, even if there are no weakdoors)
 }
 ```
 \
@@ -182,11 +182,12 @@ CleanupEnemiesInZone
   "LocalIndex": 0,
   "CleanupEnemies": {
     "Type": "Despawn", // Despawn, Kill
+    "AreaIndex": -1, // -1 means all areas
     "IncludeHibernate": true,
     "IncludeAggressive": true,
     "IncludeScout": true,
-    "ExcludeEnemyID": [ 0 ],
-    "IncludeOnlyID": [ 0 ]
+    "ExcludeEnemyID": [],
+    "IncludeOnlyID": []
   }
 }
 ```
@@ -227,7 +228,7 @@ SpawnScoutInZone
   "SpawnScouts": {
     "GroupType": 3,
     "Difficulty": 4,
-    "AreaIndex": -1, 
+    "AreaIndex": -1,
     "Count": 1
   }
 }
@@ -236,7 +237,7 @@ SpawnScoutInZone
 SaveCheckpoint
 ```
 {
-  "Type": 10021, // "SaveCheckpoint"
+  "Type": 10021, // "SaveCheckpoint" (kinda buggy)
 }
 ```
 \
@@ -255,7 +256,7 @@ MoveExtractionWorldPosition
 SetBlackoutEnabled
 ```
 // Does not change the light state, only makes things inaccessible
-// Includes: Terminal, WeakDoor Button, Hacking Lock, HSUActivator, LabDisplay
+// Includes: Terminal, WeakDoor Button, HackLock, HSUActivator, LabDisplays
 {
   "Type": 10023, // "SetBlackoutEnabled"
   "Enabled": true
@@ -265,78 +266,78 @@ SetBlackoutEnabled
 ## Hirnu's Events
 AddTerminalCommand
 ```
-// May be incompatible with ExtraChainedPuzzleCustomization
+// May be incompatible with ExtraChainedPuzzleCustomization!
 {
-"Type": 10024, // or "AddTerminalCommand"
-"LocalIndex": 0,
-"Dimension": 0,
-"Layer": 0,
-"AddTerminalCommand": {
-  "TerminalIndex": 0, // first terminal in zone
-  "CommandNumber": 6, // custom command number
-  "Command": "UNIQUECOMMAND6",
-  "CommandDesc": "Command defined with AWO 10024 AddTerminalCommand",
-  "PostCommandOutputs": [
-    {
-      "LineType": 0,
-      "Output": "Line 1 of output",
-      "Time": 0.0
-    },
-    {
-      "LineType": 0,
-      "Output": "Line 2 of output",
-      "Time": 3.0
-    }
-  ],
-  "CommandEvents": [
-    {
-      "Type": 0,
-      "LocalIndex": 0,
-      "Layer": 0,
-      "WardenIntel": "IT WORKS :D"
-    }
-  ],
-  "SpecialCommandRule": 0
-}
+  "Type": 10024, // or "AddTerminalCommand"
+  "LocalIndex": 0,
+  "Dimension": 0,
+  "Layer": 0,
+  "AddTerminalCommand": {
+    "TerminalIndex": 0, // first terminal in zone
+    "CommandNumber": 6, // custom command number
+    "Command": "UNIQUECOMMAND6",
+    "CommandDesc": "Command defined with AWO 10024 AddTerminalCommand",
+    "PostCommandOutputs": [
+      {
+        "LineType": 0,
+        "Output": "Line 1 of output",
+        "Time": 0.0
+      },
+      {
+        "LineType": 0,
+        "Output": "Line 2 of output",
+        "Time": 3.0
+      }
+    ],
+    "CommandEvents": [
+      {
+        "Type": 0,
+        "LocalIndex": 0,
+        "Layer": 0,
+        "WardenIntel": "IT WORKS :D"
+      }
+    ],
+    "SpecialCommandRule": 0
+  }
 }
 ```
 \
 HideTerminalCommand
 ```
 {
-"Type": 10025, // or "HideTerminalCommand"
-"LocalIndex": 0,
-"Dimension": 0,
-"Layer": 0,
-"WardenIntel": "Command has been hidden",
-"HideTerminalCommand": {
-  "TerminalIndex": 0, // first terminal in zone
-  "CommandNumber": 6, // custom command number
-  "CommandEnum": 22, // <- ReactorStartup command 
-  "DeleteCommand": true
-}
+  "Type": 10025, // or "HideTerminalCommand"
+  "LocalIndex": 0,
+  "Dimension": 0,
+  "Layer": 0,
+  "WardenIntel": "Command has been hidden",
+  "HideTerminalCommand": {
+    "TerminalIndex": 0, // first terminal in zone
+    "CommandNumber": 6, // custom command number
+    "CommandEnum": 22, // <- ReactorStartup command 
+    "DeleteCommand": true
+  }
 }
 ```
 \
 UnhideTerminalCommand
 ```
 {
-"Type": 10026, // or "UnhideTerminalCommand"
-"LocalIndex": 0,
-"Dimension": 0,
-"Layer": 0,
-"WardenIntel": "Command is visible",
-"UnhideTerminalCommand": {
-  "TerminalIndex": 0, // first terminal in zone
-  "CommandNumber": 6, // custom command number
-  "CommandEnum": 22 // <- ReactorStartup command
-}
+  "Type": 10026, // or "UnhideTerminalCommand"
+  "LocalIndex": 0,
+  "Dimension": 0,
+  "Layer": 0,
+  "WardenIntel": "Command is visible",
+  "UnhideTerminalCommand": {
+    "TerminalIndex": 0, // first terminal in zone
+    "CommandNumber": 6, // custom command number
+    "CommandEnum": 22 // <- ReactorStartup command
+  }
 }
 ```
 \
 AddChainPuzzleToSecurityDoor 
 ```
-// May be incompatible with ExtraChainedPuzzleCustomization
+// May be incompatible with ExtraChainedPuzzleCustomization!
 {
   "Type": 10027, // "AddChainPuzzleToSecurityDoor",
   "Layer": 0,
@@ -373,11 +374,11 @@ StartEventLoop
 ```
 ```
 {
-  "Type": 20001, 
-  "EventLoop": {
+  "Type": 20001,
+  "EventLoop": { // can use either StartEventLoop or EventLoop!
     "LoopIndex": 0,
-    "LoopDelay": 1.0, 
-    "LoopCount": -1, 
+    "LoopDelay": 1.0,
+    "LoopCount": -1,
     "EventsToActivate": []
   }
 }
@@ -397,12 +398,12 @@ TeleportPlayer
   "Type": 20003, // "TeleportPlayer"
   "DimensionIndex": 0, // REQUIRED! if using multiple dims, you must have multiple events
   "Duration": 0.0,
-  "TeleportPlayer": {
+  "TeleportPlayer": { // should automatically play the warp sound event
     "PlayerFilter": [], // list of players to TP. accepted values: [0, 1, 2, 3]
-    "PlayWarpAnimation": true, 
+    "PlayWarpAnimation": true,
     "FlashTeleport": false, // TP players back to their original positions
-    "WarpSentries": true, 
-    "WarpBigPickups": true, 
+    "WarpSentries": true,
+    "WarpBigPickups": true,
     /* will warp BPUs if they are dropped on ground, and # of players teleporting = lobby size. 
     randomly picks a player to send each BPU to. won't warp anything if FlashTeleport is true. */
     "SendBPUsToHost": false, // send all BPUs to host, instead
@@ -441,10 +442,10 @@ InfectPlayer
   "LocalIndex": 0,
   "Duration": 0.0,
   "InfectPlayer": {
-    "PlayerFilter": [0, 1, 2, 3], 
+    "PlayerFilter": [0, 1, 2, 3],
     "InfectionAmount": 0.0,
     // value between 0-100. internally divided by 100 (as pInfection is a percentage). adds to current infection level (for now)
-    "InfectOverTime": false, 
+    "InfectOverTime": false,
     "UseZone": false
   }
 }
@@ -457,9 +458,9 @@ DamagePlayer
   "Duration": 0.0,
   "DamagePlayer": {
     "PlayerFilter": [0, 1, 2, 3],
-    "DamageAmount": 0.0, 
+    "DamageAmount": 0.0,
     // value between 0-100. internally divided by 4 (as Health is actually 25). you can kill players with this
-    "DamageOverTime": false, 
+    "DamageOverTime": false,
     "UseZone": false
   }
 }
@@ -470,7 +471,7 @@ RevivePlayer
 {
   "Type": 20006, // "RevivePlayer"
   "RevivePlayer": {
-    "PlayerFilter": [0, 1, 2, 3] 
+    "PlayerFilter": [0, 1, 2, 3]
     // default, so optional if you want to only revive certain players, for some reason…?
   }
 }
@@ -487,7 +488,7 @@ AdjustAWOTimer
 {
   "Type": 20007,
   "AdjustTimer": {
-    "Duration": 0.0,
+    "Duration": 0.0, // can be nested in AdjustTimer or outside as seen above, but nested is prioritized
     "Speed": 0.0, // can be positive or negative
     "UpdateText": true, // Note you must include both CustomText and TimerColor, when true
     "CustomText": "[COUNTUP]°C / [CMAX] ~~ Cooling...",
@@ -500,11 +501,11 @@ Countup
 ```
 {
   "Type": 20008, // "Countup"
+  "Duration": 3000.0,
   "Countup": {
-    "Duration": 3000.0, // (Optional) can put outside of Countup, like Countdown/AdjustTimer
     "StartValue": -100.0,
     "Speed": 10.0,
-    "TimerText": "<u>Reactor Core Status</u>", // Accepts TextDB
+    "TimerText": "<u>Reactor Core Status</u>", // Accepts TextDB, too
     "CustomText": "[COUNTUP]°C / [CMAX] ~~ Good", // MUST include [COUNTUP] to add in the counter. [CMAX] is optional
     "TimerColor": "orange",
     "DecimalPoints": 2,
@@ -527,9 +528,9 @@ SpawnNavMarker
 {
   "Type": 20010, // "SpawnNavMarker"
   "Count": 0, // Index of NavMarker
-  "Enabled": true,
+  "Enabled": true, // show/hide
   "Position": {
-    "x": 0, 
+    "x": 0,
     "y": 0,
     "z": 0
   }
@@ -540,11 +541,11 @@ ShakeScreen
 ```
 {
   "Type": 20011, // ShakeScreen
-  "Duration": 15.0,
-  "CameraShake": { // y.m.m.v.
+  "Duration": 7.0,
+  "CameraShake": { // ymmv
     "Radius": 100.0,
-    "Amplitude": 1.5,
-    "Frequency": 600.0,
+    "Amplitude": 0.9,
+    "Frequency": 120.0,
     "Directional": true
   }
 }
@@ -571,9 +572,9 @@ SetSuccessScreen
   "Type": 20013, // SetSuccessScreen
   "Duration": 0.0,
   "SuccessScreen": {
-    "Type": "SetSuccessScreen", // Accepted values: SetSuccessScreen, FlashFakeScreen (kinda buggy)
+    "Type": "SetSuccessScreen", // Accepted values: SetSuccessScreen, FlashFakeScreen **(i don't recommend this, you can return to lobby if the button is clicked lol)**
     "CustomSuccessScreen": 0, // Accepts: 0 = Default, 1 = Resources Expended, 2 = Signal Lost, 3 = Stack Empty, or a prefab path to a custom screen
-    "FakeEndScreen": "CMP_EXPEDITION_FAIL", // Accepts: CMP_EXPEDITION_FAIL, CMP_EXPEDITION_FAIL
+    "FakeEndScreen": "CMP_EXPEDITION_SUCCESS", // Accepts: CMP_EXPEDITION_SUCCESS, CMP_EXPEDITION_FAIL 
   }
 }
 ```
@@ -582,8 +583,8 @@ PlaySubtitles
 ```
 {
   "Type": 20014, // PlaySubtitles
-  "Duration": 10.0,
-  "SoundSubtitle": "hello there\nhihi" // Accepts string or TextID
+  "Duration": 6.0,
+  "SoundSubtitle": "[???]\nWhy are you still here?" // Accepts string or TextID
 }
 ```
 \
@@ -591,7 +592,7 @@ MultiProgression
 ```
 {
   "Type": 20015, // MultiProgression
-  "MultiProgression": [ // List of progressions, so can have as many as desired
+  "MultiProgression": [ // List of progressions, so can have as many as desired!
     {
       "CustomSubObjectiveHeader": "Go to [ZONE_1]", // Accepts string or TextID
       "CustomSubObjective": "Portal is there btw", // Set to 0 on both to clear
@@ -607,11 +608,11 @@ PlayWaveRoarSound
 {
   "Type": 20016, // PlayWaveRoarSound
   "WaveRoarSound": {
-    "RoarSound": "Immortal", // Accepted enums: Striker, Shooter, Birther, Shadow, Tank, Flyer, Immortal, Bullrush, Pouncer, Striker_Berserk, Shooter_Spread
+    "RoarSound": "Pouncer", // Accepted enums: Striker, Shooter, Birther, Shadow, Tank, Flyer, Immortal, Bullrush, Pouncer, Striker_Berserk, Shooter_Spread
     "RoarSize": "Big", // Accepted enums: Small, Medium, Big
     "IsOutside": false
   },
-  "Position": { // World coords to play the sound from
+  "Position": { // World coords to play the sound from (will implement more ways to position later!)
     "x": 0,
     "y": 0,
     "z": 0
