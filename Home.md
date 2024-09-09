@@ -101,9 +101,19 @@ Countdown
   "Duration": 60.0,
   "Countdown": {  
     "TimerText": "Time Until Ends:", // Also can use TextDataBlock ID
-    "TimerColor": "red"
+    "TimerColor": "red",
+    "EventsOnProgress": [],
+    "EventsOnDone": []
   }
 }
+```
+```
+"EventsOnProgress": [
+  {
+    "Progress": 0.5, // range from 0.0 - 1.0
+    "Events": [] // events will only activate once!
+  }
+]
 ```
 \
 SetLevelFailCheckEnabled
@@ -169,7 +179,8 @@ AlertEnemiesInZone
   "Layer": 0,
   "DimensionIndex": 0,
   "LocalIndex": 0,
-  "Enabled": true // use weakdoor wakeup mechanism (might fix AlertEnemiesInZone not working, even if there are no weakdoors)
+  "Enabled": true, // use weakdoor wakeup mechanism (might fix AlertEnemiesInZone not working, even if there are no weakdoors)
+  "SpecialNumber": -1 // -1 means all areas
 }
 ```
 \
@@ -199,6 +210,7 @@ SpawnHibernateInZone
   "Layer": 0,
   "DimensionIndex": 0,
   "LocalIndex": 0,
+  "Enabled": true, // if true after 5 failed attempts spawning a hibternate, spawn it anyways
   "SpawnHibernates": {
     "AreaIndex": -1, // -1 means random area
     "EnemyID": 0,
@@ -207,11 +219,11 @@ SpawnHibernateInZone
     "Position": {
       "x": 0.0,
       "y": 0.0,
-      "z": 32.0
+      "z": 0.0
     },
     "Rotation": {
       "x": 0.0,
-      "y": 90.0,
+      "y": 0.0,
       "z": 0.0
     }
   }
@@ -227,7 +239,7 @@ SpawnScoutInZone
   "LocalIndex": 0,
   "SpawnScouts": {
     "GroupType": 3,
-    "Difficulty": 4,
+    "Difficulty": 0,
     "AreaIndex": -1,
     "Count": 1
   }
@@ -247,8 +259,8 @@ MoveExtractionWorldPosition
   "Type": 10022, // "MoveExtractionWorldPosition"
   "Position": {
     "x": 0.0,
-    "y": 0.939,
-    "z": 248.54
+    "y": 0.0,
+    "z": 0.0
   }
 }
 ```
@@ -274,8 +286,8 @@ AddTerminalCommand
   "Layer": 0,
   "AddTerminalCommand": {
     "TerminalIndex": 0, // first terminal in zone
-    "CommandNumber": 6, // custom command number
-    "Command": "UNIQUECOMMAND6",
+    "CommandNumber": 38, // term command enum 
+    "Command": "CUSTOM_COMMAND",
     "CommandDesc": "Command defined with AWO 10024 AddTerminalCommand",
     "PostCommandOutputs": [
       {
@@ -309,7 +321,6 @@ HideTerminalCommand
   "LocalIndex": 0,
   "Dimension": 0,
   "Layer": 0,
-  "WardenIntel": "Command has been hidden",
   "HideTerminalCommand": {
     "TerminalIndex": 0, // first terminal in zone
     "CommandNumber": 6, // custom command number
@@ -326,7 +337,6 @@ UnhideTerminalCommand
   "LocalIndex": 0,
   "Dimension": 0,
   "Layer": 0,
-  "WardenIntel": "Command is visible",
   "UnhideTerminalCommand": {
     "TerminalIndex": 0, // first terminal in zone
     "CommandNumber": 6, // custom command number
@@ -476,6 +486,11 @@ RevivePlayer
   }
 }
 ```
+```
+{
+  "Type": 20006
+}
+```
 \
 AdjustAWOTimer
 ```
@@ -506,12 +521,21 @@ Countup
     "StartValue": -100.0,
     "Speed": 10.0,
     "TimerText": "<u>Reactor Core Status</u>", // Accepts TextDB, too
-    "CustomText": "[COUNTUP]°C / [CMAX] ~~ Good", // MUST include [COUNTUP] to add in the counter. [CMAX] is optional
+    "CustomText": "[COUNTUP]°C / [CMAX] ~~ Good", // MUST include [COUNTUP] to add the counter element. [CMAX] is optional
     "TimerColor": "orange",
     "DecimalPoints": 2,
+    "EventsOnProgress": [],
     "EventsOnDone": []
   }
 }
+```
+```
+"EventsOnProgress": [
+  {
+    "Progress": 0.5, // range from 0.0 - 1.0
+    "Events": [] // events will only activate once!
+  }
+]
 ```
 \
 ForceCompleteChainPuzzle
@@ -519,7 +543,7 @@ ForceCompleteChainPuzzle
 {
   "Type": 20009, // "ForceCompleteChainPuzzle"
   "ChainPuzzle": 249,
-  "Count": 0 // Complete X number of scans, if not 0
+  "Count": 0 // Force complete X number of scans, if not 0
 }
 ```
 \
@@ -596,7 +620,7 @@ MultiProgression
     {
       "CustomSubObjectiveHeader": "Go to [ZONE_1]", // Accepts string or TextID
       "CustomSubObjective": "Portal is there btw", // Set to 0 on both to clear
-      "Index": 0, // Req.
+      "Index": 0, // Required
       "OverrideTag": 0 // Change the tag text in [PROGRESSION]
     }
   ]
