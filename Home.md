@@ -261,7 +261,8 @@ MoveExtractionWorldPosition
     "x": 0.0,
     "y": 0.0,
     "z": 0.0
-  }
+  },
+  "SpecialText": 0 // Optional, use a valid WorldEventObjectFilter's position instead
 }
 ```
 \
@@ -366,6 +367,17 @@ NestedEvent
   "Type": 20000, // "NestedEvent" 
   "NestedEvent": {
     "EventsToActivate": [] // list of events
+  }
+}
+```
+```
+{
+  "Type": 20000,
+  "NestedEvent": {
+    "Type": "RandomAny", // Accepted enums: ActivateAll, RandomAny. Default is ActivateAll!
+    "MaxRandomEvents": 1, // Number of events in EventsToActivate to randomly select
+    "AllowRepeatsInRandom": false, // Allow events to be rerolled when randomly selecting
+    "EventsToActivate": []
   }
 }
 ```
@@ -557,7 +569,8 @@ SpawnNavMarker
     "x": 0,
     "y": 0,
     "z": 0
-  }
+  },
+  "SpecialText": 0 // Optional, use a valid WorldEventObjectFilter's position instead
 }
 ```
 \
@@ -636,10 +649,23 @@ PlayWaveRoarSound
     "RoarSize": "Big", // Accepted enums: Small, Medium, Big
     "IsOutside": false
   },
-  "Position": { // World coords to play the sound from (will implement more ways to position later!)
+  "Position": {
     "x": 0,
     "y": 0,
     "z": 0
+  },
+  "SpecialText": 0 // Optional, use a valid WorldEventObjectFilter's position instead
+}
+```
+\
+CustomHudText
+```
+{
+  "Type": 20017, // CustomHudText
+  "Enabled": true,
+  "CustomHudText": {
+    "Title": 0, // Accepts string or TextID
+    "Body": 0
   }
 }
 ```
