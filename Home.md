@@ -577,7 +577,7 @@ SpawnNavMarker
 ShakeScreen
 ```
 {
-  "Type": 20011, // ShakeScreen
+  "Type": 20011, // "ShakeScreen"
   "Duration": 7.0,
   "CameraShake": { // ymmv
     "Radius": 100.0,
@@ -591,7 +591,7 @@ ShakeScreen
 StartPortalMachine
 ```
 {
-  "Type": 20012, // StartPortalMachine
+  "Type": 20012, // "StartPortalMachine"
   "Layer": 0,
   "DimensionIndex": 0,
   "LocalIndex": 0,
@@ -606,7 +606,7 @@ StartPortalMachine
 SetSuccessScreen
 ```
 {
-  "Type": 20013, // SetSuccessScreen
+  "Type": 20013, // "SetSuccessScreen"
   "Duration": 0.0,
   "SuccessScreen": {
     "Type": "SetSuccessScreen", // Accepted values: SetSuccessScreen, FlashFakeScreen **(i don't recommend this, you can return to lobby if the button is clicked lol)**
@@ -619,7 +619,7 @@ SetSuccessScreen
 PlaySubtitles
 ```
 {
-  "Type": 20014, // PlaySubtitles
+  "Type": 20014, // "PlaySubtitles"
   "Duration": 6.0,
   "SoundSubtitle": "[???]\nWhy are you still here?" // Accepts string or TextID
 }
@@ -628,7 +628,7 @@ PlaySubtitles
 MultiProgression
 ```
 {
-  "Type": 20015, // MultiProgression
+  "Type": 20015, // "MultiProgression"
   "MultiProgression": [ // List of progressions, so can have as many as desired!
     {
       "CustomSubObjectiveHeader": "Go to [ZONE_1]", // Accepts string or TextID
@@ -643,7 +643,7 @@ MultiProgression
 PlayWaveRoarSound
 ```
 {
-  "Type": 20016, // PlayWaveRoarSound
+  "Type": 20016, // "PlayWaveRoarSound"
   "WaveRoarSound": {
     "RoarSound": "Pouncer", // Accepted enums: Striker, Shooter, Birther, Shadow, Tank, Flyer, Immortal, Bullrush, Pouncer, Striker_Berserk, Shooter_Spread
     "RoarSize": "Big", // Accepted enums: Small, Medium, Big
@@ -661,7 +661,7 @@ PlayWaveRoarSound
 CustomHudText
 ```
 {
-  "Type": 20017, // CustomHudText
+  "Type": 20017, // "CustomHudText"
   "Enabled": true,
   "CustomHudText": {
     "Title": 0, // Accepts string or TextID
@@ -673,7 +673,7 @@ SpecialHudTimer
 ```
 // Note that starting a new SpecialHudTimer will not terminate the previous one!
 {
-  "Type": 20018, // SpecialHudTimer
+  "Type": 20018, // "SpecialHudTimer"
   "Duration": 10.0,
   "SpecialHudTimer": {
     "Message": "Time Until Over: [TIMER]\nPercent through: [PERCENT]", // Optionally can include [TIMER] or [PERCENT] to show in text
