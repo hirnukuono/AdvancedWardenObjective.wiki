@@ -465,7 +465,7 @@ InfectPlayer
   "Duration": 0.0,
   "InfectPlayer": {
     "PlayerFilter": [0, 1, 2, 3],
-    "InfectionAmount": 0.0,
+    "InfectionAmount": 0.0, // can be positive or negative!
     // value between 0-100. internally divided by 100 (as pInfection is a percentage). adds to current infection level (for now)
     "InfectOverTime": false,
     "UseZone": false
@@ -480,7 +480,7 @@ DamagePlayer
   "Duration": 0.0,
   "DamagePlayer": {
     "PlayerFilter": [0, 1, 2, 3],
-    "DamageAmount": 0.0,
+    "DamageAmount": 0.0, // can be positive or negative!
     // value between 0-100. internally divided by 4 (as Health is actually 25). you can kill players with this
     "DamageOverTime": false,
     "UseZone": false
@@ -494,7 +494,7 @@ RevivePlayer
   "Type": 20006, // "RevivePlayer"
   "RevivePlayer": {
     "PlayerFilter": [0, 1, 2, 3]
-    // default, so optional if you want to only revive certain players, for some reason…?
+    // all players is default, so optional if you want to only revive certain players for some reason…?
   }
 }
 ```
@@ -563,7 +563,7 @@ SpawnNavMarker
 ```
 {
   "Type": 20010, // "SpawnNavMarker"
-  "Count": 0, // Index of NavMarker
+  "Count": 0, // Required, index of NavMarker
   "Enabled": true, // show/hide
   "Position": {
     "x": 0,
