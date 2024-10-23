@@ -669,3 +669,27 @@ CustomHudText
   }
 }
 ```
+SpecialHudTimer
+```
+// Note that starting a new SpecialHudTimer will not terminate the previous one!
+{
+  "Type": 20018, // SpecialHudTimer
+  "Duration": 10.0,
+  "SpecialHudTimer": {
+    "Message": "Time Until Over: [TIMER]\nPercent through: [PERCENT]", // Optionally can include [TIMER] or [PERCENT] to show in text
+    "Style": "Default", // Changes the color/flashing of the text and progress bar. Accepted enums: Default, Message, Bioscan, Warning, BioscanAlarm
+    "Priority": -2, // Reactor (-1), ChainPuzzles + Downed msg (0), and Uplinks (10) share this hud. Highest priority will be displayed
+    "ShowTimeInProgressBar": true,
+    "EventsOnProgress": [],
+    "EventsOnDone": []
+  }
+}
+```
+```
+"EventsOnProgress": [
+  {
+    "Progress": 0.5, // range from 0.0 - 1.0
+    "Events": [] // events will only activate once!
+  }
+]
+```
