@@ -127,7 +127,7 @@ If `Enabled` is false, the level will not end even if all players are downed.
 ```
 
 ### SetLevelFailWhenAnyPlayerDowned
-If `Enabled` is true, inta-fail the level when any player goes down.
+If `Enabled` is true, insta-fail the level when any player goes down.
 ```
 {
   "Type": 10012,
@@ -186,7 +186,7 @@ If `Enabled` is true, inta-fail the level when any player goes down.
   "SpecialNumber": -1
 }
 ```
-`Enabled` -- If true, use the NoiseEvent mechanism. If false, use original implementation.\
+`Enabled` -- If true, use the NoiseEventMechanism. If false, use original implementation.\
 `SpecialNumber` -- If -1, use all areas in zone. Otherwise use specific area.
 
 ### CleanupEnemiesInZone
@@ -236,10 +236,11 @@ Will attempt to spawn hibernates 3.5 meters from players and 2.3 meters from oth
   "WorldEventObjectFilter": ""
 }
 ```
-<b>Fallbacks:</b> `Count`, `Position`\
+<b>Fallbacks:</b> `Count`, `Position`, `WorldEventObjectFilter`\
+<b>Position Fallbacks:</b> `Position`, `WorldEventObjectFilter`\
 `Enabled` -- If true after 5 failed attempts spawning a hibernate, cope and spawn it anyways.\
 `AreaIndex` --  If -1, use all areas in zone. Otherwise use specific area.\
-`Position` and `Rotation` are used when Count is 1, otherwise its random.\
+`Position` and `Rotation` are used when Count is 1, otherwise its random.
 
 
 ### SpawnScoutInZone
@@ -264,6 +265,7 @@ Will attempt to spawn hibernates 3.5 meters from players and 2.3 meters from oth
 }
 ```
 <b>Fallbacks:</b> `Count`\
+<b>Position Fallbacks:</b> `Position`, `WorldEventObjectFilter`\
 `AreaIndex` --  If -1, use all areas in zone. Otherwise use specific area.
 
 ### SaveCheckpoint
@@ -286,6 +288,7 @@ Kinda buggy, don't recommend.
   "WorldEventObjectFilter": ""
 }
 ```
+<b>Position Fallbacks:</b> `Position`, `WorldEventObjectFilter`
 
 ### SetBlackoutEnabled
 Does not change the light state, only makes things inaccessible. Includes: Terminal, WeakDoor Button, HackLock, HSUActivator, LabDisplays.
@@ -427,7 +430,7 @@ May be incompatible with Inas's `ExtraChainedPuzzleCustomization`.
 
 ## Amor's Events
 ### NestedEvent
-Useful for multi-conditioned events, or checking a condition after a delay.\
+Useful for multi-conditioned events, or checking a condition after a delay.
 ```
 // 
 {
@@ -442,13 +445,14 @@ Can also be used to randomly execute events!
 {
   "Type": 20000,
   "NestedEvent": {
-    "Type": "RandomAny", // Accepted enums: ActivateAll, RandomAny. Default is ActivateAll!
+    "Type": "RandomAny", // Accepted enums: ActivateAll, RandomAny.
     "MaxRandomEvents": 1,
     "AllowRepeatsInRandom": false,
     "EventsToActivate": []
   }
 }
 ```
+`Type` -- Default is "ActivateAll.\
 `MaxRandomEvents` -- Number of events in EventsToActivate to randomly select.\
 `AllowRepeatsInRandom` -- Allow events to be rerolled when randomly selecting.
 
@@ -464,7 +468,7 @@ Can also be used to randomly execute events!
   }
 }
 ```
-`EventLoop` proxies `StartEventLoop`!\
+`EventLoop` proxies `StartEventLoop`.\
 `LoopDelay` -- Cannot be less than 1.0 second!\
 `LoopCount` -- If -1, repeat infinitely. 
 
@@ -475,10 +479,10 @@ Can also be used to randomly execute events!
   "Count": 0
 }
 ```
-`Count` -- Stop specified EventLoop index. -1 stops all event loops!
+`Count` -- Stop specified EventLoop index. -1 stops all event loops.
 
 ### TeleportPlayer
-<i>Should</i> play the warp sound event if specified in RundownDB.
+<i>Should</i> play the warp sound event if its specified in RundownDB.
 ```
 {
   "Type": 20003,
@@ -518,11 +522,11 @@ Can also be used to randomly execute events!
   }
 }
 ```
-`DimensionIndex` - REQUIRED! if using multiple dims, you must have multiple events.\
-`PlayerFilter` -- List of players to TP. accepted values: [0, 1, 2, 3]. Default is no players! Gets the Xth player in the lobby to warp.\
+`DimensionIndex` - REQUIRED! If teleporting players to multiple dimensions, you'll have to have multiple events.\
+`PlayerFilter` -- List of players to TP. Accepted values: [0, 1, 2, 3] (default is no players!) Gets the Xth players in the lobby from left to right to warp.\
 `FlashTeleport` -- Return specified players to their original positions before warping, after `Duration`.\
-`WarpBigPickups` -- Will warp BPUs if they are dropped on ground, and # of players teleporting = lobby size. Randomly picks a player to send each BPU to. Won't warp BPUs if `FlashTeleport` is true.\
-`SendBPUsToHost` -- Send all BPUs to host, instead.
+`WarpBigPickups` -- Will warp big pickup items if they are dropped on ground, and number of players teleporting = lobby size. Randomly picks players to send each big pickup item to. Won't warp BPUs if `FlashTeleport` is true.\
+`SendBPUsToHost` -- Send all big pickup items to host, instead.
 
 ### InfectPlayer
 ```
@@ -540,10 +544,10 @@ Can also be used to randomly execute events!
   }
 }
 ```
-`PlayerFilter` - Default is all players!\
+`PlayerFilter` - Default is all players.\
 `InfectionAmount` --  Can be positive or negative! Value between 0.0 - 100.0. Is internally divided by 100 (as pInfection is a percentage). Adds to current infection level.
 
-DamagePlayer
+### DamagePlayer
 ```
 {
   "Type": 20005,
@@ -559,8 +563,8 @@ DamagePlayer
   }
 }
 ```
-`PlayerFilter` - Default is all players!\
-`DamageAmount` - Can be positive or negative! Value between 0.0 - 100.0+. Is internally divided by 4 (as Health is actually 25). You can kill and heal players with this.
+`PlayerFilter` - Default is all players.\
+`DamageAmount` - Can be positive or negative! Value between 0.0 - 100.0. Is internally divided by 4 (as Health is actually 25). You can kill and heal players with this.
 
 
 ### RevivePlayer
@@ -600,7 +604,7 @@ All players is default, so optional if you want to only revive certain players f
 ```
 <b>Fallbacks:</b> `Duration`\
 `Speed` -- Can be positive or negative.\
-Note you must include both `CustomText and `TimerColor` when `UpdateText` is true.
+Note you must include both `CustomText` and `TimerColor` when `UpdateText` is true.
 
 ### Countup
 ```
@@ -629,7 +633,8 @@ Note you must include both `CustomText and `TimerColor` when `UpdateText` is tru
 ```
 <b>Fallbacks:</b> `Duration`\
 <b>LocaleText:</b> `TimerText`, `CustomText`\
-`CustomText` -- MUST include [COUNTUP] to add the counter element! [CMAX] is optional.
+`CustomText` -- MUST include [COUNTUP] to add the counter element! [CMAX] is optional.\
+`TimerColor` -- Accepts most hmtl colors or hex values.
 
 ### ForceCompleteChainPuzzle
 Force completes the first active, matching chained puzzle (FIFO). 
@@ -640,7 +645,7 @@ Force completes the first active, matching chained puzzle (FIFO).
   "Count": 0
 }
 ```
-`Count` -- Force complete X number of scans, if not 0
+`Count` -- Force complete X number of scans, if not 0.
 
 ### SpawnNavMarker
 Spawning a new nav marker.
@@ -673,9 +678,10 @@ Hiding a nav marker
 }
 ```
 <b>LocaleText:</b> `Title`\
+<b>Position Fallbacks:</b> `Position`, `WorldEventObjectFilter`\
 `Duration` -- If not 0, will delete after X seconds. Referencing the index again will spawn a new nav marker.\
 `Count` -- Index of nav marker to hide/unhide.\
-`Style` -- This is a flag enum. So recommend using the string enum unless you know what you're doing.\
+`Style` -- This is a flag enum. So recommend using the enum names unless you know what you're doing.\
 `Title` -- Only shown depending on the `Style`.\
 `Color` -- By default is the R8 purple world event nav marker color.\
 `UsePin` -- Add the little white dot at the bottom of the nav marker.\
@@ -841,11 +847,10 @@ For flashing a fake screen. TLDR it's super jank, and you can return everyone ba
 }
 ```
 <b>WinScreen:</b> `CustomSuccessScreen`\
-`CustomSuccessScreen` -- Accepts: 0 = Default, 1 = Resources Expended, 2 = Signal Lost, 3 = Stack Empty, or a prefab path string to a custom screen!\
-Fuck around and find out.
+`CustomSuccessScreen` -- Accepts: 0 = Default, 1 = Resources Expended, 2 = Signal Lost, 3 = Stack Empty, or a prefab path string to a custom screen!
 
 <details>
-  <summary>(Expand)</summary>
+  <summary>(Fuck around and find out)</summary>
 <br>
 
 ```
@@ -877,7 +882,7 @@ CMP_CREDITS
 </details>
 
 ### PlaySubtitles
-Play and synchronize voice lines without needing a sound event!
+Play and synchronize voice lines without needing a sound event.
 ```
 {
   "Type": 20014,
@@ -889,7 +894,16 @@ Play and synchronize voice lines without needing a sound event!
 Displays subtitles two newlines at a time for the `Duration`.
 
 ### MultiProgression
-Adding a new MP. Can define as many at one time as desired!
+
+<details>
+  <summary>(Image)</summary>
+<br>
+
+![mps in my b4](https://github.com/user-attachments/assets/1997f657-e707-4ee3-8bcc-dd4a0767dc08)
+
+</details>
+
+Adding a new MP. Can define as many at one time as desired.
 ```
 {
   "Type": 20015,
@@ -937,7 +951,7 @@ Removing a MP: Set both `CustomSubObjectiveHeader` and `CustomSubObjective` to 0
 <b>Fallbacks:</b> `Layer` -- If set in non-nested, will use that layer for all nested fields.\
 `Index` -- Required!\
 `IsLayerIndependent` -- If false, that MP will hide/unhide itself from the hud depending on what layer the local player is in.\
-`OverrideTag` -- Default 0 will give [PROGRESSION]. Can be changed to anyting!\
+`OverrideTag` -- Default 0 will give [PROGRESSION.\
 The TextDB ids for the different layer tags are: PROGRESSION `2804195192`, MAIN `1729980802`, SECONDARY `3356421220`, OVERLOAD `192007757`.
 
 ### PlayWaveRoarSound
@@ -956,9 +970,10 @@ The TextDB ids for the different layer tags are: PROGRESSION `2804195192`, MAIN 
   },
   "WorldEventObjectFilter": ""
 ```
+<b>Position Fallbacks:</b> `Position`, `WorldEventObjectFilter`
 
 ### CustomHudText
-Basically, the disable error alarm on terminal text on the hud.
+Basically, the "disable error alarm on terminal" text on the hud.
 ```
 {
   "Type": 20017,
@@ -1000,3 +1015,131 @@ Note that unlike `Countdown`, `Countup`, and `CustomHudText`, starting a new `Sp
 `Message` -- Optionally can include [TIMER] or [PERCENT] to show in text.\
 `Style` -- Changes the color and flashing of the text and progress bar.\
 `Priority` -- In vanilla: Reactor (-1), ChainPuzzles & Downed msg (0), and Uplinks (10). The highest priority message and progress bar will be displayed.
+
+### ForcePlayPlayerDialogue
+```
+{
+  "Type": 20019,
+  "Duration": 0.0,
+  "DialogueID": 0,
+  "PlayerDialogue": {
+    "Type": "Closest",              // Accepted enums: Closest, Specific, Random
+    "CharacterID": 0,
+    "IntensityState": "Exploration" // Accepted enums: Exploration, Stealth, Encounter, Combat
+  },
+  "Position": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+  },
+  "WorldEventObjectFilter": ""
+}
+```
+<b>Position Fallbacks:</b> `Position`, `WorldEventObjectFilter`\
+`Duration` -- How long to display the dialogue subtitles for. Default 4 seconds.\
+`CharacterID` -- Woods (0), Dauda (1), Hackett (2), Bishop (3)\
+`IntensityState` -- Some player dialogue events will only play in certain intensity states, or change depending on the state.
+
+### SetTerminalLog
+```
+{
+  "Type": 20020,
+  "Dimension": 0,
+  "Layer": 0,
+  "LocalIndex": 0,
+  "TerminalLog": {
+    "TerminalIndex": 0,
+    "Type": "Add", // Accepted enums: Add, Remove          
+    "FileName": "",
+    "FileContent": 0,
+    "AttachedAudioFile": 0,
+    "AttachedAudioByteSize": 0,
+    "PlayerDialogToTriggerAfterAudio": 0,
+    "EventsOnFileRead": []
+  }
+}
+```
+<b>LocaleText:</b> `FileContent`\
+`FileContent` -- Maybe probably only compatible with `LogLibrary` if you use a TextDB id.\
+`EventsOnFileRead` -- Events will only activate once.
+
+### SetPocketItem
+
+<details>
+  <summary>(Image)</summary>
+<br>
+
+![john fortnite](https://github.com/user-attachments/assets/306aa03a-ef12-4de3-8f69-2beb8461c6ce)
+
+</details>
+
+Add custom (fake) objective items to the hud. Can define as many at one time as desired.
+```
+{
+  "Type": 20021,
+  "ObjectiveItems": [
+    {
+      "Index": 0,
+      "Count": 1,
+      "IsOnTop": true,
+      "ItemName": 0,
+      "TagType": "Custom", // Accepted enums: Custom, Specific, Random, Closest
+      "PlayerIndex": 0
+      "CustomTag": ""
+    }
+  ]
+}
+```
+Changing the count of an item. 
+```
+{
+  "Type": 20021,
+  "ObjectiveItems": [
+    {
+      "Index": 0,
+      "Count": 2 // sets the count to 2
+    }
+  ]
+}
+```
+Removing an item.
+```
+{
+  "Type": 20021,
+  "ObjectiveItems": [
+    {
+      "Index": 0,
+      "Count": 0
+    }
+  ]
+}
+```
+<b>Fallbacks:</b> `Count` -- If set in non-nested, will use that count for all nested fields.\
+<b>LocaleText:</b> `ItemName`\
+`Index` -- Required!\
+`IsOnTop` -- Add the item to the top of the list of objective items, or the bottom.\
+`TagType` -- Owner of the item. Does nothing if `PlayerIndex` does not exist in the lobby, or `CustomTag` is empty.
+
+### DoInteractWeakDoorsInZone
+```
+{
+  "Type": 20022,
+  "DimensionIndex": 0,
+  "Layer": 0,
+  "LocalIndex": 0,
+  "Enabled": true
+}
+```
+`Enabled` -- If true, open all weakdoors in zone. If false, close all weakdoors in zone.
+
+### ToggleInteractWeakDoorsInZone
+```
+{
+  "Type": 20023,
+  "DimensionIndex": 0,
+  "Layer": 0,
+  "LocalIndex": 0,
+  "Enabled": true
+}
+```
+`Enabled` -- If true, apply `Blackout` to all weakdoors in zone. If false, disable `Blackout` on all weakdoors in zone.
