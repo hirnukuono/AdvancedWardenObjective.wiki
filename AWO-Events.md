@@ -679,7 +679,7 @@ Hiding a nav marker
 ```
 <b>LocaleText:</b> `Title`\
 <b>Position Fallbacks:</b> `Position`, `WorldEventObjectFilter`\
-`Duration` -- If not 0, will delete after X seconds. Referencing the index again will spawn a new nav marker.\
+`Duration` -- If not 0, will fade out and delete after X seconds. Referencing the index again will spawn a new nav marker.\
 `Count` -- Index of nav marker to hide/unhide.\
 `Style` -- This is a flag enum. So recommend using the enum names unless you know what you're doing.\
 `Title` -- Only shown depending on the `Style`.\
