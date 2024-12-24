@@ -389,14 +389,14 @@ Can be used to hide custom comamnds defined in LevelLayoutDB as well.
   "HideTerminalCommand": {
     "TerminalIndex": 0,
     "CommandEnum": 0,
-    "CommandNumber": 0, // internally incremented by +50
+    "CommandNumber": 0,
     "DeleteCommand": false
   }
 }
 ```
 `CommandEnum` -- Use to hide vanilla commands.\
-`CommandNumber` -- Use to hide commands added by AWO.\
-`DeleteCommand` -- <i>Should</i> delete the command from the terminal.
+`CommandNumber` -- 1 = UniqueCommand1 ~ 5 = UniqueCommand5. Add 50 if hiding command added by `AddTerminalCommand`.\
+`DeleteCommand` -- <i>Should</i> delete the command from the terminal?
 
 ### UnhideTerminalCommand
 Can be used to unhide custom comamnds defined in LevelLayoutDB as well. 
@@ -414,7 +414,7 @@ Can be used to unhide custom comamnds defined in LevelLayoutDB as well.
 }
 ```
 `CommandEnum` -- Use to hide vanilla commands.\
-`CommandNumber` -- Use to hide commands added by AWO.
+`CommandNumber` -- 1 = UniqueCommand1 ~ 5 = UniqueCommand5. Add 50 if unhiding command added by `AddTerminalCommand`.
 
 ### AddChainPuzzleToSecurityDoor 
 May be incompatible with Inas's `ExtraChainedPuzzleCustomization`.
