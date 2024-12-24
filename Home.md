@@ -99,3 +99,6 @@ Any field marked with `LocaleText` accepts both a TextDB id and a string. This i
 For events with duplicate nested and non-nested fields (a common one being `Duration`), a "fallback" has been implemented to determine which field to use. To support backwards compatiblilty with older AWO event datablocks, the nested field will be selected first if it is not its default value. Otherwise, the non-nested field will be used. For some events, a warning will be outputted in the console if both fields are their default values. 
 \
 Example: in `Countdown`, the nested `Duration` field is 10 but the non-nested `Duration` is 0. In this scenario, the duration used for the event will be 10.
+
+## Custom Success Screens
+AWO also adds support for custom success screens. This wiki won't go into how to make them, but to use them simply add the prefab path to `RundownDB` -> `SpecialOverrideData` -> `CustomSuccessScreen` for the level. Or use the `SetSuccessScreen` event.
