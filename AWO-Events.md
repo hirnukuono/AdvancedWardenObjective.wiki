@@ -109,7 +109,7 @@ Solves the alarm on the door, not the actual chain puzzle.
 "EventsOnProgress": [
   {
     "Progress": 0.0,  // range from 0.0 - 1.0
-    "Events": []      // events will only activate once!
+    "Events": []      // events will only activate once! make sure they are in order of execution
   }
 ]
 ```
@@ -311,7 +311,7 @@ Enables adding more than 5 terminal commands to a terminal!
   "LocalIndex": 0,
   "AddTerminalCommand": {
     "TerminalIndex": 0,
-    "CommandNumber": 6, // internally incremented by +50
+    "CommandNumber": 0,
     "Command": "",
     "CommandDesc": 0,
     "AutoIndentCommandDesc": false,
@@ -323,6 +323,29 @@ Enables adding more than 5 terminal commands to a terminal!
 ```
 <b>LocaleText:</b> `CommandDesc`\
 Pretty much identical to adding a terminal command in LevelLayoutDB.\
+`CommandNumber` --  Internally incremented by +50. Is a byte so probably cannot exceed like 205 (255).\
+
+### HideTerminalCommand
+Can be used to hide custom commands defined in LevelLayoutDB as well.\
+Might have some trouble when hiding AWO-added commands.
+```
+{
+  "Type": 10025,
+  "Dimension": 0,
+  "Layer": 0,
+  "LocalIndex": 0,
+  "HideTerminalCommand": {
+    "TerminalIndex": 0,
+    "CommandEnum": 0,
+    "CommandNumber": 0,
+    "DeleteCommand": false
+  }
+}
+```
+Note that `CommandEnum` and `CommandNumber` are mutually exclusive!\
+`CommandEnum` -- Use to hide vanilla commands.\
+`CommandNumber` -- Use to hide commands added by AWO.\
+`DeleteCommand` -- Deletes the command from the terminal.\
 List of TERM_Command enums, for your convenience (byte values):
 
 <details>
@@ -378,28 +401,10 @@ Info
 
 </details>
 
-### HideTerminalCommand
-Can be used to hide custom comamnds defined in LevelLayoutDB as well. 
-```
-{
-  "Type": 10025,
-  "Dimension": 0,
-  "Layer": 0,
-  "LocalIndex": 0,
-  "HideTerminalCommand": {
-    "TerminalIndex": 0,
-    "CommandEnum": 0,
-    "CommandNumber": 0,
-    "DeleteCommand": false
-  }
-}
-```
-`CommandEnum` -- Use to hide vanilla commands.\
-`CommandNumber` -- 1 = UniqueCommand1 ~ 5 = UniqueCommand5. Add 50 if hiding command added by `AddTerminalCommand`.\
-`DeleteCommand` -- <i>Should</i> delete the command from the terminal?
 
 ### UnhideTerminalCommand
-Can be used to unhide custom comamnds defined in LevelLayoutDB as well. 
+Can be used to unhide custom comamnds defined in LevelLayoutDB as well. \
+Might have some trouble when unhiding AWO-added commands.
 ```
 {
   "Type": 10026,
@@ -413,8 +418,9 @@ Can be used to unhide custom comamnds defined in LevelLayoutDB as well.
   }
 }
 ```
+Note that `CommandEnum` and `CommandNumber` are mutually exclusive!\
 `CommandEnum` -- Use to hide vanilla commands.\
-`CommandNumber` -- 1 = UniqueCommand1 ~ 5 = UniqueCommand5. Add 50 if unhiding command added by `AddTerminalCommand`.
+`CommandNumber` -- Use to hide commands added by AWO.
 
 ### AddChainPuzzleToSecurityDoor 
 May be incompatible with Inas's `ExtraChainedPuzzleCustomization`.
@@ -627,7 +633,7 @@ Note you must include both `CustomText` and `TimerColor` when `UpdateText` is tr
 "EventsOnProgress": [
   {
     "Progress": 0.0,  // range from 0.0 - 1.0
-    "Events": []      // events will only activate once!
+    "Events": []      // events will only activate once! make sure they are in order of execution
   }
 ]
 ```
@@ -1006,7 +1012,7 @@ Note that unlike `Countdown`, `Countup`, and `CustomHudText`, starting a new `Sp
 "EventsOnProgress": [
   {
     "Progress": 0.0,  // range from 0.0 - 1.0
-    "Events": []      // events will only activate once!
+    "Events": []      // events will only activate once! make sure they are in order of execution
   }
 ]
 ```
