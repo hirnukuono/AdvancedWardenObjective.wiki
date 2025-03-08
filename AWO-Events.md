@@ -20,6 +20,7 @@ Note that opening the door again will trigger any EventsOnOpen.
   "Layer": 0,
   "LocalIndex": 0,
   "SpecialText": 0 
+}
 ```
 <b>LocaleText:</b> `SpecialText`
 
@@ -81,18 +82,19 @@ Solves the alarm on the door, not the actual chain puzzle.
 ### ForceCompleteLevel
 ```
 {
-  "Type": 10008,
+  "Type": 10008
 }
 ```
 
 ### ForceFailLevel
 ```
 {
-  "Type": 10009,
+  "Type": 10009
 }
 ```
 
 ### Countdown
+If using this event in "EventsOnElevatorLand", add a small delay.
 ```
 {
   "Type": 10010,
@@ -138,7 +140,7 @@ If `Enabled` is true, insta-fail the level when any player goes down.
 ### KillAllPlayers
 ```
 {
-  "Type": 10013,
+  "Type": 10013
 }
 ```
 
@@ -186,7 +188,6 @@ If `Enabled` is true, insta-fail the level when any player goes down.
   "SpecialNumber": -1
 }
 ```
-`Enabled` -- If true, use the NoiseEventMechanism. If false, use original implementation.\
 `SpecialNumber` -- If -1, use all areas in zone. Otherwise use specific area.
 
 ### CleanupEnemiesInZone
@@ -247,9 +248,9 @@ Will attempt to spawn hibernates 3.5 meters from players and 2.3 meters from oth
 ```
 {
   "Type": 10020,
-  "Layer": 0,
   "DimensionIndex": 0,
-  "LocalIndex": 0,,
+  "Layer": 0,
+  "LocalIndex": 0,
   "Position": {
     "x": 0.0,
     "y": 0.0,
@@ -272,7 +273,7 @@ Will attempt to spawn hibernates 3.5 meters from players and 2.3 meters from oth
 Kinda buggy, don't recommend. 
 ```
 {
-  "Type": 10021,
+  "Type": 10021
 }
 ```
 
@@ -306,7 +307,7 @@ Enables adding more than 5 terminal commands to a terminal!
 ```
 {
   "Type": 10024,
-  "Dimension": 0,
+  "DimensionIndex": 0,
   "Layer": 0,
   "LocalIndex": 0,
   "AddTerminalCommand": {
@@ -323,7 +324,7 @@ Enables adding more than 5 terminal commands to a terminal!
 ```
 <b>LocaleText:</b> `CommandDesc`\
 Pretty much identical to adding a terminal command in LevelLayoutDB.\
-`CommandNumber` --  Internally incremented by +50. Is a byte so probably cannot exceed like 205 (255).\
+`CommandNumber` --  Internally incremented by +50. Is a byte so probably cannot exceed like 205 (out of 255).\
 
 ### HideTerminalCommand
 Can be used to hide custom commands defined in LevelLayoutDB as well.\
@@ -331,7 +332,7 @@ Might have some trouble when hiding AWO-added commands.
 ```
 {
   "Type": 10025,
-  "Dimension": 0,
+  "DimensionIndex": 0,
   "Layer": 0,
   "LocalIndex": 0,
   "HideTerminalCommand": {
@@ -353,50 +354,51 @@ List of TERM_Command enums, for your convenience (byte values):
 <br>
 
 ```
-None,
-Help,
-Commands,
-Cls,
-Exit,
-Open,
-Close,
-Activate,
-Deactivate,
-EmptyLine,
-InvalidCommand,
-DownloadData,
-ViewSecurityLog,
-Override,
-DisableAlarm,
-Locate,
-ActivateBeacon,
-Find,
-ShowList,
-Query,
-Ping,
-ReactorStartup,
-ReactorVerify,
-ReactorShutdown,
-WardenObjectiveSpecialCommand,
-TerminalUplinkConnect,
-TerminalUplinkVerify,
-TerminalUplinkConfirm,
-ListLogs,
-ReadLog,
-Start,
-TryUnlockingTerminal,
-WardenObjectiveGatherCommand,
-TerminalCorruptedUplinkConnect,
-TerminalCorruptedUplinkVerify,
-TimedConnectionSend,
-TimedConnectionVerify,
-UsedCommand,
-UniqueCommand1,
-UniqueCommand2,
-UniqueCommand3,
-UniqueCommand4,
-UniqueCommand5,
-Info
+None = 0,
+Help = 1,
+Commands = 2,
+Cls = 3,
+Exit = 4,
+Open = 5,
+Close = 6,
+Activate = 7,
+Deactivate = 8,
+EmptyLine = 9,
+InvalidCommand = 10,
+DownloadData = 11,
+ViewSecurityLog = 12,
+Override = 13,
+DisableAlarm = 14,
+Locate = 15,
+ActivateBeacon = 16,
+Find = 17,
+ShowList = 18,
+Query = 19,
+Ping = 20,
+ReactorStartup = 21,
+ReactorVerify = 22,
+ReactorShutdown = 23,
+WardenObjectiveSpecialCommand = 24,
+TerminalUplinkConnect = 25,
+TerminalUplinkVerify = 26,
+TerminalUplinkConfirm = 27,
+ListLogs = 28,
+ReadLog = 29,
+Start = 30,
+TryUnlockingTerminal = 31,
+WardenObjectiveGatherCommand = 32,
+TerminalCorruptedUplinkConnect = 33,
+TerminalCorruptedUplinkVerify = 34,
+TimedConnectionSend = 35,
+TimedConnectionVerify = 36,
+UsedCommand = 37,
+UniqueCommand1 = 38,
+UniqueCommand2 = 39,
+UniqueCommand3 = 40,
+UniqueCommand4 = 41,
+UniqueCommand5 = 42,
+Info = 43,
+MAX_COUNT = 44
 ```
 
 </details>
@@ -408,9 +410,9 @@ Might have some trouble when unhiding AWO-added commands.
 ```
 {
   "Type": 10026,
-  "LocalIndex": 0,
-  "Dimension": 0,
+  "DimensionIndex": 0,
   "Layer": 0,
+  "LocalIndex": 0,  
   "UnhideTerminalCommand": {
     "TerminalIndex": 0,
     "CommandNumber": 0,
@@ -430,15 +432,16 @@ May be incompatible with Inas's `ExtraChainedPuzzleCustomization`.
   "DimensionIndex": 0,
   "Layer": 0,
   "LocalIndex": 0,
-  "ChainPuzzle": 0
+  "ChainPuzzle": 0,
+  "SpecialNumber": -1
 }
 ```
+<b>Fallbacks:</b> `ChainPuzzle`, `SpecialNumber`\
 
 ## Amor's Events
 ### NestedEvent
 Useful for multi-conditioned events, or checking a condition after a delay.
 ```
-// 
 {
   "Type": 20000,
   "NestedEvent": {
@@ -648,9 +651,11 @@ Force completes the first active, matching chained puzzle (FIFO).
 {
   "Type": 20009,
   "ChainPuzzle": 0,
-  "Count": 0
+  "Count": 0,
+  "SpecialNumber": -1
 }
 ```
+<b>Fallbacks:</b> `ChainPuzzle`, `SpecialNumber`\
 `Count` -- Force complete X number of scans, if not 0.
 
 ### SpawnNavMarker
@@ -920,7 +925,7 @@ Adding a new MP. Can define as many at one time as desired.
       "CustomSubObjective": 0,
       "Index": 0,
       "Priority": 1,
-      "Layer": 0
+      "Layer": 0,
       "IsLayerIndependent": true,
       "OverrideTag": 0
     }
@@ -935,7 +940,8 @@ Updating text for a MP.
     {
       "CustomSubObjectiveHeader": 0,
       "CustomSubObjective": 0,
-      "Index": 0
+      "Index": 0,
+      "OverrideTag": 0
     }
   ]
 }
@@ -948,7 +954,8 @@ Removing a MP: Set both `CustomSubObjectiveHeader` and `CustomSubObjective` to 0
     {
       "CustomSubObjectiveHeader": 0,
       "CustomSubObjective": 0,
-      "Index": 0
+      "Index": 0,
+      "OverrideTag": 0
     }
   ]
 }
@@ -996,6 +1003,7 @@ Basically, the "disable error alarm on terminal" text on the hud.
 Basically, the part of the hud used for reactors, chained puzzles, and uplinks.\
 Note that unlike `Countdown`, `Countup`, and `CustomHudText`, starting a new `SpecialHudTimer` will not terminate the previous one.
 ```
+{
   "Type": 20018,
   "Duration": 0.0,
   "SpecialHudTimer": {
@@ -1030,7 +1038,7 @@ Note that unlike `Countdown`, `Countup`, and `CustomHudText`, starting a new `Sp
   "DialogueID": 0,
   "PlayerDialogue": {
     "Type": "Closest",              // Accepted enums: Closest, Specific, Random
-    "CharacterID": 0,
+    "CharacterID": 0,               // Woods, Dauda, Hackett, Bishop
     "IntensityState": "Exploration" // Accepted enums: Exploration, Stealth, Encounter, Combat
   },
   "Position": {
@@ -1050,7 +1058,7 @@ Note that unlike `Countdown`, `Countup`, and `CustomHudText`, starting a new `Sp
 ```
 {
   "Type": 20020,
-  "Dimension": 0,
+  "DimensionIndex": 0,
   "Layer": 0,
   "LocalIndex": 0,
   "TerminalLog": {
@@ -1058,6 +1066,7 @@ Note that unlike `Countdown`, `Countup`, and `CustomHudText`, starting a new `Sp
     "Type": "Add", // Accepted enums: Add, Remove          
     "FileName": "",
     "FileContent": 0,
+    "FileContentOriginalLanguage": 1,
     "AttachedAudioFile": 0,
     "AttachedAudioByteSize": 0,
     "PlayerDialogToTriggerAfterAudio": 0,
@@ -1090,7 +1099,7 @@ Add custom (fake) objective items to the hud. Can define as many at one time as 
       "IsOnTop": true,
       "ItemName": 0,
       "TagType": "Custom", // Accepted enums: Custom, Specific, Random, Closest
-      "PlayerIndex": 0
+      "PlayerIndex": 0,
       "CustomTag": ""
     }
   ]
