@@ -212,6 +212,8 @@ If `Enabled` is true, insta-fail the level when any player goes down.
 
 ### SpawnHibernateInZone
 Will attempt to spawn hibernates 3.5 meters from players and 2.3 meters from other enemies.
+\
+Originally added by Inas.
 ```
 {
   "Type": 10019,
@@ -245,6 +247,8 @@ Will attempt to spawn hibernates 3.5 meters from players and 2.3 meters from oth
 
 
 ### SpawnScoutInZone
+\
+Originally added by Inas.
 ```
 {
   "Type": 10020,
