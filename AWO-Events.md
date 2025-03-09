@@ -95,6 +95,8 @@ Solves the alarm on the door, not the actual chain puzzle.
 
 ### Countdown
 If using this event in "EventsOnElevatorLand", add a small delay.
+\
+Starting a new `Countdown`, `Countup`, or `CustomHudTimer` will terminate the previous one, and will not execute anymore of its events.
 ```
 {
   "Type": 10010,
@@ -616,10 +618,16 @@ All players is default, so optional if you want to only revive certain players f
 }
 ```
 <b>Fallbacks:</b> `Duration`\
-`Speed` -- Can be positive or negative.\
+`Speed` -- Can be positive or negative. Does nothing for `Countdown`.
+\
+`CustomText` -- Confusingly, for `Countdown` it updates the timer title text and for `Countup` it updates the `CustomText` where the counter is.
+\
 Note you must include both `CustomText` and `TimerColor` when `UpdateText` is true.
 
 ### Countup
+If you're familiar with Lockout 2 E1's heat gimmick, this is very similiar to that! If using this event in "EventsOnElevatorLand", add a small delay.
+\
+Starting a new `Countdown`, `Countup`, or `CustomHudTimer` will terminate the previous one, and will not execute anymore of its events.
 ```
 {
   "Type": 20008,
@@ -990,7 +998,9 @@ The TextDB ids for the different layer tags are: PROGRESSION `2804195192`, MAIN 
 <b>Position Fallbacks:</b> `Position`, `WorldEventObjectFilter`
 
 ### CustomHudText
-Basically, the "disable error alarm on terminal" text on the hud.
+Basically, the "disable error alarm on terminal" text on the hud. If using this event in "EventsOnElevatorLand", add a small delay.
+\
+Starting a new `Countdown`, `Countup`, or `CustomHudTimer` will terminate the previous one, and will not execute anymore of its events.
 ```
 {
   "Type": 20017,
@@ -1004,7 +1014,8 @@ Basically, the "disable error alarm on terminal" text on the hud.
 <b>LocaleText:</b> `Title`, `Body`
 
 ### SpecialHudTimer
-Basically, the part of the hud used for reactors, chained puzzles, and uplinks.\
+Basically, the part of the hud used for reactors, chained puzzles, and uplinks. If using this event in "EventsOnElevatorLand", add a small delay.
+\
 Note that unlike `Countdown`, `Countup`, and `CustomHudText`, starting a new `SpecialHudTimer` will not terminate the previous one.
 ```
 {
