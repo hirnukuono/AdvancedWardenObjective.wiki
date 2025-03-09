@@ -94,15 +94,14 @@ Solves the alarm on the door, not the actual chain puzzle.
 ```
 
 ### Countdown
-If using this event in "EventsOnElevatorLand", add a small delay.
-\
-Starting a new `Countdown`, `Countup`, or `CustomHudTimer` will terminate the previous one, and will not execute anymore of its events.
+If using this event in "EventsOnElevatorLand", add a small delay.\
+Starting a new `Countdown`, `Countup`, or `CustomHudText` will terminate the previous one, and will not execute anymore of its events.
 ```
 {
   "Type": 10010,
   "Duration": 10.0,
   "Countdown": {  
-    "TimerText": 0,
+    "TitleText": 0,
     "TimerColor": "red",
     "EventsOnProgress": [],
     "EventsOnDone": []
@@ -112,13 +111,14 @@ Starting a new `Countdown`, `Countup`, or `CustomHudTimer` will terminate the pr
 ```
 "EventsOnProgress": [
   {
-    "Progress": 0.0,  // range from 0.0 - 1.0
-    "Events": []      // events will only activate once! make sure they are in order of execution
+    "Progress": 0.0,  // clamped range from 0.0 - 1.0
+    "Events": []      
   }
 ]
 ```
 <b>Fallbacks:</b> `Duration`\
-<b>LocaleText:</b> `TimerText`\
+<b>LocaleText:</b> `TitleText`\
+`TitleText` proxies `TimerText`.\
 `TimerColor` -- Accepts most hmtl colors or hex values.
 
 ### SetLevelFailCheckEnabled
@@ -249,7 +249,6 @@ Originally added by Inas.
 
 
 ### SpawnScoutInZone
-\
 Originally added by Inas.
 ```
 {
@@ -611,32 +610,33 @@ All players is default, so optional if you want to only revive certain players f
   "AdjustTimer": {
     "Duration": 0.0,
     "Speed": 0.0,
-    "UpdateText": true,
-    "CustomText": 0,
+    "UpdateTitleText": false,
+    "TitleText": 0,
+    "UpdateBodyText": false,
+    "BodyText": 0,
+    "UpdateColor": false,
     "TimerColor": "red"
   }
 }
 ```
 <b>Fallbacks:</b> `Duration`\
-`Speed` -- Can be positive or negative. Does nothing for `Countdown`.
-\
-`CustomText` -- Confusingly, for `Countdown` it updates the timer title text and for `Countup` it updates the `CustomText` where the counter is.
-\
-Note you must include both `CustomText` and `TimerColor` when `UpdateText` is true.
+`UpdateBodyText` proxies `UpdateText`.\
+`BodyText` proxies `CustomText`.\
+`Speed` -- Can be positive or negative. Does nothing for `Countdown`.\
+`UpdateColor` -- Will override to true if `UpdateBodyText` is true and `BodyText` is not empty (arbitrary older datablocks backwards compatibility).
 
 ### Countup
-If you're familiar with Lockout 2 E1's heat gimmick, this is very similiar to that! If using this event in "EventsOnElevatorLand", add a small delay.
-\
-Starting a new `Countdown`, `Countup`, or `CustomHudTimer` will terminate the previous one, and will not execute anymore of its events.
+If you're familiar with Lockout 2 E1's heat gimmick, this is similar to that! If using this event in "EventsOnElevatorLand", add a small delay.\
+Starting a new `Countdown`, `Countup`, or `CustomHudText` will terminate the previous one, and will not execute anymore of its events.
 ```
 {
   "Type": 20008,
-  "Duration": 0.0,
+  "Duration": 10.0,
   "Countup": {
     "StartValue": 0.0,
     "Speed": 1.0,
-    "TimerText": 0,
-    "CustomText": 0,
+    "TitleText": 0,
+    "BodyText": "[COUNTUP]",
     "TimerColor": "red",
     "DecimalPoints": 0,
     "EventsOnProgress": [],
@@ -647,14 +647,16 @@ Starting a new `Countdown`, `Countup`, or `CustomHudTimer` will terminate the pr
 ```
 "EventsOnProgress": [
   {
-    "Progress": 0.0,  // range from 0.0 - 1.0
-    "Events": []      // events will only activate once! make sure they are in order of execution
+    "Progress": 0.0,  // clamped range from 0.0 - 1.0
+    "Events": []      
   }
 ]
 ```
 <b>Fallbacks:</b> `Duration`\
-<b>LocaleText:</b> `TimerText`, `CustomText`\
-`CustomText` -- MUST include [COUNTUP] to add the counter element! [CMAX] is optional.\
+<b>LocaleText:</b> `TimerText`, `BodyText`\
+`TitleText` proxies `TimerText`.\
+`BodyText` proxies `CustomText`.\
+`BodyText` -- MUST include [COUNTUP] to add the counter element! [CMAX] is optional.\
 `TimerColor` -- Accepts most hmtl colors or hex values.
 
 ### ForceCompleteChainPuzzle
@@ -909,7 +911,7 @@ Play and synchronize voice lines without needing a sound event.
 ```
 {
   "Type": 20014,
-  "Duration": 0.0,
+  "Duration": 4.0,
   "SoundSubtitle": 0
 }
 ```
@@ -1000,7 +1002,7 @@ The TextDB ids for the different layer tags are: PROGRESSION `2804195192`, MAIN 
 ### CustomHudText
 Basically, the "disable error alarm on terminal" text on the hud. If using this event in "EventsOnElevatorLand", add a small delay.
 \
-Starting a new `Countdown`, `Countup`, or `CustomHudTimer` will terminate the previous one, and will not execute anymore of its events.
+Starting a new `Countdown`, `Countup`, or `CustomHudText` will terminate the previous one, and will not execute anymore of its events.
 ```
 {
   "Type": 20017,
@@ -1016,11 +1018,11 @@ Starting a new `Countdown`, `Countup`, or `CustomHudTimer` will terminate the pr
 ### SpecialHudTimer
 Basically, the part of the hud used for reactors, chained puzzles, and uplinks. If using this event in "EventsOnElevatorLand", add a small delay.
 \
-Note that unlike `Countdown`, `Countup`, and `CustomHudText`, starting a new `SpecialHudTimer` will not terminate the previous one.
+Note that unlike `Countdown`, `Countup`, and `CustomHudText`, starting a new `SpecialHudTimer` will <b>not</b> terminate the previous one.
 ```
 {
   "Type": 20018,
-  "Duration": 0.0,
+  "Duration": 10.0,
   "SpecialHudTimer": {
     "Message": 0,
     "Style": "Default", // Accepted enums: Default, Message, Bioscan, Warning, BioscanAlarm
@@ -1034,8 +1036,8 @@ Note that unlike `Countdown`, `Countup`, and `CustomHudText`, starting a new `Sp
 ```
 "EventsOnProgress": [
   {
-    "Progress": 0.0,  // range from 0.0 - 1.0
-    "Events": []      // events will only activate once! make sure they are in order of execution
+    "Progress": 0.0,  // clamped range from 0.0 - 1.0
+    "Events": []      
   }
 ]
 ```
