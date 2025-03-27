@@ -8,5 +8,5 @@ New fields:
 
 ### SpawnEnemyOnPoint
 New fields:
-* `Position` -- If not default value, play non-global sounds from position.
+* `Position` -- If not default value, spawn enemies from position. Note: must be on, above, or below valid nav mesh to spawn.
 * `Count` -- Spawn X number of enemies, if not 0.
