@@ -11,7 +11,7 @@ These are the fields that will be deserialized from JSON and interpreted by AWO.
 <br>
 
 Unless you hate yourself, please don't actually copy paste this block for your AWO events lol.
-```json
+```jsonc
 {
   "Type": 0,
   "Condition": {
@@ -90,7 +90,7 @@ Unless you hate yourself, please don't actually copy paste this block for your A
   - `SpecialBool` is currently unused.
   - `WorldEventObjectFilter` proxies `SpecialText`.
   - `EventLoop` proxies `StartEventLoop`.
-  - `SubObjective` and `Fog` <i>should(?)</i> work on any AWO event if `DoUpdate` is true, but using the vanilla warden event equivalents instead is recommended.
+  - `SubObjective` and `Fog` <i>should</i> work on any AWO event if `DoUpdate` is true, but using the vanilla warden event equivalents instead is recommended.
 
 ### LocaleText
 Any field marked with `LocaleText` accepts both a TextDB id and a string. This includes: `WardenIntel`, `SoundSubtitle`, and `SpecialText`.
