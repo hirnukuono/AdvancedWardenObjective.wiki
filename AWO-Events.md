@@ -2,7 +2,7 @@
 ## Flow's Events
 ### CloseSecurityDoor
 Note that opening the door again will trigger any EventsOnOpen.
-```
+```jsonc
 {
   "Type": 10000,
   "DimensionIndex": 0,
@@ -13,7 +13,7 @@ Note that opening the door again will trigger any EventsOnOpen.
 ```
 
 ### LockSecurityDoor
-```
+```jsonc
 {
   "Type": 10001,
   "DimensionIndex": 0,
@@ -30,7 +30,7 @@ Note that opening the door again will trigger any EventsOnOpen.
 ```
 
 ### TriggerSecurityDoorAlarm
-```
+```jsonc
 {
   "Type": 10003,
   "DimensionIndex": 0,
@@ -41,7 +41,7 @@ Note that opening the door again will trigger any EventsOnOpen.
 
 ### SolveSecurityDoorAlarm
 Solves the alarm on the door, not the actual chain puzzle.
-```
+```jsonc
 {
   "Type": 10004,
   "DimensionIndex": 0,
@@ -51,7 +51,7 @@ Solves the alarm on the door, not the actual chain puzzle.
 ```
 
 ### StartReactor
-```
+```jsonc
 {
   "Type": 10005,
   "Layer": 0
@@ -59,7 +59,7 @@ Solves the alarm on the door, not the actual chain puzzle.
 ```
 
 ### ModifyReactorWaveState
-```
+```jsonc
 {
   "Type": 10006,
   "Layer": 0,
@@ -72,7 +72,7 @@ Solves the alarm on the door, not the actual chain puzzle.
 ```
 
 ### ForceCompleteReactor
-```
+```jsonc
 {
   "Type": 10007,
   "Layer": 0
@@ -80,14 +80,14 @@ Solves the alarm on the door, not the actual chain puzzle.
 ```
 
 ### ForceCompleteLevel
-```
+```jsonc
 {
   "Type": 10008
 }
 ```
 
 ### ForceFailLevel
-```
+```jsonc
 {
   "Type": 10009
 }
@@ -96,7 +96,7 @@ Solves the alarm on the door, not the actual chain puzzle.
 ### Countdown
 If using this event in "EventsOnElevatorLand", add a small delay.\
 Starting a new `Countdown`, `Countup`, or `CustomHudText` will terminate the previous one, and will not execute anymore of its events.
-```
+```jsonc
 {
   "Type": 10010,
   "Duration": 10.0,
@@ -123,7 +123,7 @@ Starting a new `Countdown`, `Countup`, or `CustomHudText` will terminate the pre
 
 ### SetLevelFailCheckEnabled
 If `Enabled` is false, the level will not end even if all players are downed.
-```
+```jsonc
 {
   "Type": 10011,
   "Enabled": true
@@ -132,7 +132,7 @@ If `Enabled` is false, the level will not end even if all players are downed.
 
 ### SetLevelFailWhenAnyPlayerDowned
 If `Enabled` is true, insta-fail the level when any player goes down.
-```
+```jsonc
 {
   "Type": 10012,
   "Enabled": true
@@ -140,14 +140,14 @@ If `Enabled` is true, insta-fail the level when any player goes down.
 ```
 
 ### KillAllPlayers
-```
+```jsonc
 {
   "Type": 10013
 }
 ```
 
 ### KillPlayersInZone
-```
+```jsonc
 {
   "Type": 10014,
   "DimensionIndex": 0,
@@ -162,7 +162,7 @@ If `Enabled` is true, insta-fail the level when any player goes down.
 ```
 
 ### SetLightDataInZone
-```
+```jsonc
 {
   "Type": 10016,
   "DimensionIndex": 0,
@@ -180,7 +180,7 @@ If `Enabled` is true, insta-fail the level when any player goes down.
 `Seed` -- 0 means it's random each time the event executes.
 
 ### AlertEnemiesInZone
-```
+```jsonc
 {
   "Type": 10017,
   "DimensionIndex": 0,
@@ -193,7 +193,7 @@ If `Enabled` is true, insta-fail the level when any player goes down.
 `SpecialNumber` -- If -1, use all areas in zone. Otherwise use specific area.
 
 ### CleanupEnemiesInZone
-```
+```jsonc
 {
   "Type": 10018,
   "DimensionIndex": 0,
@@ -216,7 +216,7 @@ If `Enabled` is true, insta-fail the level when any player goes down.
 Will attempt to spawn hibernates 3.5 meters from players and 2.3 meters from other enemies.
 \
 Originally added by Inas.
-```
+```jsonc
 {
   "Type": 10019,
   "DimensionIndex": 0,
@@ -250,7 +250,7 @@ Originally added by Inas.
 
 ### SpawnScoutInZone
 Originally added by Inas.
-```
+```jsonc
 {
   "Type": 10020,
   "DimensionIndex": 0,
@@ -276,14 +276,14 @@ Originally added by Inas.
 
 ### SaveCheckpoint
 Kinda buggy, don't recommend. 
-```
+```jsonc
 {
   "Type": 10021
 }
 ```
 
 ### MoveExtractionWorldPosition
-```
+```jsonc
 {
   "Type": 10022,
   "Position": {
@@ -298,7 +298,7 @@ Kinda buggy, don't recommend.
 
 ### SetBlackoutEnabled
 Does not change the light state, only makes things inaccessible. Includes: Terminal, WeakDoor Button, HackLock, HSUActivator, LabDisplays.
-```
+```jsonc
 {
   "Type": 10023,
   "Enabled": true
@@ -309,7 +309,7 @@ Does not change the light state, only makes things inaccessible. Includes: Termi
 ### AddTerminalCommand
 May be incompatible with Inas's `ExtraChainedPuzzleCustomization`.\
 Enables adding more than 5 terminal commands to a terminal!
-```
+```jsonc
 {
   "Type": 10024,
   "DimensionIndex": 0,
@@ -334,7 +334,7 @@ Pretty much identical to adding a terminal command in LevelLayoutDB.\
 ### HideTerminalCommand
 Can be used to hide custom commands defined in LevelLayoutDB as well.\
 Might have some trouble when hiding AWO-added commands.
-```
+```jsonc
 {
   "Type": 10025,
   "DimensionIndex": 0,
@@ -412,7 +412,7 @@ MAX_COUNT = 44
 ### UnhideTerminalCommand
 Can be used to unhide custom comamnds defined in LevelLayoutDB as well. \
 Might have some trouble when unhiding AWO-added commands.
-```
+```jsonc
 {
   "Type": 10026,
   "DimensionIndex": 0,
@@ -431,7 +431,7 @@ Note that `CommandEnum` and `CommandNumber` are mutually exclusive!\
 
 ### AddChainPuzzleToSecurityDoor 
 May be incompatible with Inas's `ExtraChainedPuzzleCustomization`.
-```
+```jsonc
 {
   "Type": 10027,
   "DimensionIndex": 0,
@@ -446,7 +446,7 @@ May be incompatible with Inas's `ExtraChainedPuzzleCustomization`.
 ## Amor's Events
 ### NestedEvent
 Useful for multi-conditioned events, or checking a condition after a delay.
-```
+```jsonc
 {
   "Type": 20000,
   "NestedEvent": {
@@ -455,7 +455,7 @@ Useful for multi-conditioned events, or checking a condition after a delay.
 }
 ```
 Can also be used to randomly execute events!
-```
+```jsonc
 {
   "Type": 20000,
   "NestedEvent": {
@@ -471,7 +471,7 @@ Can also be used to randomly execute events!
 `AllowRepeatsInRandom` -- Allow events to be rerolled when randomly selecting.
 
 ### StartEventLoop
-```
+```jsonc
 {
   "Type": 20001,
   "EventLoop": {
@@ -487,7 +487,7 @@ Can also be used to randomly execute events!
 `LoopCount` -- If -1, repeat infinitely. 
 
 ### StopEventLoop
-```
+```jsonc
 {
   "Type": 20002,
   "Count": 0
@@ -497,7 +497,7 @@ Can also be used to randomly execute events!
 
 ### TeleportPlayer
 <i>Should</i> play the warp sound event if its specified in RundownDB.
-```
+```jsonc
 {
   "Type": 20003,
   "DimensionIndex": 0,
@@ -543,7 +543,7 @@ Can also be used to randomly execute events!
 `SendBPUsToHost` -- Send all big pickup items to host, instead.
 
 ### InfectPlayer
-```
+```jsonc
 {
   "Type": 20004,
   "DimensionIndex": 0,
@@ -562,7 +562,7 @@ Can also be used to randomly execute events!
 `InfectionAmount` --  Can be positive or negative! Value between 0.0 - 100.0. Is internally divided by 100 (as pInfection is a percentage). Adds to current infection level.
 
 ### DamagePlayer
-```
+```jsonc
 {
   "Type": 20005,
   "DimensionIndex": 0,
@@ -582,7 +582,7 @@ Can also be used to randomly execute events!
 
 
 ### RevivePlayer
-```
+```jsonc
 {
   "Type": 20006,
   "RevivePlayer": {
@@ -591,20 +591,20 @@ Can also be used to randomly execute events!
 }
 ```
 All players is default, so optional if you want to only revive certain players for some reason...?
-```
+```jsonc
 {
   "Type": 20006
 }
 ```
 
 ### AdjustAWOTimer
-```
+```jsonc
 {
   "Type": 20007,
   "Duration": 0.0
 }
 ```
-```
+```jsonc
 {
   "Type": 20007,
   "AdjustTimer": {
@@ -628,7 +628,7 @@ All players is default, so optional if you want to only revive certain players f
 ### Countup
 If you're familiar with Lockout 2 E1's heat gimmick, this is similar to that! If using this event in "EventsOnElevatorLand", add a small delay.\
 Starting a new `Countdown`, `Countup`, or `CustomHudText` will terminate the previous one, and will not execute anymore of its events.
-```
+```jsonc
 {
   "Type": 20008,
   "Duration": 10.0,
@@ -661,7 +661,7 @@ Starting a new `Countdown`, `Countup`, or `CustomHudText` will terminate the pre
 
 ### ForceCompleteChainPuzzle
 Force completes the first active, matching chained puzzle (FIFO). 
-```
+```jsonc
 {
   "Type": 20009,
   "ChainPuzzle": 0,
@@ -674,7 +674,7 @@ Force completes the first active, matching chained puzzle (FIFO).
 
 ### SpawnNavMarker
 Spawning a new nav marker.
-```
+```jsonc
 {
   "Type": 20010,
   "Duration": 0.0,
@@ -695,7 +695,7 @@ Spawning a new nav marker.
 }
 ```
 Hiding a nav marker
-```
+```jsonc
 {
   "Type": 20010,
   "Count": 0, 
@@ -817,7 +817,7 @@ BulkheadDCDistance = 0x4000000018uL
 
 ### ShakeScreen
 Your mileage may vary.
-```
+```jsonc
 {
   "Type": 20011,
   "Duration": 0.0,
@@ -832,7 +832,7 @@ Your mileage may vary.
 <b>Fallbacks:</b> `Duration`
 
 ### StartPortalMachine
-```
+```jsonc
 {
   "Type": 20012,
   "DimensionIndex": 0,
@@ -850,7 +850,7 @@ Your mileage may vary.
 
 ### SetSuccessScreen
 For changing the success screen mid-level.
-```
+```jsonc
 {
   "Type": 20013,
   "Duration": 0.0,
@@ -861,7 +861,7 @@ For changing the success screen mid-level.
 }
 ```
 For flashing a fake screen. TLDR it's super jank, and you can return everyone back to the lobby with it. Don't recommend using lol.
-```
+```jsonc
 {
   "Type": 20013,
   "Duration": 0.0,
@@ -908,7 +908,7 @@ CMP_CREDITS
 
 ### PlaySubtitles
 Play and synchronize voice lines without needing a sound event.
-```
+```jsonc
 {
   "Type": 20014,
   "Duration": 4.0,
@@ -929,7 +929,7 @@ Displays subtitles two newlines at a time for the `Duration`.
 </details>
 
 Adding a new MP. Can define as many at one time as desired.
-```
+```jsonc
 {
   "Type": 20015,
   "Layer": 0,
@@ -947,7 +947,7 @@ Adding a new MP. Can define as many at one time as desired.
 }
 ```
 Updating text for a MP.
-```
+```jsonc
 {
   "Type": 20015,
   "MultiProgression": [
@@ -961,7 +961,7 @@ Updating text for a MP.
 }
 ```
 Removing a MP: Set both `CustomSubObjectiveHeader` and `CustomSubObjective` to 0.
-```
+```jsonc
 {
   "Type": 20015,
   "MultiProgression": [
@@ -982,7 +982,7 @@ Removing a MP: Set both `CustomSubObjectiveHeader` and `CustomSubObjective` to 0
 The TextDB ids for the different layer tags are: PROGRESSION `2804195192`, MAIN `1729980802`, SECONDARY `3356421220`, OVERLOAD `192007757`.
 
 ### PlayWaveRoarSound
-```
+```jsonc
 {
   "Type": 20016,
   "WaveRoarSound": {
@@ -1003,7 +1003,7 @@ The TextDB ids for the different layer tags are: PROGRESSION `2804195192`, MAIN 
 Basically, the "disable error alarm on terminal" text on the hud. If using this event in "EventsOnElevatorLand", add a small delay.
 \
 Starting a new `Countdown`, `Countup`, or `CustomHudText` will terminate the previous one, and will not execute anymore of its events.
-```
+```jsonc
 {
   "Type": 20017,
   "Enabled": true,
@@ -1019,7 +1019,7 @@ Starting a new `Countdown`, `Countup`, or `CustomHudText` will terminate the pre
 Basically, the part of the hud used for reactors, chained puzzles, and uplinks. If using this event in "EventsOnElevatorLand", add a small delay.
 \
 Note that unlike `Countdown`, `Countup`, and `CustomHudText`, starting a new `SpecialHudTimer` will <b>not</b> terminate the previous one.
-```
+```jsonc
 {
   "Type": 20018,
   "Duration": 10.0,
@@ -1048,7 +1048,7 @@ Note that unlike `Countdown`, `Countup`, and `CustomHudText`, starting a new `Sp
 `Priority` -- In vanilla: Reactor (-1), ChainPuzzles & Downed msg (0), and Uplinks (10). The highest priority message and progress bar will be displayed.
 
 ### ForcePlayPlayerDialogue
-```
+```jsonc
 {
   "Type": 20019,
   "Duration": 0.0,
@@ -1072,7 +1072,7 @@ Note that unlike `Countdown`, `Countup`, and `CustomHudText`, starting a new `Sp
 `IntensityState` -- Some player dialogue events will only play in certain intensity states, or change depending on the state.
 
 ### SetTerminalLog
-```
+```jsonc
 {
   "Type": 20020,
   "DimensionIndex": 0,
@@ -1106,7 +1106,7 @@ Note that unlike `Countdown`, `Countup`, and `CustomHudText`, starting a new `Sp
 </details>
 
 Add custom (fake) objective items to the hud. Can define as many at one time as desired.
-```
+```jsonc
 {
   "Type": 20021,
   "ObjectiveItems": [
@@ -1123,7 +1123,7 @@ Add custom (fake) objective items to the hud. Can define as many at one time as 
 }
 ```
 Changing the count of an item. 
-```
+```jsonc
 {
   "Type": 20021,
   "ObjectiveItems": [
@@ -1135,7 +1135,7 @@ Changing the count of an item.
 }
 ```
 Removing an item.
-```
+```jsonc
 {
   "Type": 20021,
   "ObjectiveItems": [
@@ -1153,7 +1153,7 @@ Removing an item.
 `TagType` -- Owner of the item. Does nothing if `PlayerIndex` does not exist in the lobby, or `CustomTag` is empty.
 
 ### DoInteractWeakDoorsInZone
-```
+```jsonc
 {
   "Type": 20022,
   "DimensionIndex": 0,
@@ -1165,7 +1165,7 @@ Removing an item.
 `Enabled` -- If true, open all weakdoors in zone. If false, close all weakdoors in zone.
 
 ### ToggleInteractWeakDoorsInZone
-```
+```jsonc
 {
   "Type": 20023,
   "DimensionIndex": 0,
