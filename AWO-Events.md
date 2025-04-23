@@ -22,7 +22,8 @@ Note that opening the door again will trigger any EventsOnOpen.
   "SpecialText": 0 
 }
 ```
-<b>LocaleText:</b> `SpecialText`
+<b>LocaleText:</b> `SpecialText`\
+`SpecialText` -- Add custom text to the locked door.
 
 ### SetDoorInteraction
 ```
@@ -40,7 +41,7 @@ Note that opening the door again will trigger any EventsOnOpen.
 ```
 
 ### SolveSecurityDoorAlarm
-Solves the alarm on the door, not the actual chain puzzle.
+Clears the alarm on the door, not the active chained puzzle.
 ```jsonc
 {
   "Type": 10004,
@@ -247,7 +248,6 @@ Originally added by Inas.
 `AreaIndex` --  If -1, use all areas in zone. Otherwise use specific area.\
 `Position` and `Rotation` are used when Count is 1, otherwise its random.
 
-
 ### SpawnScoutInZone
 Originally added by Inas.
 ```jsonc
@@ -329,7 +329,7 @@ Enables adding more than 5 terminal commands to a terminal!
 ```
 <b>LocaleText:</b> `CommandDesc`\
 Pretty much identical to adding a terminal command in LevelLayoutDB.\
-`CommandNumber` --  Internally incremented by +50. Is a byte so probably cannot exceed like 205 (out of 255).\
+`CommandNumber` --  Internally incremented by +50. Is a byte so probably cannot exceed like 205 (out of 255).
 
 ### HideTerminalCommand
 Can be used to hide custom commands defined in LevelLayoutDB as well.\
@@ -441,7 +441,7 @@ May be incompatible with Inas's `ExtraChainedPuzzleCustomization`.
   "SpecialNumber": -1
 }
 ```
-<b>Fallbacks:</b> `ChainPuzzle`, `SpecialNumber`\
+<b>Fallbacks:</b> `ChainPuzzle`, `SpecialNumber`
 
 ## Amor's Events
 ### NestedEvent
@@ -466,7 +466,7 @@ Can also be used to randomly execute events!
   }
 }
 ```
-`Type` -- Default is "ActivateAll.\
+`Type` -- Default is "ActivateAll".\
 `MaxRandomEvents` -- Number of events in EventsToActivate to randomly select.\
 `AllowRepeatsInRandom` -- Allow events to be rerolled when randomly selecting.
 
@@ -623,7 +623,9 @@ All players is default, so optional if you want to only revive certain players f
 `UpdateBodyText` proxies `UpdateText`.\
 `BodyText` proxies `CustomText`.\
 `Speed` -- Can be positive or negative. Does nothing for `Countdown`.\
-`UpdateColor` -- Will override to true if `UpdateBodyText` is true and `BodyText` is not empty (arbitrary older datablocks backwards compatibility).
+`UpdateColor` -- Will override to true if `UpdateBodyText` is true and `BodyText` is not empty (arbitrary older datablocks backwards compatibility).\
+`TimerColor` -- Accepts most hmtl colors or hex values.
+
 
 ### Countup
 If you're familiar with Lockout 2 E1's heat gimmick, this is similar to that! If using this event in "EventsOnElevatorLand", add a small delay.\
@@ -708,7 +710,7 @@ Hiding a nav marker
 `Count` -- Index of nav marker to hide/unhide.\
 `Style` -- This is a flag enum. So recommend using the enum names unless you know what you're doing.\
 `Title` -- Only shown depending on the `Style`.\
-`Color` -- By default is the R8 purple world event nav marker color.\
+`Color` -- Accepts most hmtl colors or hex values. By default is the R8 purple world event nav marker color. The green objective item color is ``#60A226``\
 `UsePin` -- Add the little white dot at the bottom of the nav marker.\
 For your convenience, here are the NavMarkerOption flag enums (ulong values):
 
@@ -853,7 +855,6 @@ For changing the success screen mid-level.
 ```jsonc
 {
   "Type": 20013,
-  "Duration": 0.0,
   "SuccessScreen": {
     "Type": "SetSuccessScreen",
     "CustomSuccessScreen": 0,
@@ -866,7 +867,7 @@ For flashing a fake screen. TLDR it's super jank, and you can return everyone ba
   "Type": 20013,
   "Duration": 0.0,
   "SuccessScreen": {
-    "Type": FlashFakeScreen,
+    "Type": "FlashFakeScreen",
     "FakeEndScreen": "CMP_EXPEDITION_SUCCESS", // Notable end screens: CMP_EXPEDITION_SUCCESS, CMP_EXPEDITION_FAIL 
   }
 }
@@ -968,8 +969,7 @@ Removing a MP: Set both `CustomSubObjectiveHeader` and `CustomSubObjective` to 0
     {
       "CustomSubObjectiveHeader": 0,
       "CustomSubObjective": 0,
-      "Index": 0,
-      "OverrideTag": 0
+      "Index": 0
     }
   ]
 }
