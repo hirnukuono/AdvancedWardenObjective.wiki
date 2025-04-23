@@ -3,7 +3,7 @@ This feature allows you to be able to get the 1-3 digit randomly-assigned serial
 
 ## How To Use
 In any text that is formatted by the game, such as the objective, subobjective, custom subobjectives, and warden intel, simply add regex tags for the items/zones you want to be inserted. Similar to how you would use the vanilla regex tags (internally referred to as text fragments), like `[SPECIAL_COMMAND]` or `[EXTRACTION_ZONE]`. TSL also works in security door text. 
-```
+```jsonc
 "EventsOnElevatorLand": [
   {
     "Type": 0,
@@ -20,7 +20,7 @@ The regex tag can be broken up as follows:
   - (Optional) That item's index in the zone, default 0th: 0
 \
 Another example:
-``` 
+```jsonc 
 "EventsOnElevatorLand": [
   {
     "Type": 0,
@@ -32,7 +32,7 @@ Warden intel might be `"The <color=orange>BULKHEAD_KEY_99</color> is in <color=o
 
 Here is one more example!
 
-```json
+```jsonc
 {
   "Type": 20015,
   "MultiProgression": [ 
