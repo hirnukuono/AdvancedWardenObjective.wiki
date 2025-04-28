@@ -27,7 +27,7 @@ Note that opening the door again will trigger any EventsOnOpen.
 
 ### SetDoorInteraction
 ```
-  - missing?
+  - forgor idk?
 ```
 
 ### TriggerSecurityDoorAlarm
@@ -171,7 +171,7 @@ If `Enabled` is true, insta-fail the level when any player goes down.
   "LocalIndex": 0,
   "SetZoneLight": {
     "Type": "SetZoneLightData", // Accepted enums: RevertToOriginal, SetZoneLightData
-    "LightDataID": 20,
+    "LightDataID": 69,
     "TransitionDuration": 1.0,
     "Seed": 0
   }
@@ -323,6 +323,7 @@ Enables adding more than 5 terminal commands to a terminal!
     "AutoIndentCommandDesc": false,
     "PostCommandOutputs": [],
     "CommandEvents": [],
+    "ProgressWaitBeforeEvents": false,
     "SpecialCommandRule": 0
   }
 }
@@ -445,30 +446,60 @@ May be incompatible with Inas's `ExtraChainedPuzzleCustomization`.
 
 ## Amor's Events
 ### NestedEvent
-Useful for multi-conditioned events, or checking a condition after a delay.
+Useful for multi-conditioned events, organization, or checking a condition after a delay.\
+Execute all events without any randomization.
 ```jsonc
 {
   "Type": 20000,
   "NestedEvent": {
+    "Type": "ActivateAll",
     "EventsToActivate": []
   }
 }
 ```
-Can also be used to randomly execute events!
+Randomly execute events in a uniform fashion: each event has an equal chance of being selected. Somewhat redundant now. 
 ```jsonc
 {
   "Type": 20000,
   "NestedEvent": {
-    "Type": "RandomAny", // Accepted enums: ActivateAll, RandomAny.
+    "Type": "RandomAny", 
     "MaxRandomEvents": 1,
     "AllowRepeatsInRandom": false,
     "EventsToActivate": []
   }
 }
 ```
+`MaxRandomEvents` -- Number of events in `EventsToActivate` to randomly select. The lower number of total events or `MaxRandomEvents` will be what's used.\
+`AllowRepeatsInRandom` -- Allow events to be rerolled when randomly selecting.\
+\
+Randomly execute groups of events in a weighted fashion. It's easier to visualize this as spinning a gameshow wheel.
+```jsonc
+{
+  "Type": 20000,
+  "NestedEvent": {
+    "Type": "RandomWeighted", // Accepted enums: ActivateAll, RandomAny, RandomWeighted.
+    "MaxRandomEvents": 1, 
+    "AllowRepeatsInRandom": false,
+    "EventsToActivate": [],
+    "WheelOfEvents": [
+      {
+        "DebugName": "",
+        "Weight": 0.0,
+        "RepeatCount": 1,
+        "IsInfinite": false,
+        "Events": []
+      }
+    ]
+  }
+}
+```
 `Type` -- Default is "ActivateAll".\
-`MaxRandomEvents` -- Number of events in EventsToActivate to randomly select.\
-`AllowRepeatsInRandom` -- Allow events to be rerolled when randomly selecting.
+`MaxRandomEvents` -- Amount of times to spin the wheel.\
+`AllowRepeatsInRandom` -- If true, don't remove groups from the wheel after selection.\
+`EventsToActivate` -- Events here can be executed too. `Trigger` 0/1 (None/OnStart) is before spinning wheel, 2 (OnMid) is after each wheel spin, 3 (OnEnd) is after wheel is done spinning.\
+`DebugName` -- Purely for dev debugging purposes.\
+`Weight`-- Can be any positive number. The total weight is cummulative. Example: you have four groups with weights of 50, 50, 25, 25 with a total weight of 150. Groups 1 and 2 would have a weight of 50/150 (1/3) and Groups 3 and 4 would have a weight of 25/150 (1/6)\
+`RepeatCount` -- Number of times a group can be selected if both `AllowRepeatsInRandom`and `IsInfinite` are false.
 
 ### StartEventLoop
 ```jsonc
@@ -843,12 +874,12 @@ Your mileage may vary.
   "Enabled": true,
   "Portal": {
     "TargetDimension": 1,
-    "TargetZone": 0
+    "TeleportDelay": 5.0,
+    "PreventPortalWarpTeamEvent": false
   }
 }
 ```
-`Enabled` -- If false, don't auto start portal.\
-`TargetZone` -- Fairly certain the geo for the zone has to have player spawn aligns. So for 99% of geos, that would be the elevator or a static dimension.
+`Enabled` -- If false, don't auto start portal.
 
 ### SetSuccessScreen
 For changing the success screen mid-level.
@@ -1165,6 +1196,7 @@ Removing an item.
 `Enabled` -- If true, open all weakdoors in zone. If false, close all weakdoors in zone.
 
 ### ToggleInteractWeakDoorsInZone
+There's a small bug I'm too lazy to fix where in some circumstances the weakdoor buttons can become interactable again. But you can rerun this event to fix it.
 ```jsonc
 {
   "Type": 20023,
