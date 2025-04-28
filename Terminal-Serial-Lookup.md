@@ -53,7 +53,9 @@ Here is one more example!
 
 ## Important Note
   - TSL references the original spawn location, regardless if the item is moved to a different location.
-  - Generator Clusters and Generators and other items added by `ExtraObjectiveSetup` do not currently have a valid TerminalInteface setup, so may not appear via TSL.
+  - Some custom terminal items added by `ExtraObjectiveSetup` do not currently have a valid TerminalInteface setup, so they may not appear via TSL.
+  - You can prefix the dimension/layer/zone, so long as it doesn't have any underscores or numbers.
+  - Most multi-word terminal items are also accepted.
   - For convenience, here is a list of the enums vanilla uses for text fragments.
 ```
 ITEM_SERIAL,
