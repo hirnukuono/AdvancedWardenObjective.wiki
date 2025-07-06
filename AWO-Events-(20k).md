@@ -1,6 +1,5 @@
-# List of AWO Events (20k)
-## Amor's Events
-### NestedEvent
+# Amor's Events
+## NestedEvent
 Extremely useful for organization, multi-conditioned events, and checking a condition after a delay.\
 Execute all events without any randomization.
 ```jsonc
@@ -157,7 +156,7 @@ If both AllowRepeatsInRandom and IsInfinite are true, then the group can be rero
 </details>
 </details>
 
-### StartEventLoop
+## StartEventLoop
 An easy way to repeatedly execute warden events.
 ```jsonc
 {
@@ -195,7 +194,7 @@ If -1, repeat event loop infinitely. Otherwise, repeat event loop X times.
 
 </details>
 
-### StopEventLoop
+## StopEventLoop
 An event to stop an active event loop.
 ```jsonc
 {
@@ -208,7 +207,7 @@ Stop the specified EventLoop index. If -1, stop all event loops.
 - Type: int
 - Default: 0
 
-### TeleportPlayer
+## TeleportPlayer
 A more customizable event used to warp players.\
 Note that this event has two different versions but both should be compatible.
 
@@ -216,9 +215,7 @@ Note that this event has two different versions but both should be compatible.
   <summary><b>New (expand)</b></summary>
 <br>
 
-This version enables more than four player warps, multiple dimensions in one event, individual flash durations, and allows world event objects to be used.\
-The following code block contains every field relevant to TeleportPlayer (new).
-
+This version enables more than four player warps, multiple dimensions in one event, individual flash durations, and allows world event objects to be used.
 ```jsonc
 {
   "Type": 20003, // TeleportPlayer
@@ -382,7 +379,7 @@ Note that in the old version the general DimensionIndex field is required. If wa
   }
 }
 ```
-Most of the fields here are identical to the new version, so they will be omitted.
+Many of the fields here are identical to the new version, so they will be omitted to save space.
 
 **DimensionIndex**
 REQUIRED! If teleporting players to multiple dimensions, you'll have to have multiple TeleportPlayer events.
@@ -412,7 +409,7 @@ Look direction for the warped player. Note that you do not have to use all four 
 
 </details>
 
-### InfectPlayer
+## InfectPlayer
 An event to give or take infection for players.
 ```jsonc
 {
@@ -462,7 +459,7 @@ Apply infection only if players are in the specified zone.
 
 </details>
 
-### DamagePlayer
+## DamagePlayer
 An event to apply positive or negative damage to a player.
 ```jsonc
 {
@@ -512,7 +509,7 @@ Apply damage only if players are in the specified zone.
 
 </details>
 
-### RevivePlayer
+## RevivePlayer
 An event to revive downed players.
 
 ```jsonc
@@ -533,8 +530,8 @@ List of players to revive. Default is full lobby (four); if you want to revive s
 - Type: List[PlayerIndex]
 - Default: [0, 1, 2, 3]
 
-### AdjustAWOTimer
-An event to modify AWO's [Countdown](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events#countdown) or [Countup](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events#countup).
+## AdjustAWOTimer
+An event to modify AWO's [Countdown](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(10k)#countdown) or [Countup]https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#countup).
 ```jsonc
 {
   "Type": 20007, // AdjustAWOTimer
@@ -563,7 +560,7 @@ An event to modify AWO's [Countdown](https://github.com/hirnukuono/AdvancedWarde
 
 **Duration**
 Time/Amount to modify by. Does nothing for Duration if 0.\
-For `Countdown` a positive value *increases* the time remaining. For `Countup` a positive value *adds* to the counter.
+For Countdown a positive value *increases* the time remaining. For Countup a positive value *adds* to the counter.
 - Fallback: `AdjustTimer`-nested (priority). General field (accepted).
 - Type: float
 
@@ -605,7 +602,7 @@ Change the color of the timer/counter.
 
 </details>
 
-### Countup
+## Countup
 If you're familiar with [Lockout 2 E1's heat gimmick](https://youtu.be/IQWBdBxx390?si=lHDHaFhikoHGH3sU), this event is similar to that! Essentially, this is a time-based counter using the same vanilla survival timer hud. Some math is required.
 ```jsonc
 {
@@ -632,7 +629,7 @@ If you're familiar with [Lockout 2 E1's heat gimmick](https://youtu.be/IQWBdBxx3
 ]
 ```
 Note if using this event in "EventsOnElevatorLand", add a small delay.\
-Starting a new [Countdown](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events#countdown), [Countup](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events#countup), or [CustomHudText](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events#customhudtext) will terminate the previous one and will not execute anymore of its events.
+Starting a new [Countdown](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(10k)#countdown), [Countup](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#countup), or [CustomHudText](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#customhudtext) will terminate the previous one and will not execute anymore of its events.
 
 <details>
   <summary><b>Fields (expand)</b></summary>
@@ -700,7 +697,7 @@ Events executed on counter completing.
 
 </details>
 
-### ForceCompleteChainPuzzle
+## ForceCompleteChainPuzzle
 An event to force complete chained puzzles.
 ```jsonc
 {
@@ -722,7 +719,7 @@ Use this field instead of ChainPuzzle when being used in a terminal command. Bot
 - Type: int
 - Default: -1
 
-### SpawnNavMarker
+## SpawnNavMarker
 An event to spawn nav markers such as the purple ones used in R8.
 ```jsonc
 {
@@ -763,7 +760,8 @@ If not 0, then destroy the nav marker after Duration (similiar to a terminal pin
 - Default: 0.0
 
 **Count/Index**
-REQUIRED! Used to keep track of AWO nav markers. Formerly used by the general *Count* field, which has priority unlike most other fallbacks. 
+REQUIRED! Used to keep track of AWO nav markers.\
+Formerly used by the general *Count* field, which has priority unlike most other fallbacks. 
 - Fallback: `NavMarker`-nested (preferred). General *Count* field (priority).
 - Type: int
 
@@ -779,7 +777,7 @@ Hide or unhide the nav marker.
 - Type: string
 
 **Style**
-The type of nav marker to spawn. There are a *lot* of styles. NavMarkerOption is a [flag enum](https://learn.microsoft.com/en-us/dotnet/fundamentals/runtime-libraries/system-flagsattribute).
+The type of nav marker to spawn. There are a *lot* of styles. Note: NavMarkerOption is a [flag enum](https://learn.microsoft.com/en-us/dotnet/fundamentals/runtime-libraries/system-flagsattribute).
 - Type: NavMarkerOption (enum: ulong)
 - Default: 10 (Waypoint | Distance)
 
@@ -787,99 +785,99 @@ The type of nav marker to spawn. There are a *lot* of styles. NavMarkerOption is
   <summary>Accepted Values (expand)</summary>
 
 ```
-Empty = 0uL,
-Player = 1uL,
-Waypoint = 2uL,
-EdgeArrow = 4uL,
-Distance = 8uL,
-Title = 0x10uL,
-Selection = 0x20uL,
-Ping = 0x40uL,
-Enemy = 0x80uL,
-DroneDiscovery = 0x100uL,
-LookAt = 0x200uL,
-Ammo = 0x400uL,
-Health = 0x800uL,
-Loot = 0x1000uL,
-Terminal = 0x2000uL,
-Caution = 0x4000uL,
-HSU = 0x8000uL,
-Door = 0x10000uL,
-PlayerInCompass = 0x20000uL,
-Sign = 0x40000uL,
-ResourceLocker = 0x80000uL,
-ResourceBox = 0x100000uL,
-Generator = 0x200000uL,
-Disinfection = 0x400000uL,
-CarryItem = 0x800000uL,
-BulkheadMain = 0x1000000uL,
-BulkheadSecondary = 0x2000000uL,
-BulkheadThird = 0x4000000uL,
-Consumables = 0x8000000uL,
-ObjectivePickup = 0x10000000uL,
-ToolRefill = 0x20000000uL,
-SecurityDoor = 0x40000000uL,
-BulkheadDoor = 0x80000000uL,
-ApexDoor = 0x100000000uL,
-BloodDoor = 0x200000000uL,
-SecurityDoorCheckpoint = 0x400000000uL,
-BulkheadDoorCheckpoint = 0x800000000uL,
-ApexDoorCheckpoint = 0x1000000000uL,
-BloodDoorCheckpoint = 0x2000000000uL,
-BulkheadDC = 0x4000000000uL,
-PlayerTitle = 0x11uL,
-EdgeArrowTitle = 0x14uL,
-EdgeArrowTitlePing = 0x54uL,
-PlayerTitleDistance = 0x19uL,
-WaypointTitle = 0x12uL,
-WaypointTitleDistance = 0x1AuL,
-WaypointTitleDistancePing = 0x5AuL,
-WaypointPing = 0x42uL,
-SelectionTitleDistance = 0x38uL,
-LookatDistance = 0x208uL,
-LookatTitleDistance = 0x218uL,
-EnemyDistance = 0x88uL,
-EnemyTitleDistance = 0x98uL,
-AmmoDistance = 0x408uL,
-AmmoTitleDistance = 0x418uL,
-HealthDistance = 0x808uL,
-HealthTitleDistance = 0x818uL,
-LootDistance = 0x1008uL,
-LootTitleDistance = 0x1018uL,
-TerminalDistance = 0x2008uL,
-TerminalTitleDistance = 0x2018uL,
-CautionDistance = 0x4008uL,
-CautionTitleDistance = 0x4018uL,
-HSUDistance = 0x8008uL,
-HSUTitleDistance = 0x8018uL,
-DoorDistance = 0x10008uL,
-DoorTitleDistance = 0x10018uL,
-SignDistance = 0x40008uL,
-SignTitleDistance = 0x40018uL,
-ResourceLockerDistance = 0x80008uL,
-ResourceLockerTitleDistance = 0x80018uL,
-ResourceBoxDistance = 0x100008uL,
-ResourceBoxTitleDistance = 0x100018uL,
-GeneratorDistance = 0x200008uL,
-GeneratorTitleDistance = 0x200018uL,
-DisinfectionDistance = 0x400008uL,
-DisinfectionTitleDistance = 0x400018uL,
-CarryItemDistance = 0x800008uL,
-CarryItemTitleDistance = 0x800018uL,
-BulkheadMainTitleDistance = 0x1000018uL,
-BulkheadSecondaryTitleDistance = 0x2000018uL,
-BulkheadThirdTitleDistance = 0x4000018uL,
-ConsumableTitleDistance = 0x8000018uL,
-ObjectivePickupDistance = 0x10000018uL,
-ToolRefillDistance = 0x20000018uL,
-SecurityDoorDistance = 0x40000018uL,
-BulkheadDoorDistance = 0x80000018uL,
-ApexDoorDistance = 0x100000018uL,
-BloodDoorDistance = 0x200000018uL,
-SecurityDoorCheckpointDistance = 0x400000018uL,
-BulkheadDoorCheckpointDistance = 0x800000018uL,
-ApexDoorCheckpointDistance = 0x1000000018uL,
-BloodDoorCheckpointDistance = 0x2000000018uL,
+Empty = 0uL
+Player = 1uL
+Waypoint = 2uL
+EdgeArrow = 4uL
+Distance = 8uL
+Title = 0x10uL
+Selection = 0x20uL
+Ping = 0x40uL
+Enemy = 0x80uL
+DroneDiscovery = 0x100uL
+LookAt = 0x200uL
+Ammo = 0x400uL
+Health = 0x800uL
+Loot = 0x1000uL
+Terminal = 0x2000uL
+Caution = 0x4000uL
+HSU = 0x8000uL
+Door = 0x10000uL
+PlayerInCompass = 0x20000uL
+Sign = 0x40000uL
+ResourceLocker = 0x80000uL
+ResourceBox = 0x100000uL
+Generator = 0x200000uL
+Disinfection = 0x400000uL
+CarryItem = 0x800000uL
+BulkheadMain = 0x1000000uL
+BulkheadSecondary = 0x2000000uL
+BulkheadThird = 0x4000000uL
+Consumables = 0x8000000uL
+ObjectivePickup = 0x10000000uL
+ToolRefill = 0x20000000uL
+SecurityDoor = 0x40000000uL
+BulkheadDoor = 0x80000000uL
+ApexDoor = 0x100000000uL
+BloodDoor = 0x200000000uL
+SecurityDoorCheckpoint = 0x400000000uL
+BulkheadDoorCheckpoint = 0x800000000uL
+ApexDoorCheckpoint = 0x1000000000uL
+BloodDoorCheckpoint = 0x2000000000uL
+BulkheadDC = 0x4000000000uL
+PlayerTitle = 0x11uL
+EdgeArrowTitle = 0x14uL
+EdgeArrowTitlePing = 0x54uL
+PlayerTitleDistance = 0x19uL
+WaypointTitle = 0x12uL
+WaypointTitleDistance = 0x1AuL
+WaypointTitleDistancePing = 0x5AuL
+WaypointPing = 0x42uL
+SelectionTitleDistance = 0x38uL
+LookatDistance = 0x208uL
+LookatTitleDistance = 0x218uL
+EnemyDistance = 0x88uL
+EnemyTitleDistance = 0x98uL
+AmmoDistance = 0x408uL
+AmmoTitleDistance = 0x418uL
+HealthDistance = 0x808uL
+HealthTitleDistance = 0x818uL
+LootDistance = 0x1008uL
+LootTitleDistance = 0x1018uL
+TerminalDistance = 0x2008uL
+TerminalTitleDistance = 0x2018uL
+CautionDistance = 0x4008uL
+CautionTitleDistance = 0x4018uL
+HSUDistance = 0x8008uL
+HSUTitleDistance = 0x8018uL
+DoorDistance = 0x10008uL
+DoorTitleDistance = 0x10018uL
+SignDistance = 0x40008uL
+SignTitleDistance = 0x40018uL
+ResourceLockerDistance = 0x80008uL
+ResourceLockerTitleDistance = 0x80018uL
+ResourceBoxDistance = 0x100008uL
+ResourceBoxTitleDistance = 0x100018uL
+GeneratorDistance = 0x200008uL
+GeneratorTitleDistance = 0x200018uL
+DisinfectionDistance = 0x400008uL
+DisinfectionTitleDistance = 0x400018uL
+CarryItemDistance = 0x800008uL
+CarryItemTitleDistance = 0x800018uL
+BulkheadMainTitleDistance = 0x1000018uL
+BulkheadSecondaryTitleDistance = 0x2000018uL
+BulkheadThirdTitleDistance = 0x4000018uL
+ConsumableTitleDistance = 0x8000018uL
+ObjectivePickupDistance = 0x10000018uL
+ToolRefillDistance = 0x20000018uL
+SecurityDoorDistance = 0x40000018uL
+BulkheadDoorDistance = 0x80000018uL
+ApexDoorDistance = 0x100000018uL
+BloodDoorDistance = 0x200000018uL
+SecurityDoorCheckpointDistance = 0x400000018uL
+BulkheadDoorCheckpointDistance = 0x800000018uL
+ApexDoorCheckpointDistance = 0x1000000018uL
+BloodDoorCheckpointDistance = 0x2000000018uL
 BulkheadDCDistance = 0x4000000018uL
 ```
 
@@ -903,7 +901,7 @@ Add a little white dot at the bottom of the nav marker.
 
 </details>
 
-### ShakeScreen
+## ShakeScreen
 An event to violently shake the screen, similiar to some R8 levels.
 ```jsonc
 {
@@ -949,7 +947,7 @@ Relates to the direction in which someone is situated (IDK).
 
 </details>
 
-### StartPortalMachine
+## StartPortalMachine
 An event to startup a portal machine without needing a MWP and change the target dimension.
 ```jsonc
 {
@@ -989,11 +987,11 @@ Change the delay for the internal Type 8.
 - Default: 5.0
 
 **PreventPortalWarpTeamEvent**
-If true, change the Type 8 to a Type 0 to do nothing. Use this field if you want more complex warping than the Type 8.
+If true, change the internal Type 8 to a Type 0 to do nothing. Use this field if you want more complex warping than the Type 8.
 
 </details>
 
-### SetSuccessScreen
+## SetSuccessScreen
 An event for changing the success screen mid-level.
 ```jsonc
 {
@@ -1004,6 +1002,11 @@ An event for changing the success screen mid-level.
   }
 }
 ```
+
+<details>
+  <summary><b>Fields (expand)</b></summary>
+<br>
+
 **Type**
 Event mode.
 - Type: ScreenType (enum)
@@ -1062,8 +1065,9 @@ CMP_CREDITS
 ```
 
 </details>
+</details>
 
-### PlaySubtitles
+## PlaySubtitles
 Play and synchronize voice lines without needing a sound event!
 ```jsonc
 {
@@ -1079,7 +1083,7 @@ How long the subtitle is displayed for.
 - Type: bool
 - Default: 4.0 (in vanilla)
 
-### MultiProgression
+## MultiProgression
 An epic alternative to the UpdateCustomSubObjective (Type 11) event!
 
 <details>
@@ -1182,7 +1186,7 @@ For localization purposes, the TextDB IDs for the different layer tags are: PROG
 
 </details>
 
-### PlayWaveRoarSound
+## PlayWaveRoarSound
 Play any wave roar sound without spawning a wave.
 ```jsonc
 {
@@ -1199,7 +1203,7 @@ Play any wave roar sound without spawning a wave.
   },
   "WorldEventObjectFilter": ""
 ```
-*All* wave roars in the game are played from a single sound event (`PLAY_WAVE_DISTANT_ROAR`, `842263142`). Internally, the game applies WWise switches depending on the roar type, roar size, and whether it is spawning in an "Outside" dimension.
+*All* wave roars in the game are played from a single sound event (`PLAY_WAVE_DISTANT_ROAR`, `842263142`). Internally, the game applies [WWise switches](https://www.audiokinetic.com/en/public-library/2024.1.6_8842/?source=Help&id=working_with_switches_working_with_switches) depending on the roar type, roar size, and whether the current dimensions's DimensionDB's `IsOutside` is true.
 
 <details>
   <summary><b>Fields (expand)</b></summary>
@@ -1244,7 +1248,7 @@ Applies an audio filter to the wave roar sound. In vanllia, this happens if the 
 
 </details>
 
-### CustomHudText
+## CustomHudText
 Basically, the "disable error alarm on terminal" text on the hud, but customizable.
 ```jsonc
 {
@@ -1257,7 +1261,7 @@ Basically, the "disable error alarm on terminal" text on the hud, but customizab
 }
 ```
 Note if using this event in "EventsOnElevatorLand", add a small delay.\
-Starting a new [Countdown](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events#countdown), [Countup](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events#countup), or [CustomHudText](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events#customhudtext) will terminate the previous one and will not execute anymore of its events.
+Starting a new [Countdown](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(10k)#countdown), [Countup](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#countup), or [CustomHudText](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#customhudtext) will terminate the previous one and will not execute anymore of its events.
 
 **CustomHud**
 - Alt. Name: CustomHudText
@@ -1277,12 +1281,8 @@ The body text. Can be empty.
 - Alt. Name: Body
 - Type: LocaleText
 
-### SpecialHudTimer
-An event which lets you do special stuff in the hud. Basically, it's the part of the hud used for reactors, chained puzzles, and uplinks.\
-If using this event in ""EventsOnElevatorLand"", add a small delay.\
-*Note that unlike [Countdown](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events#countdown), [Countup](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events#countup), or [CustomHudText](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events#customhudtext), starting a new SpecialHudTimer will `not` terminate the previous one.*\
-\
-This mode is timed and has a limited lifespan.
+## SpecialHudTimer
+An event which lets you do special stuff in the hud. Basically, it's the part of the hud used for reactors, chained puzzles, and uplinks.
 ```jsonc
 {
   "Type": 20018, // SpecialHudTimer
@@ -1307,10 +1307,13 @@ This mode is timed and has a limited lifespan.
   }
 ]
 ```
+If using this event in ""EventsOnElevatorLand"", add a small delay.\
+*Note that unlike [Countdown](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(10k)#countdown), [Countup](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#countup), or [CustomHudText](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#customhudtext), starting a new SpecialHudTimer will `not` terminate the previous one.*
 
 <details>
   <summary><b>Fields (expand)</b></summary>
-<br>
+
+Why have different modes? Because the original event only had the StartTimer mode.
 
 **Duration** 
 Duration the timed SpecialHud is active.
@@ -1321,9 +1324,10 @@ Duration the timed SpecialHud is active.
 - Alt. Name: SpecialHudTimer
 
 **Type**
-The mode of the SpecialHud. Note that stopping an active, indexed SpecialHud will not execute anymore of its events.
+The mode of the SpecialHud. Note that stopping an active, indexed SpecialHud will not execute anymore of its events.\
+Unless someone asks for it, StopAll will not stop StartTimer'd SpecialHuds.
 - Type: SpecialHudType (enum: byte)
-- Default: "Timer"
+- Default: "StartTimer"
 - Accepted Values:
   - StartTimer: Start an unstoppable, timed SpecialHud.
   - StartIndexTimer: Start a timed, indexed SpecialHud (able to be stopped).
@@ -1386,7 +1390,7 @@ Only works for timed SpecialHuds! Events executed on timer completing.
 
 </details> 
 
-### ForcePlayPlayerDialogue
+## ForcePlayPlayerDialogue
 An event to play player dialogue events regardless of the character or intensity state.
 ```jsonc
 {
@@ -1453,7 +1457,7 @@ Some voicelines will only play if the intensity state is X, whereas some change 
 
 </details>
 
-### SetTerminalLog
+## SetTerminalLog
 An event to add logs to a terminal. These logs can also execute events.
 ```jsonc
 {
@@ -1543,7 +1547,7 @@ Warden events to execute after the log file is opened. Events will only execute 
 
 </details>
 
-### SetPocketItem
+## SetPocketItem
 An event to add custom (fake) objective items to the hud.
 
 <details>
@@ -1650,7 +1654,7 @@ Unless someone asks for it, there is no nested Position or WorldEventObjectFilte
 
 </details>
 
-### DoInteractWeakDoorsInZone
+## DoInteractWeakDoorsInZone
 An event to open or close all weakdoors in a zone depending on if Enabled is true.
 ```jsonc
 {
@@ -1662,7 +1666,7 @@ An event to open or close all weakdoors in a zone depending on if Enabled is tru
 }
 ```
 
-### ToggleInteractWeakDoorsInZone
+## ToggleInteractWeakDoorsInZone
 An event to apply an effect similiar to [SetBlackoutEnabled](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events#setblackoutenabled), but only for all weakdoors in a zone if Enabled is true. 
 ```jsonc
 {
@@ -1675,7 +1679,7 @@ An event to apply an effect similiar to [SetBlackoutEnabled](https://github.com/
 ```
 Note that there's a small bug I'm too lazy to fix where in some circumstances with DoInteractWeakDoorsInZone the weakdoor buttons can become interactable again. For now, rerun this event afterwards to fix it.
 
-### PickupSentries
+## PickupSentries
 An event to pickup all placed sentry guns.
 ```jsonc
 {
