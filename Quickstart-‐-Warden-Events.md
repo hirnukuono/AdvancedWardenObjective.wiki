@@ -469,7 +469,7 @@ There's a lot of mysticism and uncertainty surrounding world events, but they ar
 ## What is a world event?
 World events (WE) are *not* their own set of warden events. Rather, a world event is a uniquely-named Unity GameObject with specific components, built into a geomorph or item, which act as a spawn point, trigger, or animation. This has the unfortunate side effect of primarily only being customizable in Unity... for now!
 
-World events can be broken down into three types: objects, triggers, and animations. I suggest reading through [Mr. Bro's documentation](https://docs.google.com/document/d/10aE3jB7t0PQjoAWCT96Mkj7YAjijiP6bmzWzFdbuqms/edit?tab=t.0#heading=h.p0z5b4f32h8p) on world events, as it goes slightly more in-depth. 
+World events can be broken down into three types: objects, triggers, and animations. I suggest reading through [Mr. Bro's documentation](https://docs.google.com/document/d/10aE3jB7t0PQjoAWCT96Mkj7YAjijiP6bmzWzFdbuqms/edit?tab=t.0#heading=h.p0z5b4f32h8p) on world events, as it goes slightly more in-depth. Huge thanks to [Doggy](https://thunderstore.io/c/gtfo/p/TheDoggyDoge/) for helping write this part!
 
 ## WE Objects
 ### `LG_WorldEventObject`
