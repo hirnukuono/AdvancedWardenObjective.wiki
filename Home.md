@@ -4,7 +4,7 @@ Welcome to the AdvancedWardenObjective wiki! AWO (ah-woo) adds over 50 new event
 AWO doesn't have any custom files of its own: its events are valid anywhere in standard or custom datablocks where vanilla warden events can be executed as well as any "EventsOnTrigger". The OG AWO events start at [Type 10000 (10k)](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(10k)); events made by Amorously start at [Type 20000 (20k)](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)).
 
 ## LocaleText
-Any field with a LocaleText type accepts both a TextDB id, string, and [PartialData](https://thunderstore.io/c/gtfo/p/Flowaria/MTFO_Extension_PartialData/) string guid. Note that Hirnu's fork of PartialData does not support string guids.
+Any field with a LocaleText type accepts both a TextDB id, string, and [PartialData](https://thunderstore.io/c/gtfo/p/Flowaria/MTFO_Extension_PartialData/) string guid. Note that Hirnu's fork of PartialData does not support string guids in AWO.
 
 ## Fallbacks
 A "fallback" is a function which returns the first non-default value between two fields, is there are any. Fallbacks check the nested value first (priority), then check the top-level/general field. There may be a warning log if both fields are default values for their type. These were implemented for the following reasons: some older AWO events had redundant nested fields and to support backwards compatibility while preferring general fields. For some events with a List type, a fallback may be used to apply general fields to each nested field.
