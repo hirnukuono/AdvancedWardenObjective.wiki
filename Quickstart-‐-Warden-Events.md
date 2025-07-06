@@ -467,17 +467,175 @@ Type 999 is used to "hault" executing further events until the next objective pr
 There's a lot of mysticism and uncertainty surrounding world events, but they are actually very useful!
 
 ## What is a world event?
-The name is incredibly misleading. World events (WE) are *not* their own set of warden events. Rather, a world event is a uniquely-named Unity GameObject with specific Components, built into a geomorph or item, which act as a spawn point, trigger, or animation.
+World events (WE) are *not* their own set of warden events. Rather, a world event is a uniquely-named Unity GameObject with specific components, built into a geomorph or item, which act as a spawn point, trigger, or animation. This has the unfortunate side effect of primarily only being customizable in Unity... for now!
 
-### WE Objects
-Enemy spawnpoint, SpecificTerminal, SpecificPickup, WorldEventChainedPuzzle, WE Nav Markers
+World events can be broken down into three types: objects, triggers, and animations. I suggest reading through [Mr. Bro's documentation](https://docs.google.com/document/d/10aE3jB7t0PQjoAWCT96Mkj7YAjijiP6bmzWzFdbuqms/edit?tab=t.0#heading=h.p0z5b4f32h8p) on world events, as it goes slightly more in-depth. 
 
-### WE Triggers
-Collision, LookAt, Interact
-These can even be on items, as seen in the R7D2 datastick.
+## WE Objects
+### `LG_WorldEventObject`
+The basic component or "script" required on *all* WE objects. Can be used to specify enemy spawns, sound event locations, specific terminals, AWO events, and more. The best way to know what WE objects are available is to either look at the tile in [CConsole](https://thunderstore.io/c/gtfo/p/GTFOModding/CConsole/), Unity, [UnityExplorer](https://thunderstore.io/c/gtfo/p/GTFOModding/UnityExplorer_IL2CPP/), or in datablocks. 
+
+### SpecificTerminals
+A nested type in LevelLayoutDB for spawning WE terminals off of a world event object. Note that terminals spawned by this method will always be the standard terminal prefab (not the mini-terminal or cyberdeck). WE Terminals can be referenced in a timed terminal sequence (TTS) objective or [Type 21](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/Quickstart-%E2%80%90-Warden-Events#setterminalcommand) event. Useful for specific terminal spots without having to go through [ExtraObjectiveSetup](https://thunderstore.io/c/gtfo/p/Inas07/ExtraObjectiveSetup/).
+```json
+"SpecificTerminalSpawnDatas": [
+  {
+    "WorldEventObjectFilter": "WE_Terminal_01",
+    "IsWardenObjective": false,
+    "WardenObjectiveChainIndex": 0,
+    "LocalLogFiles": [],
+    "UniqueCommands": [],
+    "StartingStateData": {}
+  }
+]
+```
+
+### SpecificPickups
+A nested typed in LevelLayoutDB for spawning big pickup items off of a world event object, rather than via marker, as long as the WE object is on, above, or below valid nav mesh. In vanilla the only use of this is in R7D1 under the floor (...ignore the animation fuckery going on).
+```json
+"SpecificPickupSpawningDatas": [
+  {
+    "PickupToSpawn": 0,
+    "WorldEventObjectFilter": "WE_Pickup_01"
+  }
+],
+```
+
+### WorldEventChainedPuzzles
+Another nested type in LevelLayoutDB for special chained puzzles which execute warden events upon completing. This requires another component on the WE object: `LG_WorldEventChainPuzzle`. WorldEventChainedPuzzles (WECP) will start at the location of the WE object, and are activated by a [Type 22](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/Quickstart-%E2%80%90-Warden-Events#activatechainedpuzzle) event.\
+They can even be moved with animations, which will move the scan aswell! (Though, it can be buggy with T scans.) Disabling the object disables the scan, but also bricks the scan when its re-enabled.
+ ```json
+ "WorldEventChainedPuzzleDatas": [
+  {
+    "ChainedPuzzle": 0,
+    "WorldEventObjectFilter": "WECP_01",
+    "EventsOnScanDone": []
+  },
+ ]
+```
+ 
+### World Event Nav Markers
+This does not deserve much explanation as it is heavily redundant with AWO [SpawnNavMarker](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#spawnnavmarker). In vanilla, it is used extensively in R8. There are two additional components required: `PlaceNavMarkerOnGO` and `LG_WorldEventNavMarker`. See the [Type 17](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/Quickstart-%E2%80%90-Warden-Events#setnavmarker) event for how to use.
+
+![WE Nav Marker](https://github.com/user-attachments/assets/2652ffe1-60f5-4e77-8bed-0f274cbdd4af)
+
+## WE Triggers
+A world event trigger is WE object which activates under specific actions of the players, such as via collision or line-of-sight. Each WE Trigger has specific components that change how they react.
 
 ### EventsOnTrigger
-You'll notice events here have an extra field: WorldEventTriggerObjectFilter - string. These events are also a different type from WardenObjectiveEventData: WorldEventFromSourceData. When a WE trigger activates, it executes all events in *any* zone's EventsOnTrigger with a matching WorldEventTriggerObjectFilter.
+The primary purpose of WE triggers is to execute warden events! Each zone has a list field called EventsOnTrigger, and events in this list are a different type (`WorldEventFromSourceData`) with an additional string field called WorldEventTriggerObjectFilter. When a WE trigger activates, it executes *all* events with a matching WorldEventTriggerObjectFilter, even matching events in other zones if there are any.
 
-### WE Animations
-This wiki won't go too in depth into setting up animations in Unity. There are a few commonly used animations that may be worth mentioning? Enabling or disabling a GameObject, activating animation sequences via events...
+AWO events are compatible in EventsOnTrigger, and I strongly recommended nesting multiple events events under each WorldEventTriggerObjectFilter for better organization!
+```json
+"EventsOnTrigger": [
+  {
+    "WorldEventTriggerObjectFilter": "Evt_Triggerbox_01",
+    "Type": 20000,  
+    "NestedEvent": {
+      "Type": "ActivateAll",
+      "EventsToActivate": []
+    }
+  }
+]
+```
+
+### Collision Triggers
+A WE trigger activated by a player moving into its collider. Uses the component `LG_CollisionWorldEventTrigger`. Has an "Is Toggle" option, which allows it to be activated multiple times (usually undesired).
+
+![Collision Trigger](https://github.com/user-attachments/assets/691ce686-8ff5-4a5d-b8f5-1c99b9a6beb1)
+
+### LookAt Triggers
+A WE trigger activated by a player having line-of-sight within a specific distance. Uses the component `LG_LookAtWorldEventTrigger`. Has a "Lookat Max Distance" option, which allows the distance to be set; and an "Is Toggle" option, which allows the trigger to be activated multiple times (usually undesired).
+
+![LookAt Trigger](https://github.com/user-attachments/assets/d8b51818-12f7-467d-a71a-e5777c6714ab)
+
+### Interact Triggers
+A somewhat more complex WE trigger activated by a player completing its interaction prompt on the hud. Uses the component `LG_InteractWorldEventTrigger`. The interaction prompt can be setup to require a type of big pickup, and the trigger will "eat" the item similiar to a generator and power cell. This can even be placed on items as seen in the R7D1 datastick. The component has the following fields:
+
+![Interact Trigger](https://github.com/user-attachments/assets/f9663ae5-2f26-4d35-98d8-750e973c73ce)
+
+**Collider To Own**
+Collider used for interaction.
+
+**Interaction Text**
+TextDB ID used for the interaction text.
+
+**Is Toggle**
+To allow multiple interaction triggers.
+
+**Insert Type**
+BigPickup types that are required for insert: None, Power Cell, Small HSU, and Crate. Note that some big pickups have the same types as others, like MWP and Neonates are both Small HSU.
+
+**Carry Align**
+Transform position that the big pickup item is set to when inserting. For example being aligned inside the generator cell slot.
+
+**Remove Item On Insert**
+Removes big pickup item when interacted with if enabled.
+
+**Item State After Insert**
+Defines the state of the big pickup after interaction.
+- `Default`: Allows the item to be picked up again after interacting.
+- `Inserted_Visible_Not Interactable`: Inserts the item, the item is visible on the CarryAlign but cannot be picked up.
+- `Inserted_Disabled`: Inserts the item, and disabled the item completely, so its not visible in the CarryAlign.
+
+## WE Animations
+This wiki won't go too in depth into setting up animations in Unity. Most commonly, WE animations are initially activated by a [Type 15](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/Quickstart-%E2%80%90-Warden-Events#animationtrigger) event. These could be used to enable/disable a GameObject or play an actual animation. For example: the security sensors in R8D1 and R8A2.
+
+There are two key components for working with world event animations: an animation trigger and animation sequencer.
+
+### Animation Trigger
+An animation trigger starts an animation sequencer, which controls the order of animations and sounds played. Requires the standard WE object component! It has the component `LG_WorldEventAnimationTrigger` with the following fields:
+
+![WE Animation Trigger](https://github.com/user-attachments/assets/5c7d04ad-183d-4c73-b24f-3aae479d2c8c)
+
+**Play Reset On Startup**
+This defines if events listed in the script are activated upon generation of the level. If enabled, it will activate all the "GameObjects/Animations On Reset" when the level is dropped into. 
+
+**Game Objects To Activate On Trigger**
+This controls if a GameObject is enabled or disabled when a Type 15 event is executed with Enabled true.
+
+**Game Objects to Activate On Reset**
+The is the inverse of "On Trigger", where it is activated when a Type 15 event is executed with Enabled false, or if "Play Reset On Startup" is active. The Enabled field must alternative between true and then false for the "On Reset" to activate.
+
+**Animations On Trigger**
+This is the same as "On Trigger", but it starts an animation sequencer instead.
+
+**Animations On Reset**
+This is the same as "On Reset", but it starts an animation sequencer instead.
+
+### Animation Sequencer
+An animation sequencer controls the order of animations, SFX, and GameObjects and is started by an animation trigger. It has the component `LG_AnimationSequencer` with the following fields:
+
+![animation sequencer](https://github.com/user-attachments/assets/35990d00-aad6-45f1-81f4-a6108a8a5121)
+
+**Debug Name**
+Not an important field. Simply used for organizational purposes.
+
+**Animator**
+This ties in with the animation controller it will be activating animations on. Use the same GameObject with the animation controller you are using.
+
+**Size**
+How many sequences you want to run, for running multiple animations, sfx, etc.
+
+**Trigger Time**
+Delay until the sequence fires after the event is run. So you could run the first sequence after 5 seconds with Trigger Time 5, then second sequence after 10 seconds, etc.
+
+**Animation**
+What animation you want to run on the animation controller. Just input the name of the animation listed in the animation controller.
+
+**Animation Sequence**
+Trigger another animation sequencer. Useful if you are working with multiple animation controllers.
+
+**Sound Event**
+Triggers a sound on the position of the animation sequencer GameObject.\
+Note that you need to use the name of the sound event, and not the id!
+
+**Activation GO**
+Same premise as the animation trigger, you can disable or enable a game object, this is the game object in question.
+
+**Activation Mode**
+Enable or disable the GameObject.
+
+**Soundkill After Seconds**
+Kills sounds from the "Sound Event" field after the duration. If 0, then the sound event won't be killed.
+
