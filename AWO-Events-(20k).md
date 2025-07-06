@@ -531,7 +531,7 @@ List of players to revive. Default is full lobby (four); if you want to revive s
 - Default: [0, 1, 2, 3]
 
 ## AdjustAWOTimer
-An event to modify AWO's [Countdown](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(10k)#countdown) or [Countup]https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#countup).
+An event to modify AWO's [Countdown](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(10k)#countdown) or [Countup](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#countup).
 ```jsonc
 {
   "Type": 20007, // AdjustAWOTimer
