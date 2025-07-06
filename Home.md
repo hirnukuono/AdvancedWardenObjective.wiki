@@ -1,19 +1,22 @@
-# Advanced Warden Objective
-__Flowaria__\
-__Hirnukuno__\
-__Amorously__
+# Quickstart Guide
+Welcome to the AdvancedWardenObjective wiki! AWO (ah-woo) adds over 50 new events for you to use in your levels, among other features. This wiki assumes that you are familiar with how warden events, world event objects/triggers, and JSON deserialization works. If you have not worked with datablocks or used warden events, [click here]()! This mod is a fork of Flowaria's AWO_Testing and is primarily maintained by Amorously.
 
-## Notable Default Deserialized Fields
-These are the fields that will be deserialized from JSON and interpreted by AWO.
+AWO doesn't have any custom files of its own: its events are valid anywhere in standard or custom datablocks where vanilla warden events can be executed as well as any "EventsOnTrigger". The OG AWO events start at [Type 10000 (10k)](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(10k)); events made by Amorously start at [Type 20000 (20k)](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)).
 
-<details>
-  <summary>(Expand)</summary>
-<br>
+## LocaleText
+Any field with a LocaleText type accepts both a TextDB id, string, and [PartialData](https://thunderstore.io/c/gtfo/p/Flowaria/MTFO_Extension_PartialData/) string guid. Note that Hirnu's fork of PartialData does not support string guids.
 
-Unless you hate yourself, please don't actually copy paste this block for your AWO events lol.
-```jsonc
+## Fallbacks
+A "fallback" is a function which returns the first non-default value between two fields, is there are any. Fallbacks check the nested value first (priority), then check the top-level/general field. There may be a warning log if both fields are default values for their type. These were implemented for the following reasons: some older AWO events had redundant nested fields and to support backwards compatibility while preferring general fields. For some events with a List type, a fallback may be used to apply general fields to each nested field.
+
+## Global Index
+This wiki may refer to something called a "global index" or "GlobalZoneIndex", which just is the DimensionIndex, Layer, and LocalIndex plus (optionally) an Area and/or InstanceIndex.
+
+# WEE_EventData
+Despite appearing quite similiar to vanilla events, AWO events have their own unique fields and properties. The code block below contains all general fields that are accepted in most AWO events.
+```json
 {
-  "Type": 0,
+  "Type": 10000,
   "Condition": {
     "ConditionIndex": -1,
     "IsTrue": false
@@ -50,55 +53,134 @@ Unless you hate yourself, please don't actually copy paste this block for your A
     "DoUpdate": false,
     "FogSetting": 0,
     "FogTransitionDuration": 0,
-  },
-  "CleanUpEnemiesBehind": true,
-  "Reactor": {},
-  "Countdown": {},
-  "SetZoneLight": {},
-  "CleanupEnemies": {},
-  "SpawnHibernates": {},
-  "SpawnScouts": {},
-  "AddTerminalCommand": {},
-  "HideTerminalCommand": {},
-  "UnhideTerminalCommand": {},
-  "NestedEvent": {},
-  "StartEventLoop": {},
-  "EventLoop": {},
-  "TeleportPlayer": {},
-  "InfectPlayer": {},
-  "DamagePlayer": {},
-  "RevivePlayer": {},
-  "AdjustTimer": {},
-  "Countup": {},
-  "NavMarker": {},
-  "CameraShake": {},
-  "Portal": {},
-  "SuccessScreen": {},
-  "MultiProgression": [],
-  "WaveRoarSound": {},
-  "CustomHudText": {},
-  "SpecialHudTimer": {},
-  "PlayerDialogue": {},
-  "SetTerminalLog": {},
-  "ObjectiveItems": []
-}
+  }
 ```
+
+<details>
+  <summary><b>Fields (expand)</b></summary>
+<br>
+
+**Type**
+The type of AWO event.
+- Type: WEE_Type (enum)
+
+**Condition**
+As vanilla, a boolean variable to determine if an event may execute. *Note that AWO checks Conditions AFTER Delay.*
+- Type: WorldEventConditionPair
+
+**ConditionIndex**
+If -1, don't use any conditons for this event. Cannot be greater than 15.
+- Type: int
+- Default: -1
+
+**IsTrue**
+This is the value the condition must be for the event to execute.
+- Type: bool
+- Default: false
+
+**Trigger**
+*Use with caution!* Effects when an event will execute, such as in reactor startup or terminal command.
+- Type: eWardenObjectiveEventTrigger (enum)
+- Default: 0
+- Accepted Values
+  - None = 0
+  - OnStart = 1
+  - OnMid = 2
+  - OnEnd = 3
+
+**ChainPuzzle**
+Used in terminal commands to spawn a chained puzzle. 
+- Type: uint
+- Default: 0
+
+**UseStaticBioscanPoints**
+Related to ChainPuzzle for geomorphs which have scan aligns built in.
+- Type: bool
+- Default: false
+
+**DimensionIndex**
+Part of the global index... the dimension.
+Type: eDimensionIndex (enum)
+Default: 0
+
+**Layer**
+Part of the global index... the layer.
+- Type: LG_LayerType (enum: byte)
+- Default: 0
+
+**LocalIndex**
+Part of the global index... the zone.
+- Type: eLocalZoneIndex (enum)
+- Default: 0
+
+**Position**
+Used in some events which have use a position.
+- Type: Vector3
+- Default: (0, 0, 0)
+
+**WardenIntel**
+Display warden intel if not empty.
+- Type: LocaleText
+
+**SoundID**
+Play a (global) sound event.
+- Type: uint
+- Default: 0
+
+**SoundSubtitle**
+Show subtitles if there is a sound event.
+- Type: LocaleText
+
+**DialogueID**
+Play a player dialogue event.
+- Type: uint
+- Default: 0
+
+**Count**
+Used in some events as a value to apply.
+- Type: int
+- Default: 0
+
+**Enabled**
+Used in some events as a boolean. Default is true, which is different from vanilla!
+- Type: bool
+- Default: true
+
+**SpecialBool**
+Unused.
+- Type: bool
+- Default: false
+
+**SpecialNumber**
+Used in some events as another value.
+- Type: int
+- Default: -1
+
+**SpecialText**
+Used in some events as text.
+- Type: LocaleText
+
+**WorldEventObjectFilter**
+Proxies SpecialText. Can be used in some events which also use Position. The world event object must exist in the level and be enabled.
+- Type: string
+
+**SubObjective**
+Legacy code. Should add a custom subobjective if DoUpdate is true? But it's recommended to use the vanilla event equivalent instead.
+- Type: WEE_SubObjectiveData
+
+**CustomSubObjectiveHeader/CustomSubObjective**
+Same as vanilla, but type is LocaleText instead.
+- Type: LocaleText
+
+**Fog**
+Legacy code. Should change the fog if DoUpdate is true. But it's recommended to use the vanilla event equivalent instead.
+- Type: WEE_UpdateFogData
+
 </details>
 
-  - By default (even in vanilla warden events), `SoundSubtitle` will only play if there is also a `SoundID`. Use the `PlaySubtitles` event otherwise.
-  - <u>`Enabled` is default true, which is different from vanilla warden events!</u>
-  - `SpecialBool` is currently unused.
-  - `WorldEventObjectFilter` proxies `SpecialText`.
-  - `EventLoop` proxies `StartEventLoop`.
-  - `SubObjective` and `Fog` <i>should</i> work on any AWO event if `DoUpdate` is true, but using the vanilla warden event equivalents instead is recommended.
-
-### LocaleText
-Any field marked with `LocaleText` accepts both a TextDB id and a string. This includes: `WardenIntel`, `SoundSubtitle`, and `SpecialText`.
-
-### Field Fallbacks
-For events with duplicate nested and non-nested fields (a common one being `Duration`), a "fallback" has been implemented to determine which field to use. To support backwards compatiblilty with older AWO event datablocks, the nested field will be selected first if it is not its default value. Otherwise, the non-nested field will be used. For some events, a warning will be outputted in the console if both fields are their default values. 
-\
-Example: in `Countdown`, the nested `Duration` field is 10 but the non-nested `Duration` is 0. In this scenario, the duration used for the event will be 10.
-
+# Misc
 ## Custom Success Screens
-AWO also adds support for custom success screens. This wiki won't go into how to make them, but to use them simply add the prefab path to `RundownDB` -> `SpecialOverrideData` -> `CustomSuccessScreen` for the level. Or use the `SetSuccessScreen` event.
+AWO adds support for custom success screens. This wiki won't go into how to make them, but to use them simply add the prefab path to RundownDB's `SpecialOverrideData` -> `CustomSuccessScreen` for the level. Or use the [SetSuccessScreen](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#setsuccessscreen) event.
+
+## Bug Fixes
+- Fixes a vanilla bug where WardenObjectiveDB's `EventsOnGotoWinTrigger` set to 1 (WhenExitScanMakesProgress) did not reset on level cleanup.
