@@ -1667,7 +1667,7 @@ An event to open or close all weakdoors in a zone depending on if Enabled is tru
 ```
 
 ## ToggleInteractWeakDoorsInZone
-An event to apply an effect similiar to [SetBlackoutEnabled](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events#setblackoutenabled), but only for all weakdoors in a zone if Enabled is true. 
+An event to apply an effect similiar to [SetBlackoutEnabled](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(10k)#setblackoutenabled), but only for all weakdoors in a zone if Enabled is true. 
 ```jsonc
 {
   "Type": 20023, // ToggleInteractWeakDoorsInZone
