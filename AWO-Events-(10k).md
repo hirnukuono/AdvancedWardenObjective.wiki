@@ -29,7 +29,7 @@ A variation of the vanilla event which locks security doors.
 }
 ```
 **SpecialText**
-Add custom text to the locked door.
+Add custom text to the locked door. The color of the normal door text is `#B2A151`.
 - Type: LocaleText
 
 ## SetDoorInteraction
@@ -44,7 +44,7 @@ An event to change the interaction text for a security door.
 }
 ```
 **SpecialText**
-Add custom text to the door, without having to lock it. 
+Add custom text to the door, without having to lock it. The color of the normal door text is `#B2A151`.
 - Type: LocaleText
 
 ## TriggerSecurityDoorAlarm
