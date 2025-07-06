@@ -7,7 +7,7 @@ AWO doesn't have any custom files of its own: its events are valid anywhere in s
 Any field with a LocaleText type accepts both a TextDB id, string, and [PartialData](https://thunderstore.io/c/gtfo/p/Flowaria/MTFO_Extension_PartialData/) string guid. Note that Hirnu's fork of PartialData does not support string guids in AWO.
 
 ## Fallbacks
-A "fallback" is a function which returns the first non-default value between two fields, is there are any. Fallbacks check the nested value first (priority), then check the top-level/general field. There may be a warning log if both fields are default values for their type. These were implemented for the following reasons: some older AWO events had redundant nested fields and to support backwards compatibility while preferring general fields. For some events with a List type, a fallback may be used to apply general fields to each nested field.
+A "fallback" is a function which returns the first non-default value between two fields, if there are any. Fallbacks check the nested value first (priority), then check the top-level/general field. There may be a warning log if both fields are default values for their type. These were implemented for the following reasons: some older AWO events had redundant nested fields and to support backwards compatibility while preferring general fields. For some events with a List type, a fallback may be used to apply general fields to each nested field.
 
 ## Global Index
 This wiki may refer to something called a "global index" or "GlobalZoneIndex", which just is the DimensionIndex, Layer, and LocalIndex plus (optionally) an Area and/or InstanceIndex.
