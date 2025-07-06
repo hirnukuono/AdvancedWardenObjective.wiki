@@ -498,7 +498,7 @@ A nested typed in LevelLayoutDB for spawning big pickup items off of a world eve
     "PickupToSpawn": 0,
     "WorldEventObjectFilter": "WE_Pickup_01"
   }
-],
+]
 ```
 
 ### WorldEventChainedPuzzles
