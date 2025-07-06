@@ -1,6 +1,5 @@
-# List of AWO Events (10k)
-## OG Events
-### CloseSecurityDoor
+# OG Events
+## CloseSecurityDoor
 An event to close security doors. Works best with normal security doors.
 ```jsonc
 {
@@ -18,7 +17,7 @@ Recursively despawns enemies on the opposite side of the door from the host.
 - Type: bool
 - Default: true
 
-### LockSecurityDoor
+## LockSecurityDoor
 A variation of the vanilla event which locks security doors.
 ```jsonc
 {
@@ -33,7 +32,7 @@ A variation of the vanilla event which locks security doors.
 Add custom text to the locked door.
 - Type: LocaleText
 
-### SetDoorInteraction
+## SetDoorInteraction
 An event to change the interaction text for a security door.
 ```jsonc
 {
@@ -48,7 +47,7 @@ An event to change the interaction text for a security door.
 Add custom text to the door, without having to lock it. 
 - Type: LocaleText
 
-### TriggerSecurityDoorAlarm
+## TriggerSecurityDoorAlarm
 An event to activate a security door's chained puzzle.
 ```jsonc
 {
@@ -59,7 +58,7 @@ An event to activate a security door's chained puzzle.
 }
 ```
 
-### SolveSecurityDoorAlarm
+## SolveSecurityDoorAlarm
 Changes a security door's state from "LockedWithChainedPuzzle" to "Unlocked". Does not clear active scans or execute events on EventsOnDoorScanStart/Done. 
 ```jsonc
 {
@@ -69,9 +68,9 @@ Changes a security door's state from "LockedWithChainedPuzzle" to "Unlocked". Do
   "LocalIndex": 0
 }
 ```
-See [ForceCompleteChainPuzzle](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events#forcecompletechainpuzzle) to complete active scans!
+See [ForceCompleteChainPuzzle](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#forcecompletechainpuzzle) to complete active scans!
 
-### StartReactor
+## StartReactor
 An event to initiate a reactor startup/shutdown.
 ```jsonc
 {
@@ -80,7 +79,7 @@ An event to initiate a reactor startup/shutdown.
 }
 ```
 
-### ModifyReactorWaveState
+## ModifyReactorWaveState
 An event to jump to a different stage of a reactor startup.
 ```jsonc
 {
@@ -120,7 +119,7 @@ New wave progress, from 0.0 ~ 1.0.
 
 </details>
 
-### ForceCompleteReactor
+## ForceCompleteReactor
 Force complete a reactor startup/shutdown.
 ```jsonc
 {
@@ -129,7 +128,7 @@ Force complete a reactor startup/shutdown.
 }
 ```
 
-### ForceCompleteLevel
+## ForceCompleteLevel
 Force complete a level (main objective only).
 ```jsonc
 {
@@ -137,7 +136,7 @@ Force complete a level (main objective only).
 }
 ```
 
-### ForceFailLevel
+## ForceFailLevel
 Force fail a level.
 ```jsonc
 {
@@ -145,7 +144,7 @@ Force fail a level.
 }
 ```
 
-### Countdown
+## Countdown
 Start a countdown on the hud similiar to the vanilla survival timer.
 ```jsonc
 {
@@ -169,7 +168,7 @@ Start a countdown on the hud similiar to the vanilla survival timer.
 ]
 ```
 Note if using this event in "EventsOnElevatorLand", add a small delay.\
-Starting a new [Countdown](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events#countdown), [Countup](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events#countup), or [CustomHudText](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events#customhudtext) will terminate the previous one and will not execute anymore of its events.
+Starting a new [Countdown](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(10k)#countdown), [Countup](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#countup), or [CustomHudText](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#customhudtext) will terminate the previous one and will not execute anymore of its events.
 
 <details>
   <summary><b>Fields (expand)</b></summary>
@@ -220,7 +219,7 @@ Events executed on timer completing.
 
 </details>
 
-### SetLevelFailCheckEnabled
+## SetLevelFailCheckEnabled
 If Enabled is false, the level will not end even if all players are downed.
 ```jsonc
 {
@@ -229,7 +228,7 @@ If Enabled is false, the level will not end even if all players are downed.
 }
 ```
 
-### SetLevelFailWhenAnyPlayerDowned
+## SetLevelFailWhenAnyPlayerDowned
 If Enabled is true, insta-fail the level when any player goes down.
 ```jsonc
 {
@@ -238,7 +237,7 @@ If Enabled is true, insta-fail the level when any player goes down.
 }
 ```
 
-### KillAllPlayers
+## KillAllPlayers
 Kill all players.
 ```jsonc
 {
@@ -246,7 +245,7 @@ Kill all players.
 }
 ```
 
-### KillPlayersInZone
+## KillPlayersInZone
 Kill all players in the specified zone.
 ```jsonc
 {
@@ -257,12 +256,12 @@ Kill all players in the specified zone.
 }
 ```
 
-### SolveSingleObjectiveItem
+## SolveSingleObjectiveItem
 ```
   - obsolete
 ```
 
-### SetLightDataInZone
+## SetLightDataInZone
 An event to change the light settings of a zone mid-level.\
 *WILL NOT WORK IF [EOSExt_EMP](https://thunderstore.io/c/gtfo/p/Inas07/EOSExt_EMP) IS INSTALLED!!*
 ```jsonc
@@ -309,7 +308,7 @@ If Seed is 0, then it rolls a random number each time the event executes.
 
 </details>
 
-### AlertEnemiesInZone
+## AlertEnemiesInZone
 An event to alert any sleeping enemies in a zone.
 ```jsonc
 {
@@ -325,7 +324,7 @@ If -1, use all areas in zone. Otherwise use specific area (starts at 0).
 - Type: int
 - Default: -1
 
-### CleanupEnemiesInZone
+## CleanupEnemiesInZone
 An event to either kill or despawn enemies in a zone.
 ```jsonc
 {
@@ -386,7 +385,7 @@ Only cleanup these enemy IDs (whitelist).
 
 </details>
 
-### SpawnHibernateInZone
+## SpawnHibernateInZone
 An event to spawn hibernating enemies in a zone.
 ```jsonc
 {
@@ -457,7 +456,7 @@ Used when Count = 1, otherwise it's random.
 
 </details>
 
-### SpawnScoutInZone
+## SpawnScoutInZone
 An event to spawn scouts in a zone.
 ```jsonc
 {
@@ -539,7 +538,7 @@ If used, must be within the set area on valid nav mesh.
 
 </details>
 
-### SaveCheckpoint
+## SaveCheckpoint
 Kind of buggy, I don't recommend using. 
 ```jsonc
 {
@@ -547,7 +546,7 @@ Kind of buggy, I don't recommend using.
 }
 ```
 
-### MoveExtractionWorldPosition
+## MoveExtractionWorldPosition
 An event to move the extraction scan to anywhere in the level.
 ```jsonc
 {
@@ -566,7 +565,7 @@ An event to move the extraction scan to anywhere in the level.
   - If Position is zero and WorldEventObjectFilter is not empty, exists, and is enabled, then use the position of the world event object instead.
 - Type: string
 
-### SetBlackoutEnabled
+## SetBlackoutEnabled
 Toggle to disable/enable all terminals, weakdoor buttons, hacklocks, HSU activators, and labs displays in the level. Does not change the light state.
 ```jsonc
 {
@@ -575,10 +574,10 @@ Toggle to disable/enable all terminals, weakdoor buttons, hacklocks, HSU activat
 }
 ```
 
-## Hirnu's Events
+# Hirnu's Events
 
 <details>
-  <summary><b>Vanilla TERM_COMMAND enum</b></summary>
+  <summary><b>TERM_COMMAND enum</b></summary>
   
 ```
 None = 0,
@@ -630,7 +629,7 @@ MAX_COUNT = 44
 
 </details>
 
-### AddTerminalCommand
+## AddTerminalCommand
 Add commands to a terminal mid-level. Enables adding more than five commands to a terminal!
 ```jsonc
 {
@@ -706,7 +705,7 @@ Repeatability of the terminal command. Same as vanilla.
 
 </details>
 
-### HideTerminalCommand
+## HideTerminalCommand
 Hide or delete commands, similiar to the vanilla event.
 ```jsonc
 {
@@ -752,7 +751,7 @@ Deletes the command from the terminal.
 
 </details>
 
-### UnhideTerminalCommand
+## UnhideTerminalCommand
 An event to unhide commands on a terminal.
 ```jsonc
 {
@@ -792,7 +791,7 @@ Type: int
 
 </details>
 
-### AddChainPuzzleToSecurityDoor 
+## AddChainPuzzleToSecurityDoor 
 An event to add chained puzzles to a security door mid-level. You can even swap the current chained puzzle with a new one, similiar to R7D1 and R8D2.
 ```jsonc
 {
