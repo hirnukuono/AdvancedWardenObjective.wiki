@@ -105,7 +105,7 @@ New reactor state to change to.
   - Intro
   - Wave
   - Verify
-  - Idle (untested)
+  - Idle
 
 **Wave**
 New wave index, starts from 1.
