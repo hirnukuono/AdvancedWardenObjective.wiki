@@ -3,6 +3,11 @@ This page serves as a guide and documentation for warden events and world events
 # Quickstart Guide
 Before getting too deep into things, I suggest reading through the [modding wiki](https://gtfo-modding.gitbook.io/wiki/reference/datablocks) as a refresher for datablocks. 
 
+I also strongly recommend changing the language mode of VSCode to "JSON With Comments" so that it doesn't complain about comments, and utilizing "Format Document" (Alt+Shift+F, or via right click context menu) when copy-pasting!
+
+![lang mode](https://github.com/user-attachments/assets/97bf4f9b-0b09-4a3c-929d-d437052b49ac)\
+![format doc](https://github.com/user-attachments/assets/91cf8b9b-df25-420f-bc0e-9b460032a4d5)
+
 ## What is a warden event?
 A warden event (henceforth "event") is an action that happens *during* gameplay, such as unlocking a door or turning off the lights mid-level. They are an essential component in creating unique levels!
 
@@ -10,11 +15,6 @@ There are six main ways to trigger events in the game: relating to security door
 
 ## JSON Deserialization
 Datablocks are groups of data which hold information in string fields. The process of converting JSON into code is called deserialization, and the reverse is serialization. In event definitions, the order of fields doesn’t matter, but keeping a consistent order is important for organization and good coding practices. Any unused fields for an event are simply ignored and left at their default values. For example, setting an EnemyID in a Type 9 event would have no effect.
-
-I recommend changing the language mode of VSCode to "JSON With Comments" so that it doesn't complain about comments, and utilizing "Format Document" (Alt+Shift+F, or via right click context menu) when copy-pasting!
-
-![lang mode](https://github.com/user-attachments/assets/97bf4f9b-0b09-4a3c-929d-d437052b49ac)\
-![format doc](https://github.com/user-attachments/assets/91cf8b9b-df25-420f-bc0e-9b460032a4d5)
 
 ## Event Pipeline
 1. Event is activated\
