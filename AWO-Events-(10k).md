@@ -439,7 +439,7 @@ Number of hibernates to spawn.
 - Type: int
 
 **Position**
-Used when Count = 1, otherwise it's random. Must be within the set area on valid nav mesh.
+Can be used when Count = 1, otherwise it's random. Must be within the set area on valid nav mesh.
 - Fallback: `SpawnHibernates`-nested (preferred, priority). General field (accepted).
 - Type: Vector3
 
