@@ -377,11 +377,11 @@ Include scouts in cleanup.
 
 **ExcludeEnemyID**
 Exclude these enemy IDs in cleanup (blacklist).
-- Type: List[uint]
+- Type: uint[]
 
 **IncludeOnlyID**
 Only cleanup these enemy IDs (whitelist).
-- Type: List[uint]
+- Type: uint[]
 
 </details>
 
@@ -397,6 +397,7 @@ An event to spawn hibernating enemies in a zone.
   "Enabled": true,
   "SpawnHibernates": {
     "AreaIndex": -1,
+    "AreaBlacklist": [], 
     "EnemyID": 0,    
     "Position": {
       "x": 0.0,
@@ -427,6 +428,10 @@ If Enabled is true after five failed attempts spawning a hibernate, cope and spa
 If -1, use all areas in zone. Otherwise use specific area (starts at 0).
 - Type: int
 - Default: -1
+
+**AreaBlacklist**
+An array of areas to ignore when AreaIndex is -1. Example: the elevator room in Zone_0.
+- Type: int[]
 
 **EnemyID**
 Enemy ID to spawn. Unless someone asks for it, there is neither a general field nor fallback for this.
@@ -467,6 +472,7 @@ An event to spawn scouts in a zone.
   "Count": 1,
   "SpawnScouts": {
     "AreaIndex": -1,
+    "AreaBlacklist": [],
     "GroupType": 3,
     "Difficulty": 0    
   },
@@ -519,6 +525,10 @@ Buss
 If -1, use all areas in zone. Otherwise use specific area (starts at 0).
 - Type: int
 - Default: -1
+
+**AreaBlacklist**
+An array of areas to ignore when AreaIndex is -1. Example: the elevator room in Zone_0.
+- Type: int[]
 
 **Count**
 Position for scout(s) to spawn at.
