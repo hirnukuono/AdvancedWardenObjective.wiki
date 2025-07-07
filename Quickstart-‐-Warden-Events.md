@@ -9,7 +9,12 @@ A warden event (henceforth "event") is an action that happens *during* gameplay,
 There are six main ways to trigger events in the game: relating to security doors and the objective, custom terminal commands, world event triggers and world event chained puzzles, and via modded. As of R8, there are 33 warden events. 
 
 ## JSON Deserialization
-Datablocks are groups of data which hold information in string fields. The process of converting JSON into code is called deserialization, and the reverse is serialization. In event definitions, the order of fields doesn’t matter, but keeping a consistent order is important for organization and good coding practices. Any unused fields for an event are simply ignored. For example, setting an EnemyID in a Type 9 event would have no effect.
+Datablocks are groups of data which hold information in string fields. The process of converting JSON into code is called deserialization, and the reverse is serialization. In event definitions, the order of fields doesn’t matter, but keeping a consistent order is important for organization and good coding practices. Any unused fields for an event are simply ignored and left at their default values. For example, setting an EnemyID in a Type 9 event would have no effect.
+
+I recommend changing the language mode of VSCode to "JSON With Comments" so that it doesn't complain about comments, and utilizing "Format Document" (Alt+Shift+F, or via right click context menu) when copy-pasting!
+
+![lang mode](https://github.com/user-attachments/assets/97bf4f9b-0b09-4a3c-929d-d437052b49ac)\
+![format doc](https://github.com/user-attachments/assets/91cf8b9b-df25-420f-bc0e-9b460032a4d5)
 
 ## Event Pipeline
 1. Event is activated\
