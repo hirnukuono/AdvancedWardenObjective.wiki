@@ -48,7 +48,8 @@ If not default value, play non-global sounds from position.
     "y": 0.0,
     "z": 0.0
   },
-  "Count": 0
+  "Count": 0,
+  "Enabled": false
 }
 ```
 **Position** 
