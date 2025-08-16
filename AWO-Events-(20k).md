@@ -1202,6 +1202,7 @@ Play any wave roar sound without spawning a wave.
     "z": 0
   },
   "WorldEventObjectFilter": ""
+}
 ```
 *All* wave roars in the game are played from a single sound event (`PLAY_WAVE_DISTANT_ROAR`, `842263142`). Internally, the game applies [WWise switches](https://www.audiokinetic.com/en/public-library/2024.1.6_8842/?source=Help&id=working_with_switches_working_with_switches) depending on the roar type, roar size, and whether the current dimensions's DimensionDB's `IsOutside` is true.
 
