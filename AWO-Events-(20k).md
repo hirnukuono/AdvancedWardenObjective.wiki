@@ -131,7 +131,7 @@ Weighted groups of events to be randomly selected. The total weight is cummulati
 Type: List[EventsOnRandomWeight]
 
 <details>
-  <summary>EventsOnTimerProgress</summary>
+  <summary>EventsOnRandomWeight</summary>
 <br>
 
 **DebugName**
@@ -232,6 +232,7 @@ This version enables more than four player warps, multiple dimensions in one eve
     "WarpSentries": true,
     "WarpBigPickups": true,
     "SendBigPickupsToHost": false,
+    "FullTeamOverflow": false,
     "TPData": [
       {
         "PlayerIndex": 0,
@@ -297,6 +298,11 @@ FlashTeleport is false, all active players in the lobby are warped, and the big 
 **SendBigPickupsToHost**
 Send all big pickups to the host instead. The same conditions for WarpBigPickups are required.
 - Alt. Name: SendBPUsToHost
+- Type: bool
+- Default: false
+
+**FullTeamOverflow**
+Useful if you're using TeleportPlayer as a custom/traditional full team of four warp but want to support extended players from [LobbyExpansion](https://thunderstore.io/c/gtfo/p/Cactus/LobbyExpansion/). Only works if the number of players in the lobby is at least five, there are four TeleportDatas, and there are no TeleportDatas for extended player indices.
 - Type: bool
 - Default: false
 
@@ -996,16 +1002,29 @@ An event for changing the success screen mid-level.
 ```jsonc
 {
   "Type": 20013, // CustomSuccessScreen
+  "SpecialText": 0,
   "SuccessScreen": {
     "Type": "SetSuccessScreen",
     "CustomSuccessScreen": 0
   }
 }
 ```
+Changing the success screen text only.
+```jsonc
+{
+  "Type": 20013, // CustomSuccessScreen
+  "SpecialText": 0
+}
+```
 
 <details>
   <summary><b>Fields (expand)</b></summary>
 <br>
+
+**SpecialText**
+Used for changing the success screen text.
+- Type: LocaleText
+- Default: 0
 
 **Type**
 Event mode.
