@@ -819,3 +819,43 @@ May be incompatible with [ExtraChainedPuzzleCustomization](https://thunderstore.
 Use this field instead of ChainPuzzle when being used in a terminal command. Both fields cannot be used at the same time.
 - Type: int
 - Default: -1
+
+# Dinorush's Events
+## SetActiveEnemyWave
+An event to add, modify, or remove blood doors.
+```jsonc
+{
+  "Type": 10028, // SetActiveEnemyWave
+  "DimensionIndex": 0,
+  "Layer": 0,
+  "LocalIndex": 0,
+  "ActiveEnemyWave": {
+    "HasActiveEnemyWave": false,
+    "EnemyGroupInfrontOfDoor": 0,
+    "EnemyGroupInArea": 0,
+    "EnemyGroupsInArea": 0
+  }
+}
+```
+Identical to how you would set up a blood door in your LevelLayout datablocks.
+<details>
+  <summary><b>Fields (expand)</b></summary>
+<br>
+
+**HasActiveEnemyWave**
+Sets up door as a blood door, or removes it from the door.
+- Type: bool
+
+**EnemyGroupInfrontOfDoor**
+10cc typo moment. References an EnemyGroup datablock to spawn right behind the door.
+- Type: uint
+
+**EnemyGroupInArea**
+References an EnemyGroup datablock to spawn further back into the area behind the door.
+- Type: uint
+
+**EnemyGroupsInArea**
+Determines how many times the EnemyGroupInArea should be spawned.
+- Type: int
+
+</details>
