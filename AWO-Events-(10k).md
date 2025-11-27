@@ -262,8 +262,7 @@ Kill all players in the specified zone.
 ```
 
 ## SetLightDataInZone
-An event to change the light settings of a zone mid-level.\
-*WILL NOT WORK IF [EOSExt_EMP](https://thunderstore.io/c/gtfo/p/Inas07/EOSExt_EMP) IS INSTALLED!!*
+An event to change the light settings of a zone mid-level.n
 ```jsonc
 {
   "Type": 10016, // SetLightDataInZone
