@@ -172,7 +172,8 @@ An easy way to repeatedly execute warden events.
 
 <details>
   <summary><b>Fields (expand)</b></summary>
-<br>
+
+Restoring from a checkpoint or host migration will terminate EventLoops. Late-join players, as of version 2.4.0, won't be able  execute clientside events.
 
 **EventLoop**
 - Alt. Name: `StartEventLoop`
@@ -202,6 +203,7 @@ An event to stop an active event loop.
   "Count": 0
 }
 ```
+
 **Count** 
 Stop the specified EventLoop index. If -1, stop all event loops.
 - Type: int
@@ -417,6 +419,7 @@ Look direction for the warped player. Note that you do not have to use all four 
 
 ## InfectPlayer
 An event to give or take infection for players.
+- AllowArrayableGlobalIndex
 ```jsonc
 {
   "Type": 20004, // InfectPlayer
@@ -426,6 +429,7 @@ An event to give or take infection for players.
   "Duration": 0.0,
   "InfectPlayer": {
     "PlayerFilter": [0, 1, 2, 3],
+    "FullTeamOverflow": true,
     "InfectionAmount": 0.0,
     "InfectOverTime": false,
     "Interval": 1.0,
@@ -442,6 +446,11 @@ An event to give or take infection for players.
 List of players give infection to. Gets the Xth player to join the lobby to give/take infection.
 - Type: List[PlayerIndex]
 - Default: [0, 1, 2, 3]
+
+**FullTeamOverflow**
+Useful if you're using InfectPlayer and want to support extended players from [LobbyExpansion](https://thunderstore.io/c/gtfo/p/Cactus/LobbyExpansion/). Only works if the number of players in the lobby is at least five and the first four players are PlayerFilter.
+- Type: bool
+- Default: true
 
 **InfectionAmount**
 Adds to or subtracts from the player's current infection level. Value between positive or negative 0 to 100. Is internally divided by 100 (as pInfection is a percentage). 
@@ -467,6 +476,7 @@ Apply infection only if players are in the specified zone.
 
 ## DamagePlayer
 An event to apply positive or negative damage to a player.
+- AllowArrayableGlobalIndex
 ```jsonc
 {
   "Type": 20005, // DamagePlayer
@@ -476,6 +486,7 @@ An event to apply positive or negative damage to a player.
   "Duration": 0.0,
   "DamagePlayer": {
     "PlayerFilter": [0, 1, 2, 3],
+    "FullTeamOverflow": true,
     "DamageAmount": 0.0,
     "DamageOverTime": false,
     "Interval": 1.0,
@@ -492,6 +503,11 @@ An event to apply positive or negative damage to a player.
 List of players give damage to. Gets the Xth player to join the lobby to give/take infection.
 - Type: List[PlayerIndex]
 - Default: [0, 1, 2, 3]
+
+**FullTeamOverflow**
+Useful if you're using DamagePlayer and want to support extended players from [LobbyExpansion](https://thunderstore.io/c/gtfo/p/Cactus/LobbyExpansion/). Only works if the number of players in the lobby is at least five and the first four players are PlayerFilter.
+- Type: bool
+- Default: true
 
 **DamageAmount**
 You can kill and heal players with this. Value between positive or negative 0 to 100. Is internally divided by 4 (as Health is actually 25). 
@@ -517,7 +533,6 @@ Apply damage only if players are in the specified zone.
 
 ## RevivePlayer
 An event to revive downed players.
-
 ```jsonc
 {
   "Type": 20006 // RevivePlayer
@@ -527,7 +542,8 @@ An event to revive downed players.
 {
   "Type": 20006, // RevivePlayer
   "RevivePlayer": {
-    "PlayerFilter": [0, 1, 2, 3]
+    "PlayerFilter": [0, 1, 2, 3],
+    "FullTeamOverflow": true,
   }
 }
 ```
@@ -535,6 +551,11 @@ An event to revive downed players.
 List of players to revive. Default is full lobby (four); if you want to revive specific players for some reason?
 - Type: List[PlayerIndex]
 - Default: [0, 1, 2, 3]
+
+**FullTeamOverflow**
+Useful if you're using RevivePlayer and want to support extended players from [LobbyExpansion](https://thunderstore.io/c/gtfo/p/Cactus/LobbyExpansion/). Only works if the number of players in the lobby is at least five and the first four players are PlayerFilter.
+- Type: bool
+- Default: true
 
 ## AdjustAWOTimer
 An event to modify AWO's [Countdown](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(10k)#countdown) or [Countup](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#countup).
@@ -635,7 +656,7 @@ If you're familiar with [Lockout 2 E1's heat gimmick](https://youtu.be/IQWBdBxx3
 ]
 ```
 Note if using this event in "EventsOnElevatorLand", add a small delay.\
-Starting a new [Countdown](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(10k)#countdown), [Countup](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#countup), or [CustomHudText](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#customhudtext) will terminate the previous one and will not execute anymore of its events.
+Starting a new [Countdown](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(10k)#countdown), [Countup](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#countup), or [CustomHudText](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#customhudtext) will terminate the previous one and will not execute anymore of its events. Restoring from a checkpoint or host migration will terminate Countup. Late-join players, as of version 2.4.0, won't be able to see the counter or execute clientside events.
 
 <details>
   <summary><b>Fields (expand)</b></summary>
@@ -727,6 +748,8 @@ Use this field instead of ChainPuzzle when being used in a terminal command. Bot
 
 ## SpawnNavMarker
 An event to spawn nav markers such as the purple ones used in R8.
+- AllowArrayableGlobalIndex
+- Arrayable<WEE_NavMarkerData>
 ```jsonc
 {
   "Type": 20010, // SpawnNavMarker
@@ -758,7 +781,8 @@ Hiding a nav marker.
 
 <details>
   <summary><b>Fields (expand)</b></summary>
-<br>
+
+As of version 2.4.0, nav markers persist through checkpoints and host migration. Late-join players won't be able to see older nav markers.
 
 **Duration**
 If not 0, then destroy the nav marker after Duration (similiar to a terminal ping). You may reference the same index again after Duration to spawn a new nav marker.
@@ -998,14 +1022,15 @@ If true, change the internal Type 8 to a Type 0 to do nothing. Use this field if
 </details>
 
 ## SetSuccessScreen
-An event for changing the success screen mid-level.
+An event for changing the success screen and/music mid-level.
 ```jsonc
 {
   "Type": 20013, // CustomSuccessScreen
   "SpecialText": 0,
   "SuccessScreen": {
     "Type": "SetSuccessScreen",
-    "CustomSuccessScreen": 0
+    "CustomSuccessScreen": 0,
+    "OverrideMusic": 0
   }
 }
 ```
@@ -1019,7 +1044,8 @@ Changing the success screen text only.
 
 <details>
   <summary><b>Fields (expand)</b></summary>
-<br>
+
+As of version 2.4.0, success screens are not synced for late-join players.
 
 **SpecialText**
 Used for changing the success screen text.
@@ -1032,6 +1058,11 @@ Event mode.
 - AcceptedValues
   - SetSuccessScreeen
   - FlashFakeScreen
+
+**OverrideMusic**
+Change the music at the success screen. Plays the default music if 0.
+- Type: uint
+- Default 0
 
 **CustomSuccessScreen**
 Accepts: 0 = Default, 1 = Resources Expended, 2 = Signal Lost, 3 = Stack Empty, or a prefab path string to a custom screen!
@@ -1161,7 +1192,8 @@ Removing a MP: Set both `CustomSubObjectiveHeader` and `CustomSubObjective` to 0
 
 <details>
   <summary><b>Fields (expand)</b></summary>
-<br>
+
+As of version 2.4.0, MPs persist through checkpoints and host migration. Late-join players won't be able to see older MPs.
 
 **Layer**
 Set which layer to show the MP for when IsLayerIndependent is false. The general Layer field will be used if the nested field(s) are 0.
@@ -1281,7 +1313,11 @@ Basically, the "disable error alarm on terminal" text on the hud, but customizab
 }
 ```
 Note if using this event in "EventsOnElevatorLand", add a small delay.\
-Starting a new [Countdown](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(10k)#countdown), [Countup](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#countup), or [CustomHudText](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#customhudtext) will terminate the previous one and will not execute anymore of its events.
+Starting a new [Countdown](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(10k)#countdown), [Countup](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#countup), or [CustomHudText](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#customhudtext) will terminate the previous one and will not execute anymore of its events. Restoring from a checkpoint or host migration will terminate CustomHudText. Late-join players, as of version 2.4.0, won't be able to see the custom hud text.
+
+<details>
+  <summary><b>Fields (expand)</b></summary>
+<br>
 
 **CustomHud**
 - Alt. Name: CustomHudText
@@ -1300,6 +1336,8 @@ The title/header text.
 The body text. Can be empty.
 - Alt. Name: Body
 - Type: LocaleText
+
+</details>
 
 ## SpecialHudTimer
 An event which lets you do special stuff in the hud. Basically, it's the part of the hud used for reactors, chained puzzles, and uplinks.
@@ -1328,7 +1366,8 @@ An event which lets you do special stuff in the hud. Basically, it's the part of
 ]
 ```
 If using this event in ""EventsOnElevatorLand"", add a small delay.\
-*Note that unlike [Countdown](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(10k)#countdown), [Countup](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#countup), or [CustomHudText](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#customhudtext), starting a new SpecialHudTimer will `not` terminate the previous one.*
+*Note that unlike [Countdown](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(10k)#countdown), [Countup](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#countup), or [CustomHudText](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#customhudtext), starting a new SpecialHudTimer will `not` terminate the previous one.*\
+Restoring from a checkpoint or host migration will terminate all SpecialHuds. Late-join players, as of version 2.4.0, won't be able to see the special hud or execute clientside events.
 
 <details>
   <summary><b>Fields (expand)</b></summary>
@@ -1479,6 +1518,10 @@ Some voicelines will only play if the intensity state is X, whereas some change 
 
 ## SetTerminalLog
 An event to add logs to a terminal. These logs can also execute events.
+- AllowArrayableGlobalIndex
+- Arrayable<WEE_SetTerminalLog>
+
+Adding a log file.
 ```jsonc
 {
   "Type": 20020, // SetTerminalLog
@@ -1487,7 +1530,7 @@ An event to add logs to a terminal. These logs can also execute events.
   "LocalIndex": 0,
   "SetTerminalLog": {
     "TerminalIndex": 0,
-    "Type": "Add", // Accepted enums: Add, Remove          
+    "Type": "Add", // Accepted enums: Add, Remove, Move        
     "FileName": "",
     "FileContent": 0,
     "FileContentOriginalLanguage": 1,
@@ -1498,11 +1541,44 @@ An event to add logs to a terminal. These logs can also execute events.
   }
 }
 ```
+Removing a log file
+```jsonc
+{
+  "Type": 20020, // SetTerminalLog
+  "DimensionIndex": 0,
+  "Layer": 0,
+  "LocalIndex": 0,
+  "SetTerminalLog": {
+    "TerminalIndex": 0,
+    "Type": "Remove", // Accepted enums: Add, Remove, Move
+    "FileName": ""
+  }
+}
+```
+Moving a log file from one terminal to another.
+```jsonc
+{
+  "Type": 20020, // SetTerminalLog
+  "DimensionIndex": 0,
+  "Layer": 0,
+  "LocalIndex": 0,
+  "SetTerminalLog": {
+    "TerminalIndex": 0,
+    "Type": "Move", // Accepted enums: Add, Remove, Move
+    "TargetDimensionIndex": 0,
+    "TargetLayer": 0,
+    "TargetLocalIndex": 0,
+    "TargetTerminalIndex": 0,          
+    "FileName": ""
+  }
+}
+```
 
 <details>
   <summary><b>Fields (expand)</b></summary>
 
-Note: This event is untested if it is compatible with [LogLibrary](https://thunderstore.io/c/gtfo/p/JarheadHME/LogLibrary/).
+Note: This event is untested if it is compatible with [LogLibrary](https://thunderstore.io/c/gtfo/p/JarheadHME/LogLibrary/).\
+Note that as of version 2.4.0, logs added by this event persist through checkpoints and host migration. Late-join players will neither be able to see or read custom logs nor execute clientside events on read.
 
 **SetTerminalLog**
 - Alt. Name: TerminalLog
@@ -1519,6 +1595,15 @@ Mode of the SetTerminalLog event.
 - Accepted Values:
   - Add: Add a new log to the terminal.
   - Remove: Remove a log from the terminal.
+  - Move: Move a log from this terminal to another one.
+
+**TargetDimensionIndex/TargetLayer/TargetLocalIndex**
+Global index of the target terminal. Can be in a different zone.
+
+**TargetTerminalIndex**
+Index of the terminal target. Starts at 0.
+- Type: int
+- Default: 0
 
 **FileName**
 REQUIRED! Same as vanilla: cannot already be present on the terminal and cannot be empty.
@@ -1676,6 +1761,7 @@ Unless someone asks for it, there is no nested Position or WorldEventObjectFilte
 
 ## DoInteractWeakDoorsInZone
 An event to open or close all weakdoors in a zone depending on if Enabled is true.
+- AllowArrayableGlobalIndex
 ```jsonc
 {
   "Type": 20022, // DoInteractWeakDoorsInZone
@@ -1688,6 +1774,7 @@ An event to open or close all weakdoors in a zone depending on if Enabled is tru
 
 ## ToggleInteractWeakDoorsInZone
 An event to apply an effect similiar to [SetBlackoutEnabled](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(10k)#setblackoutenabled), but only for all weakdoors in a zone if Enabled is true. 
+- AllowArrayableGlobalIndex
 ```jsonc
 {
   "Type": 20023, // ToggleInteractWeakDoorsInZone
@@ -1706,3 +1793,192 @@ An event to pickup all placed sentry guns.
   "Type": 20024 // PickupSentries
 }
 ```
+
+## SetOutsideDimensionData
+A big event to dynamically change the outside dimension settings, such as the sun position and intensity. You could use this event to create a day-night cycle.
+- Network-synced
+```jsonc
+{
+  "Type": 20025, // SetOutsideDimensionData
+  "DimensionIndex": 1,
+  "Duration": 0.0,
+  "Enabled": true,
+  "DimensionData": {
+    "IsOutside": true,
+    "LightAzimuth": "Unchanged",
+    "LightElevation": "Unchanged",
+    "LightIntensity": "Unchanged",
+    "AmbientIntensity": "Unchanged",
+    "ReflectionsIntensity": "Unchanged",
+    "GodrayRange": "Unchanged",
+    "GodrayExponent": "Unchanged",
+    "AtmosphereData": 0,
+    "AtmosphereDensity": "Unchanged",
+    "Exposure": "Unchanged",
+    "AerialScale": "Unchanged",
+    "MieScattering": "Unchanged",
+    "MieG": "Unchanged",
+    "MultipleScattering": "Unchanged",
+    "CloudsData": 0,
+    "CloudsCoverage": "Unchanged",
+    "CloudsDensity": "Unchanged",
+    "CloudsSharpness": "Unchanged",
+    "CloudsShadowOpacity": "Unchanged",
+    "CloudsTimescale": "Unchanged",
+    "CloudsCrawling": "Unchanged",
+    "CloudsFade": "Unchanged",
+    "Sandstorm": "Unchanged",
+    "SandstormEdgeA": "Unchanged",
+    "SandstormEdgeB": "Unchanged",
+    "SandstormMinFog": "Unchanged"
+  }
+}
+```
+If Enabled is false, transition back to the original settings over Duration.
+```json
+{
+  "Type": 20025,
+  "DimensionIndex": 1,
+  "Duration": 0.0,
+  "Enabled": false
+}
+```
+
+<details>
+  <summary><b>Fields (expand)</b></summary>
+
+These fields mimic DimensionDB's. The types `ValueBase` and `BoolBase` are identical and share the same functionality as the same types in [EEC](https://thunderstore.io/c/gtfo/p/hirnukuono/EEC_H/). By default, these fields are the string "Unchanged" and will use the current value of the corresponding fields in that dimension's DimensionDB. Untested, but you might be able to change the dimension data for reality with this? 
+
+**IsOutside**
+Enables the skybox and disables culling in the dimension.
+- Type: bool
+- Default: true
+
+**LightAzimuth**
+Position of the sun in 360 degrees. [This](https://en.wikipedia.org/wiki/Azimuth) might help explain it better.
+- Type: ValueBase (float)
+- Default: "Unchanged"
+
+**LightElevation**
+Sun elevation in 90 degrees.
+- Type: ValueBase (float)
+- Default: "Unchanged"
+
+**LightIntensity**
+Sunlight intensity. 
+- Type: ValueBase (float)
+- Default: "Unchanged"
+
+**AmbientIntensity**
+Ambient light intensity. 
+- Type: ValueBase (float)
+- Default: "Unchanged"
+
+**ReflectionsIntensity**
+Global light reflection strength on the surface.
+- Type: ValueBase (float)
+- Default: "Unchanged"
+
+**GodrayRange**
+How far godrays extend.
+- Type: ValueBase (float)
+- Default: "Unchanged"
+
+**GodrayExponent**
+Godray strength.
+- Type: ValueBase (float)
+- Default: "Unchanged"
+
+**AtmosphereData**
+AtmoshphereDB id to use for the dimension. Instantly transitions. If 0, uses the current AtmposhereDB for the dimension.
+- Type: uint
+- Default: 0
+
+**AtmoshpereDensity**
+How thick the atmosphere is.
+- Type: ValueBase (float)
+- Default: "Unchanged"
+
+**Exposure**
+Camera exposure. Makes the dimension feel more day or night. [This](https://en.wikipedia.org/wiki/Exposure_(photography)) might help explain it better.
+- Type: ValueBase (float)
+- Default: "Unchanged"
+
+**AerialScale**
+Gives the atmosphere a denser feel.
+- Type: ValueBase (float)
+- Default: "Unchanged"
+
+**MieScattering**
+Atmospheric particle density, similar to aerial.
+- Type: ValueBase (float)
+- Default: "Unchanged"
+
+**MieG**
+Gives atmosphere a softer look.
+- Type: ValueBase (float)
+- Default: "Unchanged"
+
+**MultipleScattering**
+Blend shadowed areas softer.
+- Type: ValueBase (float)
+- Default: "Unchanged"
+
+**CloudsData**
+CloudsDB id to use for the dimension. Instantly transitions. If 0, uses the current CloudsDB for the dimension.
+- Type: uint
+- Default: 0
+
+**CloudsCoverage**
+How much of the sky is covered by clouds.
+- Type: ValueBase (float)
+- Default: "Unchanged"
+
+**CloudsDensity**
+How dense clouds are.
+- Type: ValueBase (float)
+- Default: "Unchanged"
+
+**CloudsSharpness**
+Makes clouds sharper and not soft.
+- Type: ValueBase (float)
+- Default: "Unchanged"
+
+**CloudsShadowOpacity**
+Controls if sunlight can go through clouds.
+- Type: ValueBase (float)
+- Default: "Unchanged"
+
+**CloudsTimescale**
+Controls cloud movement speed.
+- Type: ValueBase (float)
+- Default: "Unchanged"
+
+**CloudsCrawling**
+Controls cloud edge crawl speed.
+- Type: ValueBase (float)
+- Default: "Unchanged"
+
+**CloudsFade**
+Controls distance you can see clouds.
+- Type: ValueBase (float)
+- Default: "Unchanged"
+
+**Sandstorm**
+Seems to affect the fog? Idrk. Instantly transitions.
+- Type: BoolBase
+- Default: "Unchanged"
+
+**SandstormEdgeA**
+- Type: ValueBase (float)
+- Default: "Unchanged"
+
+**SandstormEdgeB**
+- Type: ValueBase (float)
+- Default: "Unchanged"
+
+**SandstormMinFog**
+- Type: ValueBase (float)
+- Default: "Unchanged"
+
+</details>
