@@ -6,25 +6,27 @@ Before getting too deep into things, I suggest reading through the [modding wiki
 I also strongly recommend changing the language mode of VSCode to "JSON With Comments" so that it doesn't complain about comments, and utilizing "Format Document" (Alt+Shift+F, or via right click context menu) when copy-pasting!
 
 ![lang mode](https://github.com/user-attachments/assets/97bf4f9b-0b09-4a3c-929d-d437052b49ac)\
-![format doc](https://github.com/user-attachments/assets/91cf8b9b-df25-420f-bc0e-9b460032a4d5)
+<img width="879" height="619" alt="image" src="https://github.com/user-attachments/assets/6bbae05c-9d23-4eab-8903-6f88a72e0959" />
+![format doc](https://github.com/user-attachments/assets/91cf8b9b-df25-420f-bc0e-9b460032a4d5)\
 
 ## What is a warden event?
 A warden event (henceforth "event") is an action that happens *during* gameplay, such as unlocking a door or turning off the lights mid-level. They are an essential component in creating unique levels!
 
-There are six main ways to trigger events in the game: relating to security doors and the objective, custom terminal commands, world event triggers and world event chained puzzles, and via modded. As of R8, there are 33 warden events. 
+There are six main ways to trigger events in the game: relating to security doors and the objective, custom terminal commands, world event triggers and world event chained puzzles, and via modded means. As of R8, there are 33 vanilla warden events. 
 
 ## JSON Deserialization
-Datablocks are groups of data which hold information in string fields. The process of converting JSON into code is called deserialization, and the reverse is serialization. In event definitions, the order of fields doesn’t matter, but keeping a consistent order is important for organization and good coding practices. Any unused fields for an event are simply ignored and left at their default values. For example, setting an EnemyID in a Type 9 event would have no effect.
+Datablocks are groups of data which hold information in string fields. The process of converting JSON into code is called deserialization, and the reverse is serialization. In event definitions, the order of fields doesn’t matter, but keeping a consistent order is important for organization and good coding practices. Any unused fields for an event are simply ignored and left at their default values. For example, setting an EnemyID in a Type 9 event would have no effect. It may improve readability to only include the fields that you are using for that event.   
 
 ## Event Pipeline
 1. Event is activated\
   a. Event data is sent to `WardenObjectiveManager`\
-  b. Event may be intercepted by [Inas's plugins](https://thunderstore.io/c/gtfo/p/Inas07/)\
+  b. Event may be intercepted by [Inas's](https://thunderstore.io/c/gtfo/p/Inas07/) or other plugins\
   c. Event data is redirected to `WorldEventManager`\
   d. Event may be intercepted by AWO
 2. Validate Type
 3. Check Condition*
 4. Wait for Delay
+  a. If AWO event, terminate active delayed event on checkpoint reload
 5. Display WardenIntel
 6. Play dialogue event
 7. Play sound event\
@@ -32,7 +34,7 @@ Datablocks are groups of data which hold information in string fields. The proce
 8. Execute event
 * AWO events check Condition AFTER Delay.
 
-For terminal commands, [click here](https://gtfo-modding.gitbook.io/wiki/reference/nested-types/customterminalcommand#commandevents-list-wardenobjectiveeventdata-nested-type) for more info. Note that the Trigger field effects the order of events executing in terminal commands and reactor startups.
+For terminal commands, [click here](https://gtfo-modding.gitbook.io/wiki/reference/nested-types/customterminalcommand#commandevents-list-wardenobjectiveeventdata-nested-type) for more info. Note that the Trigger field effects the order of events executing in terminal commands and reactor startups. Most events do not support checkpoints, late joins, or host migration.
 
 # WardenObjectiveEventData
 ```json
@@ -138,7 +140,7 @@ An events that turns back on all lights in dimension 0.
 There is a vanilla event override to turn on all lights in other dimensions.
 
 ## PlaySound
-An event used to (only) play a sound event. If a WorldEventObjectFilter is specified and the sound event is non-global, the sound will actually play from that world event object.\
+An event used to (only) play a sound event. If a WorldEventObjectFilter is specified and the sound event is non-global, the sound will actually play from that world event object. There may be odd behavior with looping sounds if played in this way.\
 SoundSubtitles will only be displayed if there is a sound event due to bullshit.
 ```json
 {
@@ -147,7 +149,7 @@ SoundSubtitles will only be displayed if there is a sound event due to bullshit.
   "WorldEventObjectFilter": ""
 }
 ```
-There is a vanilla event override to play the sound event using the Position field instead.
+There is a vanilla event override to play the sound event using the Position field instead. There is an AWO event to display subtitles without needing a sound event.
 
 ## SetFogSetting
 An event to change the fog setting. You can specify the dimension you want the fog to change for.
@@ -232,7 +234,7 @@ An event to force complete the objective for the layer. If there are any chained
 ```
 
 ## LightsInZone
-A weirdly complex event. I believe this event achieves something similiar to an active reactor startup affecting the light state (on/off), but in a specific zone? For example: the R8D2 megamom zone intro.
+A weirdly complex event. I believe this event achieves something similiar to an active reactor startup affecting the lights state, but in a specific zone and only on/off? For example: the R8D2 megamom zone intro.
 ```json
 {
   "Type": 13,
@@ -281,7 +283,7 @@ An event to trigger a world event animation. It's heavily tied to what you can s
 ```
 
 ## SpawnEnemyOnPoint
-An event to spawn a single enemy on a world event object. The enemy is hibernating if Enabled is false and agressive otherwise. It seems like spawning enemies as scouts mostly doesn't work.
+An event to spawn a single enemy on a world event object. The enemy is hibernating if Enabled is false and agressive otherwise. It seems like spawning enemies as scouts mostly doesn't work?
 ```json
 {
   "Type": 16,
@@ -332,7 +334,7 @@ An event that locks security doors. These doors' interaction text will become an
   "LocalIndex": 0
 }
 ```
-The door may only be lockable if it is "Unlocked"?
+The door may only be lockable if it is "Unlocked" or depending on the door state?
 
 ## SetTerminalCommand
 An event which hides/unhides terminal commands on specific terminals (world event terminals).
@@ -406,7 +408,7 @@ Am event used extensively in R8 to trigger a dialogue event based on the player 
   "WorldEventObjectFilter": ""
 }
 ```
-While useful, it does not support specific characters. See [ForcePlayPlayerDialogue](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#forceplayplayerdialogue) for an alternative.
+While useful, it does not support specific characters for different intensity states. See [ForcePlayPlayerDialogue](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#forceplayplayerdialogue) for an alternative.
 
 ## GetAchievement
 An event used in vanilla to grant Steam achievements to the players. There's not much point of using this event in modded. 
@@ -472,7 +474,7 @@ Type 999 is used to "hault" executing further events until the next objective pr
 There's a lot of mysticism and uncertainty surrounding world events, but they are actually very useful!
 
 ## What is a world event?
-World events (WE) are *not* their own set of warden events. Rather, a world event is a uniquely-named Unity GameObject with specific components, built into a geomorph or item, which act as a spawn point, trigger, or animation. This has the unfortunate side effect of primarily only being customizable in Unity... for now!
+World events (WE) are *not* their own set of warden events. Rather, a world event is a uniquely-named Unity GameObject with specific components, built into a geomorph or item, which act as a spawn point, trigger, or animation. This has the unfortunate side effect of primarily only being customizable in Unity. You can use my mod,  AdditionalRundownAdvancements ([ARA](thunderstore.io/c/gtfo/p/Amorously/AdditionalRundownAdvancements/)), to create your own WE objects via datablocks and add extra functionality to them.
 
 World events can be broken down into three types: objects, triggers, and animations. I suggest reading through [Mr. Bro's documentation](https://docs.google.com/document/d/10aE3jB7t0PQjoAWCT96Mkj7YAjijiP6bmzWzFdbuqms/edit?tab=t.0#heading=h.p0z5b4f32h8p) on world events, as it goes slightly more in-depth. Huge thanks to [Doggy](https://thunderstore.io/c/gtfo/p/TheDoggyDoge/) for helping write this part!
 
@@ -481,7 +483,7 @@ World events can be broken down into three types: objects, triggers, and animati
 The basic component or "script" required on *all* WE objects. Can be used to specify enemy spawns, sound event locations, specific terminals, AWO events, and more. The best way to know what WE objects are available is to either look at the tile in [CConsole](https://thunderstore.io/c/gtfo/p/GTFOModding/CConsole/), Unity, [UnityExplorer](https://thunderstore.io/c/gtfo/p/GTFOModding/UnityExplorer_IL2CPP/), or in datablocks. 
 
 ### SpecificTerminals
-A nested type in LevelLayoutDB for spawning WE terminals off of a world event object. Note that terminals spawned by this method will always be the standard terminal prefab (not the mini-terminal or cyberdeck). WE Terminals can be referenced in a timed terminal sequence (TTS) objective or [Type 21](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/Quickstart-%E2%80%90-Warden-Events#setterminalcommand) event. Useful for specific terminal spots without having to go through [ExtraObjectiveSetup](https://thunderstore.io/c/gtfo/p/Inas07/ExtraObjectiveSetup/).
+A nested type in LevelLayoutDB for spawning WE terminals off of a world event object. Note that terminals spawned by this method will always be the standard terminal prefab (not the mini-terminal or cyberdeck) unless overriden in ARA. WE Terminals can be referenced in a timed terminal sequence (TTS) objective or [Type 21](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/Quickstart-%E2%80%90-Warden-Events#setterminalcommand) event. Useful for particular terminal spots without having to go through [ExtraObjectiveSetup](https://thunderstore.io/c/gtfo/p/Inas07/ExtraObjectiveSetup/). Note however that they can spawn inside of markers if you're not careful. 
 ```json
 "SpecificTerminalSpawnDatas": [
   {
