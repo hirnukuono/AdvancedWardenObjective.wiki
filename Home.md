@@ -6,7 +6,7 @@ AWO doesn't have any custom files of its own: its events are valid anywhere in s
 If you have a plugin with its own custom json, then you will have to add an [InjectLibConverter](https://github.com/GTFO-Modding/InjectLib/blob/master/InjectLib/JsonNETInjection/Supports/InjectLibConnector.cs) to your `JsonSerializerOptions` converters for it to acccept AWO events. If you're using [AmorLib](https://thunderstore.io/c/gtfo/p/Amorously/AmorLib/), then you can get that from either the [`InjectLib_Wrapper`](https://github.com/Amorously/AmorLib/blob/master/AmorLib/Dependencies/InjectLib_Wrapper.cs) or  [`JsonSerializerUtil`](https://github.com/Amorously/AmorLib/blob/master/AmorLib/Utils/JsonSerializerUtil.cs) class.
 
 ## Arrayable
-Any event with the `AllowArrayableGlobalIndex` flag allows you to optionally use a list for the DimensionIndex, Layer, and/or LocalIndex fields. Doing so will create a cloned instance of the event with the exact same parameters for each unique combination of global indices. Some nested classes types have been changed to `Arrayable<T>` as of version 2.4.0, which also support either a single value or list of values.
+Any event with the `AllowArrayableGlobalIndex` flag allows you to optionally use a list for the DimensionIndex, Layer, and/or LocalIndex fields. Doing so will create a cloned instance of the event with the exact same parameters for each unique combination of global indices. Some nested classes types have been changed to `Arrayable<T>` as of version 2.4.0, which also support either a single value or list of values. Vanilla events and other modded non-AWO events do not support arrayables.
 ```json
 {
   "Type": 10016,
