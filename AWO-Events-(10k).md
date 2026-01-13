@@ -1,6 +1,7 @@
 # OG Events
 ## CloseSecurityDoor
 An event to close security doors. Works best with normal security doors.
+- AllowArrayableGlobalIndex
 ```jsonc
 {
   "Type": 10000, // CloseSecurityDoor
@@ -19,6 +20,7 @@ Recursively despawns enemies on the opposite side of the door from the host.
 
 ## LockSecurityDoor
 A variation of the vanilla event which locks security doors.
+- AllowArrayableGlobalIndex
 ```jsonc
 {
   "Type": 10001, // LockSecurityDoor
@@ -34,6 +36,7 @@ Add custom text to the locked door. The color of the normal door text is `#B2A15
 
 ## SetDoorInteraction
 An event to change the interaction text for a security door.
+- AllowArrayableGlobalIndex
 ```jsonc
 {
   "Type": 10002, // SetDoorInteraction
@@ -49,6 +52,7 @@ Add custom text to the door, without having to lock it. The color of the normal 
 
 ## TriggerSecurityDoorAlarm
 An event to activate a security door's chained puzzle.
+- AllowArrayableGlobalIndex
 ```jsonc
 {
   "Type": 10003, // TriggerSecurityDoorAlarm
@@ -60,6 +64,7 @@ An event to activate a security door's chained puzzle.
 
 ## SolveSecurityDoorAlarm
 Changes a security door's state from "LockedWithChainedPuzzle" to "Unlocked". Does not clear active scans or execute events on EventsOnDoorScanStart/Done. 
+- AllowArrayableGlobalIndex
 ```jsonc
 {
   "Type": 10004, // SolveSecurityDoorAlarm
@@ -168,7 +173,7 @@ Start a countdown on the hud similiar to the vanilla survival timer.
 ]
 ```
 Note if using this event in "EventsOnElevatorLand", add a small delay.\
-Starting a new [Countdown](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(10k)#countdown), [Countup](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#countup), or [CustomHudText](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#customhudtext) will terminate the previous one and will not execute anymore of its events.
+Starting a new [Countdown](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(10k)#countdown), [Countup](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#countup), or [CustomHudText](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#customhudtext) will terminate the previous one and will not execute anymore of its events. Restoring from a checkpoint or host migration will terminate Countdown. Late-join players, as of version 2.4.0, won't be able to see the countdown or execute clientside events.
 
 <details>
   <summary><b>Fields (expand)</b></summary>
@@ -247,6 +252,7 @@ Kill all players.
 
 ## KillPlayersInZone
 Kill all players in the specified zone.
+- AllowArrayableGlobalIndex
 ```jsonc
 {
   "Type": 10014, // KillPlayersInZone
@@ -262,7 +268,9 @@ Kill all players in the specified zone.
 ```
 
 ## SetLightDataInZone
-An event to change the light settings of a zone mid-level.n
+An event to change the light settings of a zone mid-level.
+- AllowArrayableGlobalIndex
+- Network-synced
 ```jsonc
 {
   "Type": 10016, // SetLightDataInZone
@@ -309,6 +317,7 @@ If Seed is 0, then it rolls a random number each time the event executes.
 
 ## AlertEnemiesInZone
 An event to alert any sleeping enemies in a zone.
+- AllowArrayableGlobalIndex
 ```jsonc
 {
   "Type": 10017, // AlertEnemiesInZone
@@ -325,6 +334,8 @@ If -1, use all areas in zone. Otherwise use specific area (starts at 0).
 
 ## CleanupEnemiesInZone
 An event to either kill or despawn enemies in a zone.
+- AllowArrayableGlobalIndex
+- Arrayable<WEE_CleanupEnemiesData>
 ```jsonc
 {
   "Type": 10018, // CleanupEnemiesInZone
@@ -386,6 +397,8 @@ Only cleanup these enemy IDs (whitelist).
 
 ## SpawnHibernateInZone
 An event to spawn hibernating enemies in a zone.
+- AllowArrayableGlobalIndex
+- Arrayable<WEE_SpawnHibernateData>
 ```jsonc
 {
   "Type": 10019, // SpawnHibernateInZone
@@ -462,6 +475,8 @@ Used when Count = 1, otherwise it's random.
 
 ## SpawnScoutInZone
 An event to spawn scouts in a zone.
+- AllowArrayableGlobalIndex
+- Arrayable<WEE_SpawnScoutData>
 ```jsonc
 {
   "Type": 10020, // SpawnScoutInZone
@@ -557,6 +572,7 @@ Kind of buggy, I don't recommend using.
 
 ## MoveExtractionWorldPosition
 An event to move the extraction scan to anywhere in the level.
+- Network-synced
 ```jsonc
 {
   "Type": 10022, // MoveExtractionWorldPosition
@@ -576,6 +592,7 @@ An event to move the extraction scan to anywhere in the level.
 
 ## SetBlackoutEnabled
 Toggle to disable/enable all terminals, weakdoor buttons, hacklocks, HSU activators, and labs displays in the level. Does not change the light state.
+- Network-synced
 ```jsonc
 {
   "Type": 10023, // SetBlackoutEnabled
@@ -640,6 +657,8 @@ MAX_COUNT = 44
 
 ## AddTerminalCommand
 Add commands to a terminal mid-level. Enables adding more than five commands to a terminal!
+- AllowArrayableGlobalIndex
+- Arrayable<WEE_AddTerminalCommand>
 ```jsonc
 {
   "Type": 10024, // AddTerminalCommand
@@ -662,7 +681,8 @@ Add commands to a terminal mid-level. Enables adding more than five commands to 
 
 <details>
   <summary><b>Fields (expand)</b></summary>
-<br>
+
+Note that as of version 2.4.0, commands added by this event persist through checkpoints and host migration. Late-join players will neither be able to see or input custom commands nor execute clientside events.
 
 **AddTerminalCommand**
 - Alt. Name: AddCommand
@@ -716,6 +736,8 @@ Repeatability of the terminal command. Same as vanilla.
 
 ## HideTerminalCommand
 Hide or delete commands, similiar to the vanilla event.
+- AllowArrayableGlobalIndex
+- Arrayable<WEE_HideTerminalCommand>
 ```jsonc
 {
   "Type": 10025, // HideTerminalCommand
@@ -762,6 +784,8 @@ Deletes the command from the terminal.
 
 ## UnhideTerminalCommand
 An event to unhide commands on a terminal.
+- AllowArrayableGlobalIndex
+- Arrayable<WEE_UnhideTerminalCommand>
 ```jsonc
 {
   "Type": 10026, // UnhideTerminalCommand
@@ -802,6 +826,7 @@ Type: int
 
 ## AddChainPuzzleToSecurityDoor 
 An event to add chained puzzles to a security door mid-level. You can even swap the current chained puzzle with a new one, similiar to R7D1 and R8D2.
+- AllowArrayableGlobalIndex
 ```jsonc
 {
   "Type": 10027, // AddChainPuzzleToSecurityDoor
@@ -822,6 +847,7 @@ Use this field instead of ChainPuzzle when being used in a terminal command. Bot
 # Dinorush's Events
 ## SetActiveEnemyWave
 An event to add, modify, or remove blood doors.
+- AllowArrayableGlobalIndex
 ```jsonc
 {
   "Type": 10028, // SetActiveEnemyWave
