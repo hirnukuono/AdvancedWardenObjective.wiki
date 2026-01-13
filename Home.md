@@ -82,7 +82,7 @@ A "fallback" is a function which returns the first non-default value between two
   }
 }
 ```
-For some events with a List type, a fallback may sometimes be used to apply general fields to each nested field. 
+For some events with a List type, a fallback may sometimes be used to apply general fields to each nested field without needing to individually specify them. 
 
 ## Global Index
 You may see a term in this wiki like "global index" or "GlobalZoneIndex". This is just the DimensionIndex, Layer, and LocalIndex bunched together as a tuple or "coordinate". For example: (0, 0, 0) would be dimension 0, main layer, elevator zone.
