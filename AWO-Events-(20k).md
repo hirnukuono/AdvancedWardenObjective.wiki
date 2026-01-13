@@ -1835,7 +1835,7 @@ A big event to dynamically change the outside dimension settings, such as the su
 }
 ```
 If Enabled is false, transition back to the original settings over Duration.
-```json
+```jsonc
 {
   "Type": 20025,
   "DimensionIndex": 1,
@@ -1848,6 +1848,21 @@ If Enabled is false, transition back to the original settings over Duration.
   <summary><b>Fields (expand)</b></summary>
 
 These fields mimic DimensionDB's. The types `ValueBase` and `BoolBase` are identical and share the same functionality as the same types in [EEC](https://thunderstore.io/c/gtfo/p/hirnukuono/EEC_H/). By default, these fields are the string "Unchanged" and will use the current value of the corresponding fields in that dimension's DimensionDB. Untested, but you might be able to change the dimension data for reality with this? 
+
+**DimensionIndex**
+Required! Which dimension to run the event on.
+- Type: eDimensionIndex (enum)
+- Default: 0
+
+**Duration**
+How long the transition should be. Instant if 0.
+- Type: float
+- Default: 0
+
+**Enabled**
+If false, revert back to the orignial settings over Duration.
+- Type: bool
+- Default: true
 
 **IsOutside**
 Enables the skybox and disables culling in the dimension.
