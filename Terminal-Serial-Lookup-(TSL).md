@@ -45,6 +45,14 @@ Here is one more example!
 ![TSL_MP](https://github.com/user-attachments/assets/1267eb2b-1efb-4524-b847-0a5eac180be6)
 ![TSL_term](https://github.com/user-attachments/assets/97c30b0f-7c2e-4356-936d-40f0e575647c)
 
+## How to use in your plugin
+Make a call to `AWO.Modules.TSL.SerialLookupManager.ParseTextFragments(string input)`. If you don't want to directly reference the AWO assembly in your plugin, you can access it through GTFO.API.InteropAPI! 
+```c#
+string input = "Go to [ZONE_0_1_2]";
+string? str = InteropAPI.Call("TSL.ParseTextFragments", input);
+```
+This will return null if [`InteropAPI`](https://github.com/GTFO-Modding/GTFO-API/blob/cd77914af9eee3a5d9106a4128c5fa3bc02d7ec0/GTFO-API/API/InteropAPI.cs) doesn't have the call registered, the same string if TSL found no regex tags or a new parsed string if there were any. Note that TSL is not initialized until on build done. `LG_SecurityDoor_Locks` are parsed on enter level.
+
 ## Important Note
   - TSL references the original spawn location, regardless of if the item is moved to a different location.
   - Some custom terminal items added by [ExtraObjectiveSetup](https://thunderstore.io/c/gtfo/p/Inas07/ExtraObjectiveSetup/) do not currently have a valid terminal inteface setup, so they may not appear via TSL. See [TerminalQueryAPI](https://thunderstore.io/c/gtfo/p/JarheadHME/TerminalQueryAPI/) for more info.
