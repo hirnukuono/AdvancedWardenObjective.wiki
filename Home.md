@@ -1,15 +1,15 @@
 # Quickstart Guide
 Welcome to the AdvancedWardenObjective wiki! AWO (ah-woo) adds over 50 new warden events for you to use in your levels, among other features. This wiki assumes that you are familiar with how warden events, world event objects/triggers, and JSON deserialization works. If you have not worked with datablocks or used warden events, [click here](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/Quickstart-%E2%80%90-Warden-Events)! This mod is a fork of Flowaria's AWO_Testing and is primarily maintained by Amorously.
 
-AWO doesn't have any custom files of its own: its events are valid anywhere in standard or custom datablocks where vanilla warden events can be executed as well as any "EventsOnTrigger". The OG AWO events start at [Type 10000 (10k)](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(10k)); events made by Amorously start at [Type 20000 (20k)](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)).
+AWO doesn't have any custom files of its own: its events are valid anywhere in standard or custom datablocks where vanilla warden events can be executed as well as any "EventsOnTrigger". Documentation for AWO events starts at [Type 10000 (10k)](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(10k)); documentation for events made by Amorously starts at [Type 20000 (20k)](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)). Other AWO features can be found here ([TSL](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/Terminal-Serial-Lookup-(TSL))) and here ([VEO](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/Vanilla-Event-Overrides-(VEO))). Additional console logging can be toggled in AWO's BepInEx config file.
 
-If you have a plugin with its own custom json, then you will have to add an [InjectLibConverter](https://github.com/GTFO-Modding/InjectLib/blob/master/InjectLib/JsonNETInjection/Supports/InjectLibConnector.cs) to your `JsonSerializerOptions` converters for it to acccept AWO events. If you're using [AmorLib](https://thunderstore.io/c/gtfo/p/Amorously/AmorLib/), then you can get that from either the [`InjectLib_Wrapper`](https://github.com/Amorously/AmorLib/blob/master/AmorLib/Dependencies/InjectLib_Wrapper.cs) or  [`JsonSerializerUtil`](https://github.com/Amorously/AmorLib/blob/master/AmorLib/Utils/JsonSerializerUtil.cs) class.
+If you have a plugin with its own custom json, then you will need to add an [InjectLibConverter](https://github.com/GTFO-Modding/InjectLib/blob/master/InjectLib/JsonNETInjection/Supports/InjectLibConnector.cs) to your `JsonSerializerOptions` converters for it to acccept AWO events. If you're using [AmorLib](https://thunderstore.io/c/gtfo/p/Amorously/AmorLib/), then you can get that from either the [`InjectLib_Wrapper`](https://github.com/Amorously/AmorLib/blob/master/AmorLib/Dependencies/InjectLib_Wrapper.cs) or  [`JsonSerializerUtil`](https://github.com/Amorously/AmorLib/blob/master/AmorLib/Utils/JsonSerializerUtil.cs) class.
 
 ## Arrayable
-Any event with the `AllowArrayableGlobalIndex` flag allows you to optionally use a list for the DimensionIndex, Layer, and/or LocalIndex fields. Doing so will create a cloned instance of the event with the exact same parameters for each unique combination of global indices. Some nested classes types have been changed to `Arrayable<T>` as of version 2.4.0, which also support either a single value or list of values. Vanilla events and other modded non-AWO events do not support arrayables.
-```json
+An event with the `AllowArrayableGlobalIndex` flag in this wiki designates that you may optionally use a list for the DimensionIndex, Layer, and/or LocalIndex fields. Doing so will create a cloned instance of the event with the exact same parameters for each unique combination of global indices. Some nested class types have been changed to `Arrayable<T>` as of version 2.4.0, which also support either a single value or list of values. Vanilla events and other modded non-AWO events do not implicitly support arrayables. If you do need arrayable functionality for non-supported events, you can nest them in a NestedEvent.
+```jsonc
 {
-  "Type": 10016,
+  "Type": 10016, // SetLightDataInZone 
   "DimensionIndex": 0,
   "Layer": 0,
   "LocalIndex": [0, 1, 2, 3, 5, 6, 7, 8, 9],
@@ -18,9 +18,9 @@ Any event with the `AllowArrayableGlobalIndex` flag allows you to optionally use
   }
 }
 ```
-```json
+```jsonc
 {
-  "Type": 20020,
+  "Type": 20020, // SetTerminalLog
   "DimensionIndex": 0,
   "Layer": 0,
   "LocalIndex": 0,
@@ -50,15 +50,31 @@ Any event with the `AllowArrayableGlobalIndex` flag allows you to optionally use
   ]
 }
 ```
+Furthermore, AWO events—and *only* AWO events—support arrayable conditions. This means that you could create a multi-conditioned event without having to nest it in a [NestedEvent](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#nestedevent). Note that a valid ConditionIndex is still 0-15. 
+```jsonc
+{
+  "Type": 10013, // KillAllPlayers
+  "Condition": [
+    {
+      "ConditionIndex": 0,
+      "IsTrue": true
+    },
+    {
+      "ConditionIndex": 5,
+      "IsTrue": true
+    }
+  ]
+}
+```
 
 ## LocaleText
-Any field with a `LocaleText` type accepts both a TextDB id, string, and [PartialData](https://thunderstore.io/c/gtfo/p/Flowaria/MTFO_Extension_PartialData/) string guid. Note that Hirnu's fork of PartialData does not support string guids in AWO.
+A field with the `LocaleText` type accepts both a TextDB id, string, and [PartialData](https://thunderstore.io/c/gtfo/p/Flowaria/MTFO_Extension_PartialData/) string guid. Note that Hirnu's (deprecated) fork of PartialData does not support string guids in AWO. 
 
 ## Fallbacks
 A "fallback" is a function which returns the first non-default value between two fields, if there are any. Fallbacks check the nested value first (with priority), then check the top-level (or general) field. There may be a warning logged in the console if both fields are default values for their type. This function was implemented for the following reasons: some older AWO events have redundant, nested fields; and to support backwards compatibility while preferring general fields going forward. For example, the following two events are both valid:
-```json
+```jsonc
 {
-  "Type": 10010,
+  "Type": 10010, // Countdown
   "Duration": 10.0,
   "Countdown": {  
     "CanShowHours": true,
@@ -69,9 +85,9 @@ A "fallback" is a function which returns the first non-default value between two
   }
 }
 ```
-```json
+```jsonc
 {
-  "Type": 10010,
+  "Type": 10010, // Countdown
   "Countdown": {  
     "Duration": 10.0,
     "CanShowHours": true,
@@ -85,7 +101,10 @@ A "fallback" is a function which returns the first non-default value between two
 For some events with a List type, a fallback may sometimes be used to apply general fields to each nested field without needing to individually specify them. 
 
 ## Global Index
-You may see a term in this wiki like "global index" or "GlobalZoneIndex". This is just the DimensionIndex, Layer, and LocalIndex bunched together as a tuple or "coordinate". For example: (0, 0, 0) would be dimension 0, main layer, elevator zone.
+You may see phrases such as "global index" or "GlobalZoneIndex". This is the DimensionIndex, Layer, and LocalIndex fields as a tuple or "coordinate". For example: (0, 0, 0) would be dimension 0, main layer, elevator zone.
+
+## Checkpoints and Late Joins
+Events which natively support checkpoints, late joins, and host migration are designated with the flag ``Network-synced``. Most events do not implicitly support this, however. Some events which are more susceptible to desync have a warning in their description. Sometimes this can be aleviated somewhat in EventsOnDoorOpen for the checkpoint door, but the unforunate reality is that fully supporting checkpoints and late joins is a massive endeavor. And checkpoints are buggy enough already in vanilla.
 
 # WEE_EventData
 Despite appearing similiar to vanilla events, AWO events have their own unique fields and properties. The code block below contains all general fields that are accepted in most AWO events.
@@ -141,7 +160,7 @@ The type of AWO event.
 
 **Condition**
 As vanilla, a boolean variable to determine if an event may execute. *Note that AWO checks Conditions AFTER Delay.*
-- Type: WorldEventConditionPair
+- Type: Arrayable<WorldEventConditionPair>
 
 **ConditionIndex**
 If -1, don't use any conditons for this event. Cannot be greater than 15.
@@ -164,7 +183,7 @@ This is the value the condition must be for the event to execute.
   - OnEnd = 3
 
 **ChainPuzzle**
-Used in terminal commands to spawn a chained puzzle. 
+Used in terminal commands and some events to spawn a chained puzzle. 
 - Type: uint
 - Default: 0
 
@@ -189,7 +208,7 @@ Part of the global index... the zone.
 - Default: 0
 
 **Position**
-Used in some events which have use a position.
+Used in some events... the global position. CConsole -> F2 is your friend.
 - Type: Vector3
 - Default: (0, 0, 0)
 
@@ -222,7 +241,7 @@ Used in some events as a boolean. Default is true, which is different from vanil
 - Default: true
 
 **SpecialBool**
-Unused.
+Used in some events in conjunction with [ClearWardenIntelQueue](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#clearwardenintelqueue) to bypass disabled warden intel, when true. 
 - Type: bool
 - Default: false
 
@@ -240,7 +259,7 @@ Proxies SpecialText. Can be used in some events which also use Position. The wor
 - Type: string
 
 **SubObjective**
-Legacy code. Should add a custom subobjective if DoUpdate is true? But it's recommended to use the vanilla event equivalent instead.
+Legacy code. Should add a custom subobjective if DoUpdate is true? But it's recommended to use the vanilla event equivalent or [MultiProgression](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#spawnnavmarker) instead.
 - Type: WEE_SubObjectiveData
 
 **CustomSubObjectiveHeader/CustomSubObjective**
@@ -255,7 +274,7 @@ Legacy code. Should change the fog if DoUpdate is true. But it's recommended to 
 
 # Misc
 ## Custom Success Screens
-AWO adds support for custom success screens. This wiki won't go into how to make them, but to use them simply add the prefab path to RundownDB's `SpecialOverrideData` -> `CustomSuccessScreen` for the level. Or use the [SetSuccessScreen](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#setsuccessscreen) event.
+AWO adds support for custom success screens. This wiki won't go into detail on how to make them, but to use them simply add the prefab path to RundownDB's `SpecialOverrideData` -> `CustomSuccessScreen` for the level. Or use the [SetSuccessScreen](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#setsuccessscreen) event.
 
 ## Bug Fixes
 - Fixes a vanilla bug where WardenObjectiveDB's `EventsOnGotoWinTrigger` set to 1 (WhenExitScanMakesProgress) did not reset on level cleanup.
