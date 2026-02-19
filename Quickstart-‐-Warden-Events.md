@@ -7,7 +7,7 @@ I also strongly recommend changing the language mode of VSCode to "JSON With Com
 
 ![lang mode](https://github.com/user-attachments/assets/97bf4f9b-0b09-4a3c-929d-d437052b49ac)\
 <img width="879" height="619" alt="image" src="https://github.com/user-attachments/assets/6bbae05c-9d23-4eab-8903-6f88a72e0959" />
-![format doc](https://github.com/user-attachments/assets/91cf8b9b-df25-420f-bc0e-9b460032a4d5)\
+![format doc](https://github.com/user-attachments/assets/91cf8b9b-df25-420f-bc0e-9b460032a4d5)
 
 ## What is a warden event?
 A warden event (henceforth "event") is an action that happens *during* gameplay, such as unlocking a door or turning off the lights mid-level. They are an essential component in creating unique levels!
@@ -481,6 +481,8 @@ World events can be broken down into three types: objects, triggers, and animati
 ## WE Objects
 ### `LG_WorldEventObject`
 The basic component or "script" required on *all* WE objects. Can be used to specify enemy spawns, sound event locations, specific terminals, AWO events, and more. The best way to know what WE objects are available is to either look at the tile in [CConsole](https://thunderstore.io/c/gtfo/p/GTFOModding/CConsole/), Unity, [UnityExplorer](https://thunderstore.io/c/gtfo/p/GTFOModding/UnityExplorer_IL2CPP/), or in datablocks. 
+
+Fun fact, every security door has a unique world event object. It is formatted similiarly to [TSL](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/Terminal-Serial-Lookup-(TSL)): ``WE_DoorSpeaker_0_0_0``. The first number is the dimension index, second is layer, third is local index. Note that sometimes, depending on the plug, the door speaker may be inside/above/under a wall or floor.
 
 ### SpecificTerminals
 A nested type in LevelLayoutDB for spawning WE terminals off of a world event object. Note that terminals spawned by this method will always be the standard terminal prefab (not the mini-terminal or cyberdeck) unless overriden in ARA. WE Terminals can be referenced in a timed terminal sequence (TTS) objective or [Type 21](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/Quickstart-%E2%80%90-Warden-Events#setterminalcommand) event. Useful for particular terminal spots without having to go through [ExtraObjectiveSetup](https://thunderstore.io/c/gtfo/p/Inas07/ExtraObjectiveSetup/). Note however that they can spawn inside of markers if you're not careful. 
