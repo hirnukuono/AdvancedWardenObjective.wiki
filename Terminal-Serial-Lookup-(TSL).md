@@ -1,4 +1,4 @@
-This feature allows you to retrieve the 1-3 digit randomly-assigned serial number for any item in the game that can be queried on a terminal. Additionally, you can extract the formatted zone alias number for zones in any dimension and layer.
+This feature allows you to retrieve the 1-3 digit randomly-assigned serial number for any item in the game that can be queried on a terminal. Additionally, you can extract the formatted zone alias number for zones in any dimension and layer. Enable Verbose logging in the config to see a list of every item TSL found in the level.
 
 ## How To Use
 In any text that is formatted by the game, such as the objective, subobjective, custom subobjectives, and warden intel, add the regex tag(s) for the items/zones you want to be inserted. Similar to how you would use the vanilla regex tags (internally referred to as text fragments) like `[SPECIAL_COMMAND]` or `[EXTRACTION_ZONE]`. TSL also works in security door text, terminal text, and in most AWO events which accept a text field.
