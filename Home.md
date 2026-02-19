@@ -104,7 +104,7 @@ For some events with a List type, a fallback may sometimes be used to apply gene
 You may see phrases such as "global index" or "GlobalZoneIndex". This is the DimensionIndex, Layer, and LocalIndex fields as a tuple or "coordinate". For example: (0, 0, 0) would be dimension 0, main layer, elevator zone.
 
 ## Checkpoints and Late Joins
-Events which natively support checkpoints, late joins, and host migration are designated with the flag ``Network-synced``. Most events do not implicitly support this, however. Some events which are more susceptible to desync have a warning in their description. Sometimes this can be aleviated somewhat in EventsOnDoorOpen for the checkpoint door, but the unforunate reality is that fully supporting checkpoints and late joins is a massive endeavor. And checkpoints are buggy enough already in vanilla.
+Events which natively support checkpoints, late joins, and host migration are designated with the flag ``Network-synced``. Most events do not implicitly support this, however. Some events which are more susceptible to desync have a warning in their description. Sometimes this can be aleviated somewhat in EventsOnDoorOpen for the checkpoint door, but the unforunate reality is that fully supporting checkpoints and late joins is a massive endeavor. And checkpoints are buggy enough already in vanilla. Note that active, delayed AWO events will be terminated on checkpoint reload!
 
 # WEE_EventData
 Despite appearing similiar to vanilla events, AWO events have their own unique fields and properties. The code block below contains all general fields that are accepted in most AWO events.
