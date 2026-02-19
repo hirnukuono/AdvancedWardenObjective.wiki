@@ -278,7 +278,7 @@ An event to change the light settings of a zone mid-level.
   "Layer": 0,
   "LocalIndex": 0,
   "SetZoneLight": {
-    "Type": "SetZoneLightData", // Accepted enums: RevertToOriginal, SetZoneLightData
+    "Type": "SetZoneLightData", // Accepted enums: RevertToOriginal, SetZoneLightData, TransitionToOriginal
     "LightDataID": 69,
     "TransitionDuration": 1.0,
     "Seed": 0
@@ -295,8 +295,9 @@ Change lights mode.
 - Type: ModifierType (enum: byte)
 - Default: "RevertToOriginal"
 - Accepted Values:
-  - RevertToOriginal
-  - SetZoneLightData
+  - RevertToOriginal: Instantly reverts zone lights back to their original settings.
+  - SetZoneLightData: Lerp into the new light settings over the transition duration.
+  - TransitionToOriginal: Lerp into the original light settings over the transition duration.
 
 **LightDataID** 
 LightSettingsDataBlock ID to change zone lights to.
@@ -345,6 +346,7 @@ An event to either kill or despawn enemies in a zone.
   "CleanupEnemies": {
     "Type": "Despawn", // Accepted enums: Despawn, Kill
     "AreaIndex": -1,
+    "AreaBlacklist": [],
     "IncludeHibernate": true,
     "IncludeAggressive": true,
     "IncludeScout": true,
@@ -369,6 +371,10 @@ Change cleanup mode.
 If -1, use all areas in zone. Otherwise use specific area (starts at 0).
 - Type: int
 - Default: -1
+
+**AreaBlacklist**
+An array of areas to ignore when AreaIndex is -1. Example: the elevator room in Zone_0.
+- Type: int[]
 
 **IncludeHibernate**
 Include sleeping enemies in cleanup.
@@ -437,7 +443,7 @@ If Enabled is true after five failed attempts spawning a hibernate, cope and spa
 - Default: true
 
 **AreaIndex**
-If -1, use all areas in zone. Otherwise use specific area (starts at 0).
+If -1, use all areas in zone. Otherwise use specific area (starts at 0). 
 - Type: int
 - Default: -1
 
@@ -456,7 +462,7 @@ Number of hibernates to spawn.
 - Type: int
 
 **Position**
-Can be used when Count = 1, otherwise it's random. Must be within the set area on valid nav mesh.
+Can be used when Count = 1, otherwise it's random. Must be on valid nav mesh.
 - Fallback: `SpawnHibernates`-nested (preferred, priority). General field (accepted).
 - Type: Vector3
 
@@ -550,7 +556,7 @@ Position for scout(s) to spawn at.
 - Type: int
 
 **Position**
-If used, must be within the set area on valid nav mesh.
+If used, must be on valid nav mesh.
 - Type: Vector3
 - Default: (0, 0, 0)
 
@@ -882,5 +888,125 @@ References an EnemyGroup datablock to spawn further back into the area behind th
 **EnemyGroupsInArea**
 Determines how many times the EnemyGroupInArea should be spawned.
 - Type: int
+
+</details>
+
+## AddChainPuzzleToSecurityDoor 
+An event to add chained puzzles to a security door mid-level. You can even swap the current chained puzzle with a new one, similiar to R7D1 and R8D2.
+- AllowArrayableGlobalIndex
+```jsonc
+{
+  "Type": 10027, // AddChainPuzzleToSecurityDoor
+  "DimensionIndex": 0,
+  "Layer": 0,
+  "LocalIndex": 0,
+  "ChainPuzzle": 0,
+  "SpecialNumber": -1
+}
+```
+May be incompatible with [ExtraChainedPuzzleCustomization](https://thunderstore.io/c/gtfo/p/Inas07/ExtraChainedPuzzleCustomization/).
+
+**SpecialNumber**
+Use this field instead of ChainPuzzle when being used in a terminal command. Both fields cannot be used at the same time.
+- Type: int
+- Default: -1
+
+# Dinorush's Events
+## SetActiveEnemyWave
+An event to add, modify, or remove blood doors.
+- AllowArrayableGlobalIndex
+```jsonc
+{
+  "Type": 10028, // SetActiveEnemyWave
+  "DimensionIndex": 0,
+  "Layer": 0,
+  "LocalIndex": 0,
+  "ActiveEnemyWave": {
+    "HasActiveEnemyWave": false,
+    "EnemyGroupInfrontOfDoor": 0,
+    "EnemyGroupInArea": 0,
+    "EnemyGroupsInArea": 0
+  }
+}
+```
+Identical to how you would set up a blood door in your LevelLayout datablocks.
+<details>
+  <summary><b>Fields (expand)</b></summary>
+<br>
+
+**HasActiveEnemyWave**
+Sets up door as a blood door, or removes it from the door.
+- Type: bool
+
+**EnemyGroupInfrontOfDoor**
+10cc typo moment. References an EnemyGroup datablock to spawn right behind the door.
+- Type: uint
+
+**EnemyGroupInArea**
+References an EnemyGroup datablock to spawn further back into the area behind the door.
+- Type: uint
+
+**EnemyGroupsInArea**
+Determines how many times the EnemyGroupInArea should be spawned.
+- Type: int
+
+</details>
+
+## GiveResource
+An event to give resources to players.
+```jsonc
+{
+  "Type": 10029, // GiveResource
+  "GiveResource": {
+    "Health": 0.0,
+    "MainAmmo": 0.0,
+    "SpecialAmmo": 0.0,
+    "ToolAmmo": 0.0,
+    "PlayerFilter": [0, 1, 2, 3],
+    "FullTeamOverflow": true,
+    "UseLocation": false,
+    "IncludeSupplyEfficiency": false
+  }
+}
+```
+<details>
+  <summary><b>Fields (expand)</b></summary>
+<br>
+
+**Health**
+Gives health, where 1.0 = 100% health.
+- Type: float
+
+**MainAmmo**
+Gives ammo to the main weapon, where 1.0 = x5 ammo pack uses.
+- Type: float
+
+**SpecialAmmo**
+Gives ammo to the special weapon, where 1.0 = x5 ammo pack uses.
+- Type: float
+
+**ToolAmmo**
+Gives ammo to the tool, where 1.0 = x5 tool pack uses.
+- Type: float
+
+**PlayerFilter**
+List of players to give resources to. Gets the Xth player to join the lobby to give resources to.
+- Type: List[PlayerIndex]
+- Default: [0, 1, 2, 3]
+
+**FullTeamOverflow**
+Useful if you're using GiveResource and want to support extended players from LobbyExpansion. Only works if the number of players in the lobby is at least five and the first four players are PlayerFilter.
+- Type: bool
+- Default: true
+
+**UseLocation**
+Give resources only if players are in the specified location.
+- Type: bool
+- Default: false
+
+**IncludeSupplyEfficiency**
+Applies player's respective booster effects for ammo and health gain (AmmoSupport and HealSupport).
+- Type: bool
+- Default: false
 
 </details>
