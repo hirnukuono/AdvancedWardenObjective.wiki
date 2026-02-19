@@ -9,11 +9,11 @@ The regex tag is structured similiarly to how the world event objects for securi
 3. The DimensionIndex, Layer, and LocalIndex delimated by underscores: 0_0_0
 4. (Optional) That item's index in the zone, default 0th: 0
 
-See the following code block. We are trying to get the first terminal in the elevator zone in reality.
+See the following code block. We are trying to get the third terminal in the elevator zone in reality.
 ```json
 {
   "Type": 0,
-  "WardenIntel": "Go to [TERMINAL_0_0_0_0]"
+  "WardenIntel": "Go to [TERMINAL_0_0_0_2]"
 }
 ```
 Another example. Here we want the bulkhead key from the zone in reality, secondary, with local index 3. Note that distributed items' order is ambiguous.
@@ -23,14 +23,14 @@ Another example. Here we want the bulkhead key from the zone in reality, seconda
   "WardenIntel": "The [BULKHEAD_KEY_0_1_3] is in [ZONE_0_1_3]"
 }
 ```
-Here is one more example. This time we want the third terminal in dimension index 1, main, with local index 0.
+Here is one more example. This time we want the first terminal in dimension index 1, main, with local index 0.
 ```jsonc
 {
   "Type": 20015,
   "MultiProgression": [ 
     {
-      "CustomSubObjectiveHeader": "Go to [TERMINAL_1_0_0_2]", 
-      "CustomSubObjective": "that is the third terminal", 
+      "CustomSubObjectiveHeader": "Go to [TERMINAL_1_0_0_0]", 
+      "CustomSubObjective": "that is the first terminal", 
       "Index": 0, 
       "Priority": 1,
       "Layer": 1,
