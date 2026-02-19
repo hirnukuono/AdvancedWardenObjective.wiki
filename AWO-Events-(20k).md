@@ -1,6 +1,6 @@
 # Amor's Events
 ## NestedEvent
-Extremely useful for organization, multi-conditioned events, and checking a condition after a delay.\
+Extremely useful for organization, multi-conditioned events, and checking a condition (for vanilla events) after a delay.\
 Execute all events without any randomization.
 ```jsonc
 {
@@ -292,8 +292,8 @@ Toggle warping sentries. Note that this will apply to all players listed in TPDa
 - Default: true
 
 **WarpBigPickups**
-Toggle warping big pickup items. Big pickups being held will warp with the player holding it; otherwise, each item is sent to a random player. As an attempt to prevent potential softlocks, big pickup items will only be warped under the following conditions:\
-FlashTeleport is false, all active players in the lobby are warped, and the big pickup has been picked up but is placed on the ground. 
+Toggle warping big pickup items. Big pickups being held will warp with the player holding it. Otherwise, each item is sent to a random player. To prevent potential softlocks, big pickup items will only be warped under the following conditions:\
+FlashTeleport is false, all active players in the lobby are being warped, the item was been picked up and has been placed on the ground, and the item is capable of being warped to other dimensions. 
 - Type: bool
 - Default: true
 
@@ -304,7 +304,7 @@ Send all big pickups to the host instead. The same conditions for WarpBigPickups
 - Default: false
 
 **FullTeamOverflow**
-Useful if you're using TeleportPlayer as a custom/traditional full team of four warp but want to support extended players from [LobbyExpansion](https://thunderstore.io/c/gtfo/p/Cactus/LobbyExpansion/). Only works if the number of players in the lobby is at least five, there are four TeleportDatas, and there are no TeleportDatas for extended player indices.
+Useful if you're using TeleportPlayer for a full warp but want to support extended players from [LobbyExpansion](https://thunderstore.io/c/gtfo/p/Cactus/LobbyExpansion/). Only works if the number of players in the lobby is at least five, there are four TeleportDatas, and there are no TeleportDatas for extended player indices.
 - Type: bool
 - Default: false
 
@@ -329,7 +329,7 @@ The rotation of the player camera upon warping.
   - 4: Retain current look direction
 
 **LookDirectionV3**
-Use if there is a specific non-cardinal camera angle for players upon warping. Preferred over LookDirection if not 0.
+Use if for specific non-cardinal camera angle for the player camera upon warping. Preferred over LookDirection if not 0.
 - Fallback: LookDirectionV3 (priority). LookDirection (preferred).
 - Type: Vector3
 - Default: (0, 0, 0)
@@ -346,7 +346,7 @@ Show the warping animation.
 <br>
 
 The old version now will be converted into the new format internally.\
-Note that in the old version the general DimensionIndex field is required. If warping to multiple dimensions, you will need multiple TeleportPlayer events.
+Note that in the old version, the general DimensionIndex field is required. If warping to multiple dimensions you will need multiple TeleportPlayer events.
 
 ```jsonc
 {
@@ -453,7 +453,7 @@ Useful if you're using InfectPlayer and want to support extended players from [L
 - Default: true
 
 **InfectionAmount**
-Adds to or subtracts from the player's current infection level. Value between positive or negative 0 to 100. Is internally divided by 100 (as pInfection is a percentage). 
+Adds to or subtracts from the player's current infection level. Value between positive/negative 0 to 100. Is internally divided by 100 (as pInfection is a percentage). 
 - Type: float
 - Default: 0.0
 
@@ -488,6 +488,7 @@ An event to apply positive or negative damage to a player.
     "PlayerFilter": [0, 1, 2, 3],
     "FullTeamOverflow": true,
     "DamageAmount": 0.0,
+    "DealPercentageDamage": false,
     "DamageOverTime": false,
     "Interval": 1.0,
     "UseZone": false
@@ -510,9 +511,14 @@ Useful if you're using DamagePlayer and want to support extended players from [L
 - Default: true
 
 **DamageAmount**
-You can kill and heal players with this. Value between positive or negative 0 to 100. Is internally divided by 4 (as Health is actually 25). 
+You can kill and heal players with this. Value between positive/negative 0 to 100. Is internally divided by 4 (as Health is actually 25). 
 - Type: float
 - Default: 0.0
+
+**DealPercentageDamage**
+Switches the internal damage divisior from ``playerData.health`` to ``Damage.healthMax``. Useful for rundowns which change the value of player health.
+- Type: bool
+- Default: false
 
 **DamageOverTime**
 Toggle applying a fraction of DamageAmount per Interval.
@@ -576,7 +582,10 @@ An event to modify AWO's [Countdown](https://github.com/hirnukuono/AdvancedWarde
     "UpdateBodyText": false,
     "BodyText": 0,
     "UpdateColor": false,
-    "TimerColor": "red"
+    "TimerColor": "red",
+    "UpdateSpecialHud": false,
+    "SpecialHudIndex": 0,
+    "SpecialHudTimeModifier": 0.0
   }
 }
 ```
@@ -626,6 +635,19 @@ Note that there is an arbitrary backwards compatibility quirk where UpdateColor 
 Change the color of the timer/counter.
 - Type: Color
 - Default: "red"
+
+**UpdateSpecialHud**
+If there is an active, timed, indexed SpecialHud (StartIndexTimer), toggle to change its time.
+- Type: bool
+- Default: false
+
+**SpecialHudIndex**
+Index of the SpecialHud.
+- Type: int
+
+**SpecialHudTimeModifier**
+Time/Amount to modify the SpecialHud by. A positive value increases the time remaining. For InvertProgress true, a negative value increases the time remaining.
+- Type: float
 
 </details>
 
@@ -725,7 +747,7 @@ Events executed on counter completing.
 </details>
 
 ## ForceCompleteChainPuzzle
-An event to force complete chained puzzles.
+An event to force complete chained puzzles. [ExtraChainedPuzzleCustomization](https://thunderstore.io/c/gtfo/p/Inas07/ExtraChainedPuzzleCustomization/) bioscan events are supported.
 ```jsonc
 {
   "Type": 20009, // ForceCompleteChainPuzzle
@@ -734,7 +756,7 @@ An event to force complete chained puzzles.
   "SpecialNumber": -1
 }
 ```
-Note that this event only completes the first active, matching chained puzzle (FIFO). For example, if two chained puzzles with ID 4 are active, then the first scan that was activated will be the one that is completed.
+Note that this event only completes the first active, matching chained puzzle (FIFO). For example, if two chained puzzles with ID 4 are active, then the first scan that was activated will be the one that is completed. 
 
 **Count**
 The number of scans to complete, if not 0.
@@ -942,7 +964,13 @@ An event to violently shake the screen, similiar to some R8 levels.
     "Amplitude": 0.0,
     "Frequency": 0.0,
     "Directional": true
-  }
+  },
+  "Position": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+  },
+  "WorldEventObjectFilter": ""
 }
 ```
 
@@ -974,6 +1002,12 @@ How often the shake will occur during the Duration.
 Relates to the direction in which someone is situated (IDK).
 - Type: bool
 - Default: true
+
+**WorldEventObjectFilter**
+- Alt. Name: SpecialText
+- Position Fallback: Position
+  - If Position is zero and WorldEventObjectFilter is not empty, exists, and is enabled, then use the position of the world event object instead.
+- Type: string
 
 </details>
 
@@ -1352,6 +1386,7 @@ An event which lets you do special stuff in the hud. Basically, it's the part of
     "Style": "Default", // Accepted enums: Default, Message, Bioscan, Warning, BioscanAlarm
     "Priority": -2, 
     "ShowTimeInProgressBar": true,
+    "InvertProgress": false,
     "EventsOnProgress": [],
     "EventsOnDone": []
   }
@@ -1423,6 +1458,11 @@ In vanilla, multiple "SpecialHuds" can be active at one time and are displayed b
 For timed SpecialHuds, reflect the time remaining in the progress bar.
 - Type: bool
 - Default: true
+
+**InvertProgress**
+For timed SpecialHuds, the time and progress are inverted!
+- Type: bool
+- Default: false
 
 **EventsOnProgress**
 Only works for timed SpecialHuds! Execute events based on the progress of the Duration. Events will only execute once.
@@ -1997,3 +2037,60 @@ Seems to affect the fog? Idrk. Instantly transitions.
 - Default: "Unchanged"
 
 </details>
+
+## SetExpeditionEnvironment
+An event to change the environment wetness and dust settings for the dimension.
+```jsonc
+{
+  "Type": 20026, // SetExpeditionEnvironment
+  "DimensionIndex": 0,
+  "EnvironmentData": {
+    "EnvironmentWetness": "Unchanged",
+    "UpdateColor": false,
+    "DustColor": "white",
+    "DustAlphaBoost": "Unchanged",
+    "DustTurbulence": "Unchanged"
+  }
+}
+```
+Analogous RundownDB and DimensionDB. Unlike SetOutsideDimensionData, this event is not network-synced.
+<details>
+  <summary><b>Fields (expand)</b></summary>
+
+**EnvironmentWetness**
+Gives everything a sheen as if soaking wet.
+- Type: ValueBase (float)
+- Default: "Unchanged"
+
+**UpdateColor**
+Toggle to allow the dust color to be changed.
+- Type: bool
+- Default: false
+
+**DustColor**
+Changes the color of dust particles.
+- Type: Color
+
+**DustAlphaBoost**
+Changes the strength and opacity of dust particles.
+- Type: ValueBase (float)
+- Default: "Unchanged"
+
+**DustTurbulence**
+The intensity in which the dust particles move around.
+- Type: ValueBase (float)
+- Default: "Unchanged"
+
+</details>
+
+## ClearWardenIntelQueue
+An event to clear out queued warden intels. 
+```jsonc
+{
+  "Type": 20027, // ClearWardenIntelQueue
+  "Enabled": true,
+  "SpecialBool": false
+}
+```
+Setting Enabled to false blocks *most* warden intel from appearing.\
+AWO events with SpecialBool true may bypass this. Resets on level cleanup.
