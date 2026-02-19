@@ -1,38 +1,36 @@
-This feature allows you to get the 1-3 digit randomly-assigned serial number for any item in the game that can be queried on a terminal. Additionally, you can retreive the formatted zone alias number for zones in any dimension and layer.
+This feature allows you to retrieve the 1-3 digit randomly-assigned serial number for any item in the game that can be queried on a terminal. Additionally, you can extract the formatted zone alias number for zones in any dimension and layer.
 
 ## How To Use
-In any text that is formatted by the game, such as the objective, subobjective, custom subobjectives, and warden intel, add the regex tag(s) for the items/zones you want to be inserted. Similar to how you would use the vanilla regex tags (internally referred to as text fragments) like `[SPECIAL_COMMAND]` or `[EXTRACTION_ZONE]`. TSL also works in security door text and in most AWO events which accept text.
+In any text that is formatted by the game, such as the objective, subobjective, custom subobjectives, and warden intel, add the regex tag(s) for the items/zones you want to be inserted. Similar to how you would use the vanilla regex tags (internally referred to as text fragments) like `[SPECIAL_COMMAND]` or `[EXTRACTION_ZONE]`. TSL also works in security door text, terminal text, and in most AWO events which accept a text field.
 
-In the following code block if the 0th terminal in (Dimension 0, Layer 0, LocalIndex 0)'s serial number was 123, the warden intel would be `Go to <color=orange>TERMINAL_123</color>`.
+The regex tag is structured similiarly to how the world event objects for security door speakers, and can be broken up as follows:
+1. Enclosed in square brackets: []
+2. The item name as it appears in terminals, in all caps: TERMINAL
+3. The DimensionIndex, Layer, and LocalIndex delimated by underscores: 0_0_0
+4. (Optional) That item's index in the zone, default 0th: 0
+
+See the following code block. We are trying to get the first terminal in the elevator zone in reality.
 ```json
 {
   "Type": 0,
   "WardenIntel": "Go to [TERMINAL_0_0_0_0]"
 }
 ```
-The regex tag can be broken up as follows:
-  - Enclosed in square brackets: []
-  - The item name as it appears in terminals, in all caps: TERMINAL
-  - The DimensionIndex, Layer, and LocalIndex delimated by underscores: 0_0_0
-  - (Optional) That item's index in the zone, default 0th: 0
-
-Another example:
+Another example. Here we want the bulkhead key from the zone in reality, secondary, with local index 3. Note that distributed items' order is ambiguous.
 ```json
 {
   "Type": 0,
   "WardenIntel": "The [BULKHEAD_KEY_0_1_3] is in [ZONE_0_1_3]"
 }
 ```
-Here, the warden intel would be `The <color=orange>BULKHEAD_KEY_99</color> is in <color=orange>ZONE 25</color>`, if the bulkhead key's serial number is 99 and the zone in (Dimension 0, Layer 1, LocalIndex 3)'s alias is 25.
-
-Here is one more example!
+Here is one more example. This time we want the third terminal in dimension index 1, main, with local index 0.
 ```jsonc
 {
   "Type": 20015,
   "MultiProgression": [ 
     {
-      "CustomSubObjectiveHeader": "Go to [TERMINAL_0_0_0_0]", 
-      "CustomSubObjective": "that is the first terminal", 
+      "CustomSubObjectiveHeader": "Go to [TERMINAL_1_0_0_2]", 
+      "CustomSubObjective": "that is the third terminal", 
       "Index": 0, 
       "Priority": 1,
       "Layer": 1,
@@ -54,10 +52,11 @@ string? str = InteropAPI.Call("TSL.ParseTextFragments", input);
 This will return null if [`InteropAPI`](https://github.com/GTFO-Modding/GTFO-API/blob/cd77914af9eee3a5d9106a4128c5fa3bc02d7ec0/GTFO-API/API/InteropAPI.cs) doesn't have the call registered, the same string if TSL found no regex tags or a new parsed string if there were any. Note that TSL is not initialized until on build done. `LG_SecurityDoor_Locks` are parsed on enter level.
 
 ## Important Note
-  - TSL references the original spawn location, regardless of if the item is moved to a different location.
-  - Some custom terminal items added by [ExtraObjectiveSetup](https://thunderstore.io/c/gtfo/p/Inas07/ExtraObjectiveSetup/) do not currently have a valid terminal inteface setup, so they may not appear via TSL. See [TerminalQueryAPI](https://thunderstore.io/c/gtfo/p/JarheadHME/TerminalQueryAPI/) for more info.
-  - You can prefix the dimension/layer/zone, so long as it doesn't have any underscores or numbers.
-  - Most multi-word terminal items are also accepted.
+- TSL references the original spawn location, regardless of if the item is moved to a different location. It does not update mid-level.
+- Custom items are supported. See [TerminalQueryAPI](https://thunderstore.io/c/gtfo/p/JarheadHME/TerminalQueryAPI/) for more info.
+- You can prefix the dimension/layer/zone as long as it doesn't have any underscores or numbers.
+- Most multi-word terminal items are also accepted.
+- Some items do not have serial numbers. For example: the MWP and HSU activator machines. These items are not implicitly supported by TSL, but can be modified to become compatible.
 
 For convenience, here is a list of the enums vanilla uses for text fragments:
 ```
