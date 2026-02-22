@@ -173,7 +173,7 @@ An easy way to repeatedly execute warden events.
 <details>
   <summary><b>Fields (expand)</b></summary>
 
-Restoring from a checkpoint or host migration will terminate EventLoops. Late-join players, as of version 2.4.0, won't be able  execute clientside events.
+Restoring from a checkpoint or host migration will terminate EventLoops. Late-join players, as of the current version, won't be able  execute clientside events.
 
 **EventLoop**
 - Alt. Name: `StartEventLoop`
@@ -678,7 +678,7 @@ If you're familiar with [Lockout 2 E1's heat gimmick](https://youtu.be/IQWBdBxx3
 ]
 ```
 Note if using this event in "EventsOnElevatorLand", add a small delay.\
-Starting a new [Countdown](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(10k)#countdown), [Countup](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#countup), or [CustomHudText](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#customhudtext) will terminate the previous one and will not execute anymore of its events. Restoring from a checkpoint or host migration will terminate Countup. Late-join players, as of version 2.4.0, won't be able to see the counter or execute clientside events.
+Starting a new [Countdown](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(10k)#countdown), [Countup](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#countup), or [CustomHudText](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#customhudtext) will terminate the previous one and will not execute anymore of its events. Restoring from a checkpoint or host migration will terminate Countup. Late-join players, as of the current version, won't be able to see the counter or execute clientside events.
 
 <details>
   <summary><b>Fields (expand)</b></summary>
@@ -804,7 +804,7 @@ Hiding a nav marker.
 <details>
   <summary><b>Fields (expand)</b></summary>
 
-As of version 2.4.0, nav markers persist through checkpoints and host migration. Late-join players won't be able to see older nav markers.
+as of the current version, nav markers persist through checkpoints and host migration. Late-join players won't be able to see older nav markers.
 
 **Duration**
 If not 0, then destroy the nav marker after Duration (similiar to a terminal ping). You may reference the same index again after Duration to spawn a new nav marker.
@@ -1079,7 +1079,7 @@ Changing the success screen text only.
 <details>
   <summary><b>Fields (expand)</b></summary>
 
-As of version 2.4.0, success screens are not synced for late-join players.
+as of the current version, success screens are not synced for late-join players.
 
 **SpecialText**
 Used for changing the success screen text.
@@ -1227,7 +1227,7 @@ Removing a MP: Set both `CustomSubObjectiveHeader` and `CustomSubObjective` to 0
 <details>
   <summary><b>Fields (expand)</b></summary>
 
-As of version 2.4.0, MPs persist through checkpoints and host migration. Late-join players won't be able to see older MPs.
+as of the current version, MPs persist through checkpoints and host migration. Late-join players won't be able to see older MPs.
 
 **Layer**
 Set which layer to show the MP for when IsLayerIndependent is false. The general Layer field will be used if the nested field(s) are 0.
@@ -1347,7 +1347,7 @@ Basically, the "disable error alarm on terminal" text on the hud, but customizab
 }
 ```
 Note if using this event in "EventsOnElevatorLand", add a small delay.\
-Starting a new [Countdown](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(10k)#countdown), [Countup](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#countup), or [CustomHudText](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#customhudtext) will terminate the previous one and will not execute anymore of its events. Restoring from a checkpoint or host migration will terminate CustomHudText. Late-join players, as of version 2.4.0, won't be able to see the custom hud text.
+Starting a new [Countdown](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(10k)#countdown), [Countup](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#countup), or [CustomHudText](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#customhudtext) will terminate the previous one and will not execute anymore of its events. Restoring from a checkpoint or host migration will terminate CustomHudText. Late-join players, as of the current version, won't be able to see the custom hud text.
 
 <details>
   <summary><b>Fields (expand)</b></summary>
@@ -1402,7 +1402,7 @@ An event which lets you do special stuff in the hud. Basically, it's the part of
 ```
 If using this event in ""EventsOnElevatorLand"", add a small delay.\
 *Note that unlike [Countdown](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(10k)#countdown), [Countup](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#countup), or [CustomHudText](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#customhudtext), starting a new SpecialHudTimer will `not` terminate the previous one.*\
-Restoring from a checkpoint or host migration will terminate all SpecialHuds. Late-join players, as of version 2.4.0, won't be able to see the special hud or execute clientside events.
+Restoring from a checkpoint or host migration will terminate all SpecialHuds. Late-join players, as of the current version, won't be able to see the special hud or execute clientside events.
 
 <details>
   <summary><b>Fields (expand)</b></summary>
@@ -1618,7 +1618,7 @@ Moving a log file from one terminal to another.
   <summary><b>Fields (expand)</b></summary>
 
 Note: This event is untested if it is compatible with [LogLibrary](https://thunderstore.io/c/gtfo/p/JarheadHME/LogLibrary/).\
-Note that as of version 2.4.0, logs added by this event persist through checkpoints and host migration. Late-join players will neither be able to see or read custom logs nor execute clientside events on read.
+Note that as of the current version, logs added by this event persist through checkpoints and host migration. Late-join players will neither be able to see or read custom logs nor execute clientside events on read.
 
 **SetTerminalLog**
 - Alt. Name: TerminalLog
