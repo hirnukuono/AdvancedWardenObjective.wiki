@@ -480,7 +480,7 @@ World events can be broken down into three types: objects, triggers, and animati
 
 ## WE Objects
 ### `LG_WorldEventObject`
-The basic component or "script" required on *all* WE objects. Can be used to specify enemy spawns, sound event locations, specific terminals, AWO events, and more. The best way to know what WE objects are available is to either look at the tile in [CConsole](https://thunderstore.io/c/gtfo/p/GTFOModding/CConsole/), Unity, [UnityExplorer](https://thunderstore.io/c/gtfo/p/GTFOModding/UnityExplorer_IL2CPP/), or in datablocks. 
+The basic component or "script" required on *all* WE objects. Can be used to specify enemy spawns, sound event locations, specific terminals, AWO events, and more. The best way to know what WE objects are available is to either look at the tile in [CConsole](https://thunderstore.io/c/gtfo/p/GTFOModding/CConsole/), Unity, [UnityExplorer](https://thunderstore.io/c/gtfo/p/GTFOModding/UnityExplorer_IL2CPP/), or in datablocks. World event objects are identified by their WorldEventObjectFilter in events. They can share the same name, and if so, one WE object will be randomly selected among them.
 
 Fun fact, every security door has a unique world event object. It is formatted similiarly to [TSL](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/Terminal-Serial-Lookup-(TSL)): ``WE_DoorSpeaker_0_0_0``. The first number is the dimension index, second is layer, third is local index. Note that sometimes, depending on the plug, the door speaker may be inside/above/under a wall or floor.
 
