@@ -25,14 +25,14 @@ Datablocks are groups of data which hold information in string fields. The proce
   d. Event may be intercepted by AWO
 2. Validate Type
 3. Check Condition*
-4. Wait for Delay
+4. Wait for Delay\
   a. If AWO event, terminate active delayed event on checkpoint reload
 5. Display WardenIntel
 6. Play dialogue event
 7. Play sound event\
   a. Display SoundSubtitle, if there is a SoundID
 8. Execute event
-* AWO events check Condition AFTER Delay.
+* NOTE: AWO events check Condition AFTER Delay. Vanilla events check Condition BEFORE Delay.
 
 For terminal commands, [click here](https://gtfo-modding.gitbook.io/wiki/reference/nested-types/customterminalcommand#commandevents-list-wardenobjectiveeventdata-nested-type) for more info. Note that the Trigger field effects the order of events executing in terminal commands and reactor startups. Most events do not support checkpoints, late joins, or host migration.
 
