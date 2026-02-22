@@ -173,7 +173,7 @@ Start a countdown on the hud similiar to the vanilla survival timer.
 ]
 ```
 Note if using this event in "EventsOnElevatorLand", add a small delay.\
-Starting a new [Countdown](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(10k)#countdown), [Countup](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#countup), or [CustomHudText](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#customhudtext) will terminate the previous one and will not execute anymore of its events. Restoring from a checkpoint or host migration will terminate Countdown. Late-join players, as of version 2.4.0, won't be able to see the countdown or execute clientside events.
+Starting a new [Countdown](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(10k)#countdown), [Countup](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#countup), or [CustomHudText](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#customhudtext) will terminate the previous one and will not execute anymore of its events. Restoring from a checkpoint or host migration will terminate Countdown. Late-join players, as of the current version, won't be able to see the countdown or execute clientside events.
 
 <details>
   <summary><b>Fields (expand)</b></summary>
@@ -688,7 +688,7 @@ Add commands to a terminal mid-level. Enables adding more than five commands to 
 <details>
   <summary><b>Fields (expand)</b></summary>
 
-Note that as of version 2.4.0, commands added by this event persist through checkpoints and host migration. Late-join players will neither be able to see or input custom commands nor execute clientside events.
+Note that as of the current version, commands added by this event persist through checkpoints and host migration. Late-join players will neither be able to see or input custom commands nor execute clientside events.
 
 **AddTerminalCommand**
 - Alt. Name: AddCommand
