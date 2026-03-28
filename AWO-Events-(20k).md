@@ -2072,7 +2072,7 @@ Changes the color of dust particles.
 - Type: Color
 
 **DustAlphaBoost**
-Changes the strength and opacity of dust particles.
+Changes the strength and opacity of dust particles. Does nothing in reality.
 - Type: ValueBase (float)
 - Default: "Unchanged"
 
@@ -2094,3 +2094,13 @@ An event to clear out queued warden intels.
 ```
 Setting Enabled to false blocks *most* warden intel from appearing.\
 AWO events with SpecialBool true may bypass this. Resets on level cleanup.
+
+## ResetOnApproachDoor
+An event to reset the EventsOnApproachDoor for a security door.
+```jsonc
+{
+  "Type": 20028,
+  "DimensionIndex": 0,
+  "Layer": 0,
+  "LocalIndex": 0
+}
