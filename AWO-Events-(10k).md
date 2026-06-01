@@ -19,7 +19,7 @@ Recursively despawns enemies on the opposite side of the door from the host.
 - Default: true
 
 ## LockSecurityDoor
-A variation of the vanilla event which locks security doors.
+A variation of the vanilla event which locks security doors and allows you to change the interaction text. 
 - AllowArrayableGlobalIndex
 ```jsonc
 {
@@ -30,6 +30,14 @@ A variation of the vanilla event which locks security doors.
   "SpecialText": 0 
 }
 ```
+If you are executing this event on the same door that triggered it, make sure to add a delay of any length. Failure to do so can cause the door state to be set incorrectly, causing several other issues. (Note: the event may still fail regardless of delay in some circumstances.)
+
+<details>
+  <summary><b>More info (expand)</b></summary>
+If you run a door-related AWO event on any state-change event (e.g. EventsOnApproach, EventsOnDoorScanDone), it will set the state that it was going to originally as last status instead of the locked state. This can cause bugs like being unable to use an Unlock event to unlock the door, because its LastStatus is Unlocked despite its State being Locked (and the WorldEventManager won't Unlock a door with LastStatus set to Unlocked).
+</details>
+<br>
+
 **SpecialText**
 Add custom text to the locked door. The color of the normal door text is `#B2A151`.
 - Type: LocaleText
@@ -46,6 +54,8 @@ An event to change the interaction text for a security door.
   "SpecialText": 0 
 }
 ```
+I advise against executing this event on the same door that triggered it (e.g. EventsOnApproach), it will most likely fail and do nothing.
+
 **SpecialText**
 Add custom text to the door, without having to lock it. The color of the normal door text is `#B2A151`.
 - Type: LocaleText
@@ -61,6 +71,13 @@ An event to activate a security door's chained puzzle.
   "LocalIndex": 0
 }
 ```
+If you are executing this event on the same door that triggered it, make sure to add a delay of any length. Failure to do so can cause the door state to be set incorrectly, causing several other issues. (Note: the event may still fail regardless of delay in some circumstances.)
+
+<details>
+  <summary><b>More info (expand)</b></summary>
+If you run a door-related AWO event on any state-change event (e.g. EventsOnApproach, EventsOnDoorScanDone), it will set the state that it was going to originally as last status instead of the locked state. This can cause bugs like being unable to use an Unlock event to unlock the door, because its LastStatus is Unlocked despite its State being Locked (and the WorldEventManager won't Unlock a door with LastStatus set to Unlocked).
+</details>
+<br>
 
 ## SolveSecurityDoorAlarm
 Changes a security door's state from "LockedWithChainedPuzzle" to "Unlocked". Does not clear active scans or execute events on EventsOnDoorScanStart/Done. 
@@ -843,7 +860,14 @@ An event to add chained puzzles to a security door mid-level. You can even swap 
   "SpecialNumber": -1
 }
 ```
-May be incompatible with [ExtraChainedPuzzleCustomization](https://thunderstore.io/c/gtfo/p/Inas07/ExtraChainedPuzzleCustomization/).
+May be incompatible with [ExtraChainedPuzzleCustomization](https://thunderstore.io/c/gtfo/p/Inas07/ExtraChainedPuzzleCustomization/).\
+If you are executing this event on the same door that triggered it, make sure to add a delay of any length. Failure to do so can cause the door state to be set incorrectly, causing several other issues. (Note: the event may still fail regardless of delay in some circumstances.)
+
+<details>
+  <summary><b>More info (expand)</b></summary>
+If you run a door-related AWO event on any state-change event (e.g. EventsOnApproach, EventsOnDoorScanDone), it will set the state that it was going to originally as last status instead of the locked state. This can cause bugs like being unable to use an Unlock event to unlock the door, because its LastStatus is Unlocked despite its State being Locked (and the WorldEventManager won't Unlock a door with LastStatus set to Unlocked).
+</details>
+<br>
 
 **SpecialNumber**
 Use this field instead of ChainPuzzle when being used in a terminal command. Both fields cannot be used at the same time.
