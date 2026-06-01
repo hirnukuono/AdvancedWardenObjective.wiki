@@ -1887,7 +1887,8 @@ If Enabled is false, transition back to the original settings over Duration.
 <details>
   <summary><b>Fields (expand)</b></summary>
 
-These fields mimic DimensionDB's. The types `ValueBase` and `BoolBase` are identical and share the same functionality as the same types in [EEC](https://thunderstore.io/c/gtfo/p/hirnukuono/EEC_H/). By default, these fields are the string "Unchanged" and will use the current value of the corresponding fields in that dimension's DimensionDB. Untested, but you might be able to change the dimension data for reality with this? 
+These fields mimic DimensionDB's. The types `ValueBase` and `BoolBase` are identical and share the same functionality as the same types in [EEC](https://thunderstore.io/c/gtfo/p/hirnukuono/EEC_H/). By default, these fields are the string "Unchanged" and will use the current value of the corresponding fields in that dimension's DimensionDB.\
+Largely untested, but you might be able to change the dimension data for reality with this? It seems that some dimension data for reality is null until you warp to another dimension or outright just not referenced by EnvironmentStateManager at all. 
 
 **DimensionIndex**
 Required! Which dimension to run the event on.
@@ -2084,7 +2085,7 @@ The intensity in which the dust particles move around.
 </details>
 
 ## ClearWardenIntelQueue
-An event to clear out queued warden intels. 
+An event to clear out queued warden intel. 
 ```jsonc
 {
   "Type": 20027, // ClearWardenIntelQueue
@@ -2093,7 +2094,7 @@ An event to clear out queued warden intels.
 }
 ```
 Setting Enabled to false blocks *most* warden intel from appearing.\
-AWO events with SpecialBool true may bypass this. Resets on level cleanup.
+Any AWO event with SpecialBool set to truec can bypass this. Resets on level cleanup.
 
 ## ResetOnApproachDoor
 An event to reset the EventsOnApproachDoor for a security door.
@@ -2104,3 +2105,5 @@ An event to reset the EventsOnApproachDoor for a security door.
   "Layer": 0,
   "LocalIndex": 0
 }
+```
+I advise against executing this event on the same door that triggered it (e.g. EventsOnApproach), because *why*? It will most likely fail and do nothing.
