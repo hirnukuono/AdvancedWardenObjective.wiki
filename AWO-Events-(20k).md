@@ -2128,7 +2128,7 @@ As soon as the fade time is completed, the fade effect will disable.
 <details>
   <summary><b>Fields (expand)</b></summary>
 
-This event uses a fade-in-and-out curve to animate the fade effect. 
+This event uses an ease-in-and-out curve to animate the fade effect. 
 
 **FadeColor**\
 The color the fade effect will be.
