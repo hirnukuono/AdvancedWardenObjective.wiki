@@ -16,7 +16,7 @@ Execute all events without any randomization.
   <summary><b>Fields (expand)</b></summary>
 <br>
 
-**Type**
+**Type**\
 Change nested event mode.
 - Type: NestedMode (enum: byte)
 - Default: "ActivateAll"
@@ -25,7 +25,7 @@ Change nested event mode.
   - RandomAny: Randomly select events.
   - RandomWeighted: Randomly select weighted groups of events.
 
-**EventsToActivate**
+**EventsToActivate**\
 List of events to execute.
 - Type: List[WardenObjectiveEventData]
 
@@ -50,7 +50,7 @@ Note that all events here are eligible to be randomly selected. So if you're loo
   <summary><b>Fields (expand)</b></summary>
 <br>
 
-**Type**
+**Type**\
 Change nested event mode.
 - Type: NestedMode (enum: byte)
 - Default: "ActivateAll"
@@ -59,17 +59,17 @@ Change nested event mode.
   - RandomAny: Randomly select events.
   - RandomWeighted: Randomly select weighted groups of events.
 
-**MaxRandomEvents**
+**MaxRandomEvents**\
 Number of events to randomly select. The lower value of total events or MaxRandomEvents will be what's used.
 - Type: int
 - Default: -1
 
-**AllowRepeatsInRandom**
+**AllowRepeatsInRandom**\
 Allow events to be rerolled after being selected.
 - Type: bool
 - Default false
 
-**EventsToActivate**
+**EventsToActivate**\
 List of events to randomly execute.
 - Type: List[WardenObjectiveEventData]
 
@@ -103,7 +103,7 @@ Randomly execute groups of events in a weighted fashion. It's easier to visualiz
   <summary><b>Fields (expand)</b></summary>
 <br>
 
-**Type**
+**Type**\
 Change nested event mode.
 - Type: NestedMode (enum: byte)
 - Default: "ActivateAll"
@@ -112,21 +112,21 @@ Change nested event mode.
   - RandomAny: Randomly select events.
   - RandomWeighted: Randomly select weighted groups of events.
 
-**MaxRandomEvents**
+**MaxRandomEvents**\
 Amount of times to spin the wheel.
 - Type: int
 - Default: -1
 
-**AllowRepeatsInRandom**
+**AllowRepeatsInRandom**\
 If false, remove groups from the wheel after selection. (See RepeatCount and IsInfinite, otherwise.)
 - Type: bool
 - Default false
 
-**EventsToActivate**
+**EventsToActivate**\
 Events here can still be executed! Events with Trigger 0/1 (None/OnStart) will run first before any wheel spins, 2 (OnMid) after each wheel spin, and 3 (OnEnd) after wheel is done spinning.
 - Type: List[WardenObjectiveEventData]
 
-**WheelOfEvents**
+**WheelOfEvents**\
 Weighted groups of events to be randomly selected. The total weight is cummulative.
 Type: List[EventsOnRandomWeight]
 
@@ -134,22 +134,22 @@ Type: List[EventsOnRandomWeight]
   <summary>EventsOnRandomWeight</summary>
 <br>
 
-**DebugName**
+**DebugName**\
 Purely for debugging purposes. Enable Verbose logging in config for more info.
 - Type: string
 
-**Weight**
+**Weight**\
 Can be any positive number, does not have to be from 0.0 to 1.0. Total weight is cummulative.\
 From top to bottom, the first group with a weight less than the value rolled will be selected.
 For example: You have four groups with weights of [50, 50, 25, 25] for a total weight of 150. Groups 1 & 2 would have a weight of 50/150 (1/3), and Groups 3 & 4 would have a weight of 25/150 (1/6).
 - Type: float
 
-**RepeatCount**
+**RepeatCount**\
 Number of times a group can be selected if both AllowRepeatsInRandom and IsInfinite are false. Each group can be selected at least once.\
 Count starts at 1.
 - Type: int
 
-**IsInfinite**
+**IsInfinite**\
 If both AllowRepeatsInRandom and IsInfinite are true, then the group can be rerolled indefinitely. 
 - Type: bool
 
@@ -178,17 +178,17 @@ Restoring from a checkpoint or host migration will terminate EventLoops. Late-jo
 **EventLoop**
 - Alt. Name: `StartEventLoop`
 
-**LoopIndex**
+**LoopIndex**\
 REQUIRED! Index used to keep track of active event loops.
 - Type: int
 - Default: 0
 
-**LoopDelay**
+**LoopDelay**\
 Delay between each event loop. Cannot be less than 1 second!
 - Type: float
 - Default: 1.0
 
-**LoopCount**
+**LoopCount**\
 If -1, repeat event loop infinitely. Otherwise, repeat event loop X times.
 - Type: int
 - Default: -1
@@ -204,7 +204,7 @@ An event to stop an active event loop.
 }
 ```
 
-**Count** 
+**Count**\ 
 Stop the specified EventLoop index. If -1, stop all event loops.
 - Type: int
 - Default: 0
@@ -258,22 +258,22 @@ This version enables more than four player warps, multiple dimensions in one eve
   }
 }
 ```
-**DimensionIndex**
+**DimensionIndex**\
 The general DimensionIndex field will be used if the nested field(s) are 0.
 - Fallback: `TPData`-nested (priority). General field (accepted).
 - Type: eDimensionIndex (enum)
 
-**Duration/FlashDuration**
+**Duration/FlashDuration**\
 The general Duration field will be used if FlashTeleport is true and the nested field(s) are 0. 
 - Fallback: `TPData`-nested (priority). General field (accepted).
 - Type: float
 
-**Position**
+**Position**\
 The general Position field will be used if the nested field(s) are 0.
 - Fallback: `TPData`-nested (priority). General field (accepted).
 - Type: Vector3
 
-**WorldEventObjectFilter**
+**WorldEventObjectFilter**\
 The general WorldEventObjectFilter field will be used if Position and the nested field are 0.
 - Alt. Name: SpecialText (only for the general field)
 - Fallback: `TPData`-nested (priority). General field (accepted).
@@ -281,43 +281,43 @@ The general WorldEventObjectFilter field will be used if Position and the nested
   - If Position is zero and WorldEventObjectFilter is not empty, exists, and is enabled, then use the position of the world event object instead.
 - Type: string
 
-**FlashTeleport**
+**FlashTeleport**\
 Warp players back to their original dimension and position. Note that this applies to all players listed in TPData.
 - Type: bool
 - Default: false
 
-**WarpSentries**
+**WarpSentries**\
 Toggle warping sentries. Note that this will apply to all players listed in TPData with sentries.
 - Type: bool
 - Default: true
 
-**WarpBigPickups**
+**WarpBigPickups**\
 Toggle warping big pickup items. Big pickups being held will warp with the player holding it. Otherwise, each item is sent to a random player. To prevent potential softlocks, big pickup items will only be warped under the following conditions:\
 FlashTeleport is false, all active players in the lobby are being warped, the item was been picked up and has been placed on the ground, and the item is capable of being warped to other dimensions. 
 - Type: bool
 - Default: true
 
-**SendBigPickupsToHost**
+**SendBigPickupsToHost**\
 Send all big pickups to the host instead. The same conditions for WarpBigPickups are required.
 - Alt. Name: SendBPUsToHost
 - Type: bool
 - Default: false
 
-**FullTeamOverflow**
+**FullTeamOverflow**\
 Useful if you're using TeleportPlayer for a full warp but want to support extended players from [LobbyExpansion](https://thunderstore.io/c/gtfo/p/Cactus/LobbyExpansion/). Only works if the number of players in the lobby is at least five, there are four TeleportDatas, and there are no TeleportDatas for extended player indices.
 - Type: bool
 - Default: false
 
-**TPData**
+**TPData**\
 List of warp data for specific players. Can be greater than 4.
 - Type: List[TeleportData]
 
-**PlayerIndex**
+**PlayerIndex**\
 The Xth player to join the lobby. Starts at 0.
 - Type: PlayerIndex (enum: byte)
 - Default: 0
 
-**LookDirection**
+**LookDirection**\
 The rotation of the player camera upon warping.
 - Type: int
 - Default: 0
@@ -328,13 +328,13 @@ The rotation of the player camera upon warping.
   - 3: South/Backward
   - 4: Retain current look direction
 
-**LookDirectionV3**
+**LookDirectionV3**\
 Use if for specific non-cardinal camera angle for the player camera upon warping. Preferred over LookDirection if not 0.
 - Fallback: LookDirectionV3 (priority). LookDirection (preferred).
 - Type: Vector3
 - Default: (0, 0, 0)
 
-**PlayWarpAnimation**
+**PlayWarpAnimation**\
 Show the warping animation.
 - Type: bool
 - Default: true
@@ -389,22 +389,22 @@ Note that in the old version, the general DimensionIndex field is required. If w
 ```
 Many of the fields here are identical to the new version, so they will be omitted to save space.
 
-**DimensionIndex**
+**DimensionIndex**\
 REQUIRED! If teleporting players to multiple dimensions, you'll have to have multiple TeleportPlayer events.
 - Type: eDimensionIndex (enum)
 - Default: 0
 
-**PlayerFilter**
+**PlayerFilter**\
 List of players to TP. Gets the Xth player to join the lobby to warp.
 - Type: HashSet[PlayerIndex]
 - Default: (empty)
 
-**PlayerXPosition**
+**PlayerXPosition**\
 Position to warp player to. Note that you do not have to use all four PlayerXPosition fields.
 - Type: Vector3
 - Default: (0, 0, 0)
 
-**PXLookDir**
+**PXLookDir**\
 Look direction for the warped player. Note that you do not have to use all four PXLookDir fields.
 - Type: int
 - Default: 0
@@ -442,27 +442,27 @@ An event to give or take infection for players.
   <summary><b>Fields (expand)</b></summary>
 <br>
 
-**PlayerFilter**
+**PlayerFilter**\
 List of players give infection to. Gets the Xth player to join the lobby to give/take infection.
 - Type: List[PlayerIndex]
 - Default: [0, 1, 2, 3]
 
-**FullTeamOverflow**
+**FullTeamOverflow**\
 Useful if you're using InfectPlayer and want to support extended players from [LobbyExpansion](https://thunderstore.io/c/gtfo/p/Cactus/LobbyExpansion/). Only works if the number of players in the lobby is at least five and the first four players are PlayerFilter.
 - Type: bool
 - Default: true
 
-**InfectionAmount**
+**InfectionAmount**\
 Adds to or subtracts from the player's current infection level. Value between positive/negative 0 to 100. Is internally divided by 100 (as pInfection is a percentage). 
 - Type: float
 - Default: 0.0
 
-**InfectOverTime**
+**InfectOverTime**\
 Toggle applying a fraction of InfectionAmount per Interval.
 - Type: bool
 - Default: false
 
-**Interval**
+**Interval**\
 Time between each infection tick.
 - Type: float
 - Default: 1.0
@@ -500,37 +500,37 @@ An event to apply positive or negative damage to a player.
   <summary><b>Fields (expand)</b></summary>
 <br>
 
-**PlayerFilter**
+**PlayerFilter**\
 List of players give damage to. Gets the Xth player to join the lobby to give/take infection.
 - Type: List[PlayerIndex]
 - Default: [0, 1, 2, 3]
 
-**FullTeamOverflow**
+**FullTeamOverflow**\
 Useful if you're using DamagePlayer and want to support extended players from [LobbyExpansion](https://thunderstore.io/c/gtfo/p/Cactus/LobbyExpansion/). Only works if the number of players in the lobby is at least five and the first four players are PlayerFilter.
 - Type: bool
 - Default: true
 
-**DamageAmount**
+**DamageAmount**\
 You can kill and heal players with this. Value between positive/negative 0 to 100. Is internally divided by 4 (as Health is actually 25). 
 - Type: float
 - Default: 0.0
 
-**DealPercentageDamage**
+**DealPercentageDamage**\
 Switches the internal damage divisior from ``playerData.health`` to ``Damage.healthMax``. Useful for rundowns which change the value of player health.
 - Type: bool
 - Default: false
 
-**DamageOverTime**
+**DamageOverTime**\
 Toggle applying a fraction of DamageAmount per Interval.
 - Type: bool
 - Default: false
 
-**Interval**
+**Interval**\
 Time between each damage tick.
 - Type: float
 - Default: 1.0
 
-**UseZone**
+**UseZone**\
 Apply damage only if players are in the specified zone.
 - Type: bool
 - Default: false
@@ -553,12 +553,12 @@ An event to revive downed players.
   }
 }
 ```
-**PlayerFilter**
+**PlayerFilter**\
 List of players to revive. Default is full lobby (four); if you want to revive specific players for some reason?
 - Type: List[PlayerIndex]
 - Default: [0, 1, 2, 3]
 
-**FullTeamOverflow**
+**FullTeamOverflow**\
 Useful if you're using RevivePlayer and want to support extended players from [LobbyExpansion](https://thunderstore.io/c/gtfo/p/Cactus/LobbyExpansion/). Only works if the number of players in the lobby is at least five and the first four players are PlayerFilter.
 - Type: bool
 - Default: true
@@ -594,58 +594,58 @@ An event to modify AWO's [Countdown](https://github.com/hirnukuono/AdvancedWarde
   <summary><b>Fields (expand)</b></summary>
 <br>
 
-**Duration**
+**Duration**\
 Time/Amount to modify by. Does nothing for Duration if 0.\
 For Countdown a positive value *increases* the time remaining. For Countup a positive value *adds* to the counter.
 - Fallback: `AdjustTimer`-nested (priority). General field (accepted).
 - Type: float
 
-**Speed**
+**Speed**\
 Only works for Countup! Can be positive or negative. Normal speed is 1.0.
 - Type: float
 - Default: 1.0
 
-**UpdateTitleText**
+**UpdateTitleText**\
 Toggle to change the title/header text.
 - Type: bool
 - Default: false
 
-**TitleText**
+**TitleText**\
 Change the title/header text here. Can be empty.
 - Type: LocaleText
 
-**UpdateBodyText**
+**UpdateBodyText**\
 Only works for Countup! Toggle to change the body text.
 - Alt. Name: CustomText
 - Type: bool
 - Default: false
 
-**BodyText**
+**BodyText**\
 Only works for Countup! Change the body text.
 - Alt. Name: CustomText
 - Type: LocaleText
 
-**UpdateColor**
+**UpdateColor**\
 Toggle to change the color.\
 Note that there is an arbitrary backwards compatibility quirk where UpdateColor will override to true if UpdateBodyText is true and BodyText is not empty.
 - Type: bool
 - Default: false
 
-**TimerColor**
+**TimerColor**\
 Change the color of the timer/counter.
 - Type: Color
 - Default: "red"
 
-**UpdateSpecialHud**
+**UpdateSpecialHud**\
 If there is an active, timed, indexed SpecialHud (StartIndexTimer), toggle to change its time.
 - Type: bool
 - Default: false
 
-**SpecialHudIndex**
+**SpecialHudIndex**\
 Index of the SpecialHud.
 - Type: int
 
-**SpecialHudTimeModifier**
+**SpecialHudTimeModifier**\
 Time/Amount to modify the SpecialHud by. A positive value increases the time remaining. For InvertProgress true, a negative value increases the time remaining.
 - Type: float
 
@@ -686,42 +686,42 @@ Starting a new [Countdown](https://github.com/hirnukuono/AdvancedWardenObjective
 
 Example: With a StartValue of 0.0, Speed of 1.0, and Duration of 10.0, the counter will increment by 1.0/second for 10 seconds.
 
-**Duration** 
+**Duration**\ 
 Final value of the counter.
 - Fallback: General field (preferred). `Countup`-nested (priority). 
 - Type: float
 
-**StartValue**
+**StartValue**\
 The initial value of the counter. Can be negative, but cannot be greater than Duration.
 - Type: float
 - Default: 0.0
 
-**Speed**
+**Speed**\
 The speed of the counter (1.0 speed = 1.0 second). Positive speed increments the counter, negative speed decrements the counter.
 - Type: float
 - Default: 1.0
 
-**TitleText**
+**TitleText**\
 Custom text for the title/header. Can be empty.
 - Alt. Name: TimerText
 - Type: LocaleText
 
-**BodyText**
+**BodyText**\
 MUST include `[COUNTUP]` somewhere in BodyText to add the counter element! `[CMAX]` is optional and shows the Duration.
 - Alt. Name: CustomText
 - Type: LocaleText
 
-**TimerColor**
+**TimerColor**\
 Accepts most HTML colors or hex values.
 - Type: Color
 - Default: "red"
 
-**DecimalPoints**
+**DecimalPoints**\
 Number of decimal points to show in `[COUNTUP]`.
 - Type: int
 - Default: 0
 
-**EventsOnProgress**
+**EventsOnProgress**\
 Execute events based on the progress of the original Duration. Events will only execute once.
 - Type: List[EventsOnTimerProgress]
 
@@ -729,18 +729,18 @@ Execute events based on the progress of the original Duration. Events will only 
   <summary>EventsOnTimerProgress</summary>
 <br>
 
-**Progress**
+**Progress**\
 Clamped range from 0.0 to 1.0.
 - Type: float
 
-**Events**
+**Events**\
 Events to execute at this point. Only executes once!
 - Type: List[WardenObjectiveEventData]
 
 </details>
 <br>
 
-**EventsOnDone**
+**EventsOnDone**\
 Events executed on counter completing.
 - Type: List[WardenObjectiveEventData]
 
@@ -758,12 +758,12 @@ An event to force complete chained puzzles. [ExtraChainedPuzzleCustomization](ht
 ```
 Note that this event only completes the first active, matching chained puzzle (FIFO). For example, if two chained puzzles with ID 4 are active, then the first scan that was activated will be the one that is completed. 
 
-**Count**
+**Count**\
 The number of scans to complete, if not 0.
 - Type: int
 - Default: 0
 
-**SpecialNumber**
+**SpecialNumber**\
 Use this field instead of ChainPuzzle when being used in a terminal command. Both fields cannot be used at the same time.
 - Type: int
 - Default: -1
@@ -806,29 +806,29 @@ Hiding a nav marker.
 
 as of the current version, nav markers persist through checkpoints and host migration. Late-join players won't be able to see older nav markers.
 
-**Duration**
+**Duration**\
 If not 0, then destroy the nav marker after Duration (similiar to a terminal ping). You may reference the same index again after Duration to spawn a new nav marker.
 - Type: float
 - Default: 0.0
 
-**Count/Index**
+**Count/Index**\
 REQUIRED! Used to keep track of AWO nav markers.\
 Formerly used by the general *Count* field, which has priority unlike most other fallbacks. 
 - Fallback: `NavMarker`-nested (preferred). General *Count* field (priority).
 - Type: int
 
-**Enabled**
+**Enabled**\
 Hide or unhide the nav marker.
 - Type: bool
 - Default: true
 
-**WorldEventObjectFilter**
+**WorldEventObjectFilter**\
 - Alt. Name: SpecialText
 - Position Fallback: Position
   - If Position is zero and WorldEventObjectFilter is not empty, exists, and is enabled, then use the position of the world event object instead.
 - Type: string
 
-**Style**
+**Style**\
 The type of nav marker to spawn. There are a *lot* of styles. Note: NavMarkerOption is a [flag enum](https://learn.microsoft.com/en-us/dotnet/fundamentals/runtime-libraries/system-flagsattribute).
 - Type: NavMarkerOption (enum: ulong)
 - Default: 10 (Waypoint | Distance)
@@ -936,17 +936,17 @@ BulkheadDCDistance = 0x4000000018uL
 </details>
 <br>
 
-**Title**
+**Title**\
 Custom text in the nav marker. Only shown depending on the style.
 - Type: LocaleText
 
-**Color**
+**Color**\
 Accepts most HTML colors or hex values. Default is the R8 purple WE nav marker color.\
 The objective green color is `#60A226`. Woods is `#C21F4E`, Dauda is `#18935E`, Hackett is `#20558C`,Bishop is `#7A1A8E`.
 - Type: Color
 - Default: `#B36FF6`
 
-**UsePin**
+**UsePin**\
 Add a little white dot at the bottom of the nav marker.
 - Type: bool
 - Default: true
@@ -978,7 +978,7 @@ An event to violently shake the screen, similiar to some R8 levels.
   <summary><b>Fields (expand)</b></summary>
 <br>
 
-**Duration**
+**Duration**\
 How long to shake the screen for.
 - Fallback: `CameraShake`-nested (priority). General field (preferred).
 - Type: float
@@ -988,22 +988,22 @@ The distance from the local player position the camera will shake for.
 - Type: float
 - Default: 0.0
 
-**Amplitude**
+**Amplitude**\
 How intense the shake will be. Note that the intensity is affected by the screen shake in-game setting.
 - Type: float
 - Default: 0.0
 
-**Frequency**
+**Frequency**\
 How often the shake will occur during the Duration.
 - Type: float
 - Default: 0.0
 
-**Directional** 
+**Directional**\
 Relates to the direction in which someone is situated (IDK).
 - Type: bool
 - Default: true
 
-**WorldEventObjectFilter**
+**WorldEventObjectFilter**\
 - Alt. Name: SpecialText
 - Position Fallback: Position
   - If Position is zero and WorldEventObjectFilter is not empty, exists, and is enabled, then use the position of the world event object instead.
@@ -1035,22 +1035,22 @@ Note that this event only works for geomorphs that have the correct functional p
 
 Internally, after completing the portal scan two sets of events are executed: A DimensionWarpTeam event with a delay of 5 seconds to dimension 1, and any events in "EventsOnPortalWarp" (immediately).
 
-**Enabled**
+**Enabled**\
 If false, don't auto-start portal.
 - Type: bool
 - Default: true
 
-**TargetDimension**
+**TargetDimension**\
 By default, this is dimension 1.
 - Type: eDimensionIndex (enum)
 - Default: 1
 
-**TeleportDelay**
+**TeleportDelay**\
 Change the delay for the internal Type 8.
 - Type: float
 - Default: 5.0
 
-**PreventPortalWarpTeamEvent**
+**PreventPortalWarpTeamEvent**\
 If true, change the internal Type 8 to a Type 0 to do nothing. Use this field if you want more complex warping than the Type 8.
 
 </details>
@@ -1081,24 +1081,24 @@ Changing the success screen text only.
 
 as of the current version, success screens are not synced for late-join players.
 
-**SpecialText**
+**SpecialText**\
 Used for changing the success screen text.
 - Type: LocaleText
 - Default: 0
 
-**Type**
+**Type**\
 Event mode.
 - Type: ScreenType (enum)
 - AcceptedValues
   - SetSuccessScreeen
   - FlashFakeScreen
 
-**OverrideMusic**
+**OverrideMusic**\
 Change the music at the success screen. Plays the default music if 0.
 - Type: uint
 - Default 0
 
-**CustomSuccessScreen**
+**CustomSuccessScreen**\
 Accepts: 0 = Default, 1 = Resources Expended, 2 = Signal Lost, 3 = Stack Empty, or a prefab path string to a custom screen!
 - Type: WinScreen
 
@@ -1115,7 +1115,7 @@ For flashing a fake screen. It's super jank, and you can return everyone back to
   }
 }
 ```
-**FakeEndScreen**
+**FakeEndScreen**\
 Notable end screens: CMP_EXPEDITION_SUCCESS, CMP_EXPEDITION_FAIL
 - Type: eCM_MenuPage (enum)
 
@@ -1162,7 +1162,7 @@ Play and synchronize voice lines without needing a sound event!
 ```
 Displays subtitles two newlines at a time for the Duration.
 
-**Duration**
+**Duration**\
 How long the subtitle is displayed for.
 - Type: bool
 - Default: 4.0 (in vanilla)
@@ -1229,7 +1229,7 @@ Removing a MP: Set both `CustomSubObjectiveHeader` and `CustomSubObjective` to 0
 
 as of the current version, MPs persist through checkpoints and host migration. Late-join players won't be able to see older MPs.
 
-**Layer**
+**Layer**\
 Set which layer to show the MP for when IsLayerIndependent is false. The general Layer field will be used if the nested field(s) are 0.
 - Fallback: `MultiProgression`-nested (priority). General field (accepted).
 - Type: LG_LayerType (enum: byte)
@@ -1237,33 +1237,33 @@ Set which layer to show the MP for when IsLayerIndependent is false. The general
 **MultiProgression**
 - Type: List[WEE_SubObjectiveData]
 
-**CustomSubObjectiveHeader**
+**CustomSubObjectiveHeader**\
 Same as vanilla.
 - Type: LocaleText
 - Default: 0
 
-**CustomSubObjective**
+**CustomSubObjective**\
 Same as vanilla.
 - Type: LocaleText
 - Default: 0
 
-**Index**
+**Index**\
 REQUIRED! Used to keep track of active MPs. Is internally incremented by 100 to not interfere with vanilla.
 - Type: uint
 - Default: 0
 
-**Priority**
+**Priority**\
 Determines the order of elements in the lefthand side of the hud.\
 Example: The primary objective and its help text is `int.MaxValue`, a progression objective is 0, and custom sub objective is `int.MinValue`.
 - Type: int
 - Default: 1
 
-**IsLayerIndependent**
+**IsLayerIndependent**\
 If true, the MP will be visible in all layers. Otherwise, the MP will be visible until the local player exits from the specified layer.
 - Type: bool
 - Default: true
 
-**OverrideTag**
+**OverrideTag**\
 If 0, the tag will be PROGRESSION (localized). Otherwise it can be anything you fancy.\
 For localization purposes, the TextDB IDs for the different layer tags are: PROGRESSION `2804195192`, MAIN `1729980802`, SECONDARY `3356421220`, OVERLOAD `192007757`.
 - Type: LocaleText
@@ -1295,7 +1295,7 @@ Play any wave roar sound without spawning a wave.
   <summary><b>Fields (expand)</b></summary>
 <br>
 
-**RoarSound**
+**RoarSound**\
 The type of wave roar. Includes wave roars patched by [WaveRoarFix](https://thunderstore.io/c/gtfo/p/Amorously/WaveRoarFix/).
 - Type: WaveRoarSound (enum: byte)
 - Default: "Striker"
@@ -1312,7 +1312,7 @@ The type of wave roar. Includes wave roars patched by [WaveRoarFix](https://thun
   - Striker_Berserk
   - Shooter_Spread
 
-**RoarSize**
+**RoarSize**\
 The size, intensity, or strength of the wave roar.
 - Type: WaveRoarSize (enum: byte)
 - Default: "Small"
@@ -1321,7 +1321,7 @@ The size, intensity, or strength of the wave roar.
   - Medium 
   - Big
 
-**IsOutside**
+**IsOutside**\
 Applies an audio filter to the wave roar sound. In vanllia, this happens if the dimension is "Outside" (desert).
 - Type: bool
 - Default: false
@@ -1356,17 +1356,17 @@ Starting a new [Countdown](https://github.com/hirnukuono/AdvancedWardenObjective
 **CustomHud**
 - Alt. Name: CustomHudText
 
-**Enabled**
+**Enabled**\
 Show or hide the CustomHudText.
 - Type: bool
 - Default: true
 
-**TitleText**
+**TitleText**\
 The title/header text.
 - Alt. Name: Title
 - Type: LocaleText
 
-**BodyText**
+**BodyText**\
 The body text. Can be empty.
 - Alt. Name: Body
 - Type: LocaleText
@@ -1409,7 +1409,7 @@ Restoring from a checkpoint or host migration will terminate all SpecialHuds. La
 
 Why have different modes? Because the original event only had the StartTimer mode.
 
-**Duration** 
+**Duration**\
 Duration the timed SpecialHud is active.
 - Fallback: `SpecialHudTimer`-nested (priority). General field (preferred).
 - Type: float
@@ -1417,7 +1417,7 @@ Duration the timed SpecialHud is active.
 **SpecialHud**
 - Alt. Name: SpecialHudTimer
 
-**Type**
+**Type**\
 The mode of the SpecialHud. Note that stopping an active, indexed SpecialHud will not execute anymore of its events.\
 Unless someone asks for it, StopAll will not stop StartTimer'd SpecialHuds.
 - Type: SpecialHudType (enum: byte)
@@ -1429,16 +1429,16 @@ Unless someone asks for it, StopAll will not stop StartTimer'd SpecialHuds.
   - StopIndex: Stop an active SpecialHud at Index X.
   - StopAll: Stop all active, indexed SpecialHuds.
 
-**Index**
+**Index**\
 Required for every mode except for StartTimer! This is for backwards compatibility, because the original event did not have different modes or allow for stopping SpecialHudTimers.
 - Type: int
 - Default: 0
 
-**Message**
+**Message**\
 The custom text for the SpecialHud. For timed SpecialHuds, you may optionally include `[TIMER]` or `[PERCENT]` to show the timer element or progress percent.
 - Type: LocaleText
 
-**Style**
+**Style**\
 Changes the color and flashing text of Message and the progress bar.
 - Type: ePUIMessageStyle (enum)
 - Default: "Default"
@@ -1449,22 +1449,22 @@ Changes the color and flashing text of Message and the progress bar.
   - Warning
   - BioscanAlarm
 
-**Priority**
+**Priority**\
 In vanilla, multiple "SpecialHuds" can be active at one time and are displayed based on the highest priority: Reactor `-1`, ChainedPuzzles & Downed msg `0`, and Uplinks `10`.
 - Type: int
 - Default: -2
 
-**ShowTimeInProgressBar**
+**ShowTimeInProgressBar**\
 For timed SpecialHuds, reflect the time remaining in the progress bar.
 - Type: bool
 - Default: true
 
-**InvertProgress**
+**InvertProgress**\
 For timed SpecialHuds, the time and progress are inverted!
 - Type: bool
 - Default: false
 
-**EventsOnProgress**
+**EventsOnProgress**\
 Only works for timed SpecialHuds! Execute events based on the progress of the Duration. Events will only execute once.
 - Type: List[EventsOnTimerProgress]
 
@@ -1472,18 +1472,18 @@ Only works for timed SpecialHuds! Execute events based on the progress of the Du
   <summary>EventsOnTimerProgress</summary>
 <br>
 
-**Progress**
+**Progress**\
 Clamped range from 0.0 to 1.0.
 - Type: float
 
-**Events**
+**Events**\
 Events to execute at this point. Only executes once!
 - Type: List[WardenObjectiveEventData]
 
 </details>
 <br>
 
-**EventsOnDone**
+**EventsOnDone**\
 Only works for timed SpecialHuds! Events executed on timer completing.
 - Type: List[WardenObjectiveEventData]
 
@@ -1514,17 +1514,17 @@ An event to play player dialogue events regardless of the character or intensity
   <summary><b>Fields (expand)</b></summary>
 <br>
 
-**Duration**
+**Duration**\
 If not 0, this changes the duration of dialgue subtitles the default of 4 seconds.
 - Type: float
 - Default: 0.0
 
-**DialogueID**
+**DialogueID**\
 The ID of the PlayerDialogDataBlock to use.
 - Type: uint
 - Default: 0
 
-**Type**
+**Type**\
 The mode of ForcePlayerDialogue.
 - Type: DialogueType (enum: byte)
 - Default: "Closest"
@@ -1533,12 +1533,12 @@ The mode of ForcePlayerDialogue.
   - Specific: Use this specific character, if they have dialogue for the event.
   - Random: Use a random player in the lobby.
 
-**CharacterID**
+**CharacterID**\
 An integer that corresponds to each character: Woods `0`, Dauda `1`, Hackett `2`, Bishop `3`. Does not support [LobbyExpansion](thunderstore.io/c/gtfo/p/Cactus/LobbyExpansion/).
 - Type: int
 - Default: 0
 
-**IntensityState**
+**IntensityState**\
 Some voicelines will only play if the intensity state is X, whereas some change depending on the intensity state. You will have to look at the specific PlayerDialogDataBlock to determine this (good luck; have fun).
 - Type: PlayerIntensityState (enum: byte)
 - Default: "Exploration"
@@ -1548,7 +1548,7 @@ Some voicelines will only play if the intensity state is X, whereas some change 
   - Encounter: There are alerted enemies nearby.
   - Combat: Aggresive enemies have line of sight with the player.
 
-**WorldEventObjectFilter**
+**WorldEventObjectFilter**\
 - Alt. Name: SpecialText
 - Position Fallback: Position
   - If Position is zero and WorldEventObjectFilter is not empty, exists, and is enabled, then use the position of the world event object instead.
@@ -1623,12 +1623,12 @@ Note that as of the current version, logs added by this event persist through ch
 **SetTerminalLog**
 - Alt. Name: TerminalLog
 
-**TerminalIndex**
+**TerminalIndex**\
 Index of the terminal in the zone. Starts at 0.
 - Type: int
 - Default: 0
 
-**Type**
+**Type**\
 Mode of the SetTerminalLog event.
 - Type: LogEventType (enum: byte)
 - Default: "Add"
@@ -1637,23 +1637,23 @@ Mode of the SetTerminalLog event.
   - Remove: Remove a log from the terminal.
   - Move: Move a log from this terminal to another one.
 
-**TargetDimensionIndex/TargetLayer/TargetLocalIndex**
+**TargetDimensionIndex/TargetLayer/TargetLocalIndex**\
 Global index of the target terminal. Can be in a different zone.
 
-**TargetTerminalIndex**
+**TargetTerminalIndex**\
 Index of the terminal target. Starts at 0.
 - Type: int
 - Default: 0
 
-**FileName**
+**FileName**\
 REQUIRED! Same as vanilla: cannot already be present on the terminal and cannot be empty.
 - Type: string
 
-**FileContent**
+**FileContent**\
 Required to add! Same as vanilla: cannot already be present on the terminal and cannot be empty.
 - Type: LocaleText
 
-**FileContentOriginalLanguage**
+**FileContentOriginalLanguage**\
 Copy-pasted from vanilla. I believe this has to do with localization?
 - Type: Language
 - Default: 1
@@ -1671,22 +1671,22 @@ Copy-pasted from vanilla. I believe this has to do with localization?
   - Chinese_Traditional
   - Chinese_Simplified
 
-**AttachedAudioFile**
+**AttachedAudioFile**\
 Copy-pasted from vanilla. Used for playing audio with the log file.
 - Type: uint
 - Default: 0
 
-**AttachedAudioByteSize**
+**AttachedAudioByteSize**\
 Copy-pasted from vanilla. I believe this is just flavor text?
 - Type: int
 - Default: 0
 
-**PlayerDialogToTriggerAfterAudio**
+**PlayerDialogToTriggerAfterAudio**\
 Copy-pasted from vanilla. Used for triggering player dialogue after the audio (such as in R5).
 - Type: uint
 - Default: 0
 
-**EventsOnFileRead**
+**EventsOnFileRead**\
 Warden events to execute after the log file is opened. Events will only execute once!
 - Type: List[WardenObjectiveEventData]
 
@@ -1755,23 +1755,23 @@ Removing an item: Set the count to 0 to remove it.
   <summary><b>Fields (expand)</b></summary>
 <br>
 
-**Index**
+**Index**\
 REQUIRED! Used to keep track of PocketItems.
 - Type: int
 - Default: 0
 
-**Count**
+**Count**\
 Sets the current count of the PocketItem. Does not increase/decrease the count.\
 The general Count field will be used if the nested field(s) are 0.
 - Fallback: `ObjectiveItem`-nested (preferred, priority). General field (accepeted).
 - Type: int
 
-**IsOnTop**
+**IsOnTop**\
 Determines whether to add the PocketItem to the top or bottom of the objective items list.
 - Type: bool
 - Default: false
 
-**TagType**
+**TagType**\
 Mode for how the owner of the PocketItem is determined. 
 - PlayerTagType (enum: byte)
 - Default: "Custom"
@@ -1781,16 +1781,16 @@ Mode for how the owner of the PocketItem is determined.
   - Random: Randomly select a player.
   - Closest: Pick the closest player to the Position.
 
-**PlayerIndex**
+**PlayerIndex**\
 The name of the Xth player to join the lobby. Starts at 0. Note that if a PlayerIndex does not exist when the event executes, then nothing will happen.
 - Type: PlayerIndex (enum: byte)
 - Default: 0
 
-**CustomTag**
+**CustomTag**\
 Field to use a custom name for the owner. Note that if CustomTag is empty, then nothing will happen when the event executes.
 - Type: LocaleText
 
-**WorldEventObjectFilter**
+**WorldEventObjectFilter**\
 Unless someone asks for it, there is no nested Position or WorldEventObjectFilter fields, so the general fields will apply to all PocketItems.
 - Alt. Name: SpecialText
 - Position Fallback: Position
@@ -1890,137 +1890,137 @@ If Enabled is false, transition back to the original settings over Duration.
 These fields mimic DimensionDB's. The types `ValueBase` and `BoolBase` are identical and share the same functionality as the same types in [EEC](https://thunderstore.io/c/gtfo/p/hirnukuono/EEC_H/). By default, these fields are the string "Unchanged" and will use the current value of the corresponding fields in that dimension's DimensionDB.\
 Largely untested, but you might be able to change the dimension data for reality with this? It seems that some dimension data for reality is null until you warp to another dimension or outright just not referenced by EnvironmentStateManager at all. 
 
-**DimensionIndex**
+**DimensionIndex**\
 Required! Which dimension to run the event on.
 - Type: eDimensionIndex (enum)
 - Default: 0
 
-**Duration**
+**Duration**\
 How long the transition should be. Instant if 0.
 - Type: float
 - Default: 0
 
-**Enabled**
+**Enabled**\
 If false, revert back to the orignial settings over Duration.
 - Type: bool
 - Default: true
 
-**IsOutside**
+**IsOutside**\
 Enables the skybox and disables culling in the dimension.
 - Type: bool
 - Default: true
 
-**LightAzimuth**
+**LightAzimuth**\
 Position of the sun in 360 degrees. [This](https://en.wikipedia.org/wiki/Azimuth) might help explain it better.
 - Type: ValueBase (float)
 - Default: "Unchanged"
 
-**LightElevation**
+**LightElevation**\
 Sun elevation in 90 degrees.
 - Type: ValueBase (float)
 - Default: "Unchanged"
 
-**LightIntensity**
+**LightIntensity**\
 Sunlight intensity. 
 - Type: ValueBase (float)
 - Default: "Unchanged"
 
-**AmbientIntensity**
+**AmbientIntensity**\
 Ambient light intensity. 
 - Type: ValueBase (float)
 - Default: "Unchanged"
 
-**ReflectionsIntensity**
+**ReflectionsIntensity**\
 Global light reflection strength on the surface.
 - Type: ValueBase (float)
 - Default: "Unchanged"
 
-**GodrayRange**
+**GodrayRange**\
 How far godrays extend.
 - Type: ValueBase (float)
 - Default: "Unchanged"
 
-**GodrayExponent**
+**GodrayExponent**\
 Godray strength.
 - Type: ValueBase (float)
 - Default: "Unchanged"
 
-**AtmosphereData**
+**AtmosphereData**\
 AtmoshphereDB id to use for the dimension. Instantly transitions. If 0, uses the current AtmposhereDB for the dimension.
 - Type: uint
 - Default: 0
 
-**AtmoshpereDensity**
+**AtmoshpereDensity**\
 How thick the atmosphere is.
 - Type: ValueBase (float)
 - Default: "Unchanged"
 
-**Exposure**
+**Exposure**\
 Camera exposure. Makes the dimension feel more day or night. [This](https://en.wikipedia.org/wiki/Exposure_(photography)) might help explain it better.
 - Type: ValueBase (float)
 - Default: "Unchanged"
 
-**AerialScale**
+**AerialScale**\
 Gives the atmosphere a denser feel.
 - Type: ValueBase (float)
 - Default: "Unchanged"
 
-**MieScattering**
+**MieScattering**\
 Atmospheric particle density, similar to aerial.
 - Type: ValueBase (float)
 - Default: "Unchanged"
 
-**MieG**
+**MieG**\
 Gives atmosphere a softer look.
 - Type: ValueBase (float)
 - Default: "Unchanged"
 
-**MultipleScattering**
+**MultipleScattering**\
 Blend shadowed areas softer.
 - Type: ValueBase (float)
 - Default: "Unchanged"
 
-**CloudsData**
+**CloudsData**\
 CloudsDB id to use for the dimension. Instantly transitions. If 0, uses the current CloudsDB for the dimension.
 - Type: uint
 - Default: 0
 
-**CloudsCoverage**
+**CloudsCoverage**\
 How much of the sky is covered by clouds.
 - Type: ValueBase (float)
 - Default: "Unchanged"
 
-**CloudsDensity**
+**CloudsDensity**\
 How dense clouds are.
 - Type: ValueBase (float)
 - Default: "Unchanged"
 
-**CloudsSharpness**
+**CloudsSharpness**\
 Makes clouds sharper and not soft.
 - Type: ValueBase (float)
 - Default: "Unchanged"
 
-**CloudsShadowOpacity**
+**CloudsShadowOpacity**\
 Controls if sunlight can go through clouds.
 - Type: ValueBase (float)
 - Default: "Unchanged"
 
-**CloudsTimescale**
+**CloudsTimescale**\
 Controls cloud movement speed.
 - Type: ValueBase (float)
 - Default: "Unchanged"
 
-**CloudsCrawling**
+**CloudsCrawling**\
 Controls cloud edge crawl speed.
 - Type: ValueBase (float)
 - Default: "Unchanged"
 
-**CloudsFade**
+**CloudsFade**\
 Controls distance you can see clouds.
 - Type: ValueBase (float)
 - Default: "Unchanged"
 
-**Sandstorm**
+**Sandstorm**\
 Seems to affect the fog? Idrk. Instantly transitions.
 - Type: BoolBase
 - Default: "Unchanged"
@@ -2058,26 +2058,26 @@ Analogous RundownDB and DimensionDB. Unlike SetOutsideDimensionData, this event 
 <details>
   <summary><b>Fields (expand)</b></summary>
 
-**EnvironmentWetness**
+**EnvironmentWetness**\
 Gives everything a sheen as if soaking wet.
 - Type: ValueBase (float)
 - Default: "Unchanged"
 
-**UpdateColor**
+**UpdateColor**\
 Toggle to allow the dust color to be changed.
 - Type: bool
 - Default: false
 
-**DustColor**
+**DustColor**\
 Changes the color of dust particles.
 - Type: Color
 
-**DustAlphaBoost**
+**DustAlphaBoost**\
 Changes the strength and opacity of dust particles. Does nothing in reality.
 - Type: ValueBase (float)
 - Default: "Unchanged"
 
-**DustTurbulence**
+**DustTurbulence**\
 The intensity in which the dust particles move around.
 - Type: ValueBase (float)
 - Default: "Unchanged"
@@ -2098,6 +2098,7 @@ Any AWO event with SpecialBool set to truec can bypass this. Resets on level cle
 
 ## ResetOnApproachDoor
 An event to reset the EventsOnApproachDoor for a security door.
+- AllowArrayableGlobalIndex
 ```jsonc
 {
   "Type": 20028,
@@ -2107,3 +2108,51 @@ An event to reset the EventsOnApproachDoor for a security door.
 }
 ```
 I advise against executing this event on the same door that triggered it (e.g. EventsOnApproach), because *why*? It will most likely fail and do nothing.
+
+## FadeScreenInOut
+An event to fade in or fade out the screen, similiar to the R8E2 ending.
+```jsonc
+{
+  "Type": 20029,
+  "FadeScreen": {
+    "FadeColor": "black",
+    "CurveTimeStart": 0.0,
+    "CurveValueStart": 0.0,
+    "CurveTimeEnd": 1.0,
+    "CurveValueEnd": 1.0,
+    "FadeSpeed": 1.0
+  }
+}
+```
+As soon as the fade time is completed, the fade effect will disable.
+<details>
+  <summary><b>Fields (expand)</b></summary>
+
+This event uses a fade-in-and-out curve to animate the fade effect. 
+
+**FadeColor**\
+The color the fade effect will be.
+- Type: Color
+- Default: "black"
+
+**CurveTimeStart**\
+The start time for the ease curve.
+- Type: float
+
+**CurveValueStart**\
+The start value for the ease curve (0.0 - 1.0).
+- Type: float
+
+**CurveTimeEnd**\
+The end time for the ease curve.
+- Type: float
+
+**CurveValueEnd**\
+The end value for the ease curve (0.0 - 1.0).
+- Type: float
+
+**FadeSpeed**\
+How fast the fade effect will animate along the curve. 
+- Type: float
+
+</details>
