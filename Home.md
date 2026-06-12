@@ -154,25 +154,25 @@ Despite appearing similiar to vanilla events, AWO events have their own unique f
   <summary><b>Fields (expand)</b></summary>
 <br>
 
-**Type**
+**Type**\
 The type of AWO event.
 - Type: WEE_Type (enum)
 
-**Condition**
+**Condition**\
 As vanilla, a boolean variable to determine if an event may execute. *Note that AWO checks Conditions AFTER Delay.*
 - Type: Arrayable<WorldEventConditionPair>
 
-**ConditionIndex**
+**ConditionIndex**\
 If -1, don't use any conditons for this event. Cannot be greater than 15.
 - Type: int
 - Default: -1
 
-**IsTrue**
+**IsTrue**\
 This is the value the condition must be for the event to execute.
 - Type: bool
 - Default: false
 
-**Trigger**
+**Trigger**\
 *Use with caution!* Effects when an event will execute, such as in reactor startup or terminal command.
 - Type: eWardenObjectiveEventTrigger (enum)
 - Default: 0
@@ -182,91 +182,91 @@ This is the value the condition must be for the event to execute.
   - OnMid = 2
   - OnEnd = 3
 
-**ChainPuzzle**
+**ChainPuzzle**\
 Used in terminal commands and some events to spawn a chained puzzle. 
 - Type: uint
 - Default: 0
 
-**UseStaticBioscanPoints**
+**UseStaticBioscanPoints**\
 Related to ChainPuzzle for geomorphs which have scan aligns built in.
 - Type: bool
 - Default: false
 
-**DimensionIndex**
+**DimensionIndex**\
 Part of the global index... the dimension.
 Type: eDimensionIndex (enum)
 Default: 0
 
-**Layer**
+**Layer**\
 Part of the global index... the layer.
 - Type: LG_LayerType (enum: byte)
 - Default: 0
 
-**LocalIndex**
+**LocalIndex**\
 Part of the global index... the zone.
 - Type: eLocalZoneIndex (enum)
 - Default: 0
 
-**Position**
+**Position**\
 Used in some events... the global position. CConsole -> F2 is your friend.
 - Type: Vector3
 - Default: (0, 0, 0)
 
-**WardenIntel**
+**WardenIntel**\
 Display warden intel if not empty.
 - Type: LocaleText
 
-**SoundID**
+**SoundID**\
 Play a (global) sound event.
 - Type: uint
 - Default: 0
 
-**SoundSubtitle**
+**SoundSubtitle**\
 Show subtitles if there is a sound event.
 - Type: LocaleText
 
-**DialogueID**
+**DialogueID**\
 Play a player dialogue event.
 - Type: uint
 - Default: 0
 
-**Count**
+**Count**\
 Used in some events as a value to apply.
 - Type: int
 - Default: 0
 
-**Enabled**
+**Enabled**\
 Used in some events as a boolean. Default is true, which is different from vanilla!
 - Type: bool
 - Default: true
 
-**SpecialBool**
+**SpecialBool**\
 Used in some events in conjunction with [ClearWardenIntelQueue](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#clearwardenintelqueue) to bypass disabled warden intel, when true. 
 - Type: bool
 - Default: false
 
-**SpecialNumber**
+**SpecialNumber**\
 Used in some events as another value.
 - Type: int
 - Default: -1
 
-**SpecialText**
+**SpecialText**\
 Used in some events as text.
 - Type: LocaleText
 
-**WorldEventObjectFilter**
+**WorldEventObjectFilter**\
 Proxies SpecialText. Can be used in some events which also use Position. The world event object must exist in the level and be enabled.
 - Type: string
 
-**SubObjective**
+**SubObjective**\
 Legacy code. Should add a custom subobjective if DoUpdate is true? But it's recommended to use the vanilla event equivalent or [MultiProgression](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/AWO-Events-(20k)#spawnnavmarker) instead.
 - Type: WEE_SubObjectiveData
 
-**CustomSubObjectiveHeader/CustomSubObjective**
+**CustomSubObjectiveHeader/CustomSubObjective**\
 Same as vanilla, but type is LocaleText instead.
 - Type: LocaleText
 
-**Fog**
+**Fog**\
 Legacy code. Should change the fog if DoUpdate is true. But it's recommended to use the vanilla event equivalent instead.
 - Type: WEE_UpdateFogData
 
