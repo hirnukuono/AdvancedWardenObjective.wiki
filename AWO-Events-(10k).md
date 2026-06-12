@@ -13,7 +13,7 @@ An event to close security doors. Works best with normal security doors.
 ```
 Note that opening the door again will trigger any "EventsOnOpen". 
 
-**CleanUpEnemiesBehind**
+**CleanUpEnemiesBehind**\
 Recursively despawns enemies on the opposite side of the door from the host.
 - Type: bool
 - Default: true
@@ -38,7 +38,7 @@ If you run a door-related AWO event on any state-change event (e.g. EventsOnAppr
 </details>
 <br>
 
-**SpecialText**
+**SpecialText**\
 Add custom text to the locked door. The color of the normal door text is `#B2A151`.
 - Type: LocaleText
 
@@ -56,7 +56,7 @@ An event to change the interaction text for a security door.
 ```
 I advise against executing this event on the same door that triggered it (e.g. EventsOnApproach), it will most likely fail and do nothing.
 
-**SpecialText**
+**SpecialText**\
 Add custom text to the door, without having to lock it. The color of the normal door text is `#B2A151`.
 - Type: LocaleText
 
@@ -119,7 +119,7 @@ An event to jump to a different stage of a reactor startup.
   <summary><b>Fields (expand)</b></summary>
 <br>
 
-**State**
+**State**\
 New reactor state to change to.
 - Type: WaveState (enum)
 - Default: "Intro"
@@ -129,12 +129,12 @@ New reactor state to change to.
   - Verify
   - Idle
 
-**Wave**
+**Wave**\
 New wave index, starts from 1.
 - Type: int
 - Default: 1
 
-**Progress**
+**Progress**\
 New wave progress, from 0.0 ~ 1.0.
 - Type: float
 - Default: 0.0
@@ -196,27 +196,27 @@ Starting a new [Countdown](https://github.com/hirnukuono/AdvancedWardenObjective
   <summary><b>Fields (expand)</b></summary>
 <br>
 
-**Duration** 
+**Duration**\
 Can be greater than 60 minutes, unlike vanilla survival timer. Can also be 0.0.
 - Fallback: General field (preferred). `Countdown`-nested (priority). 
 - Type: float
 
-**CanShowHours**
+**CanShowHours**\
 Show the time in H:MM:SS if Duration > 60 minutes.
 - Type: bool
 - Default: true
 
-**TitleText**
+**TitleText**\
 Custom text for the title/header. Can be empty.
 - Alt. Name: TimerText
 - Type: LocaleText
 
-**TimerColor**
+**TimerColor**\
 Accepts most HTML colors or hex values.
 - Type: Color
 - Default: "red"
 
-**EventsOnProgress**
+**EventsOnProgress**\
 Execute events based on the progress of the original Duration. Events will only execute once.
 - Type: List[EventsOnTimerProgress]
 
@@ -224,18 +224,18 @@ Execute events based on the progress of the original Duration. Events will only 
   <summary>EventsOnTimerProgress</summary>
 <br>
 
-**Progress**
+**Progress**\
 Clamped range from 0.0 to 1.0.
 - Type: float
 
-**Events**
+**Events**\
 Events to execute at this point. Only executes once!
 - Type: List[WardenObjectiveEventData]
 
 </details>
 <br>
 
-**EventsOnDone**
+**EventsOnDone**\
 Events executed on timer completing.
 - Type: List[WardenObjectiveEventData]
 
@@ -307,7 +307,7 @@ An event to change the light settings of a zone mid-level.
   <summary><b>Fields (expand)</b></summary>
 <br>
 
-**Type**
+**Type**\
 Change lights mode.
 - Type: ModifierType (enum: byte)
 - Default: "RevertToOriginal"
@@ -316,17 +316,17 @@ Change lights mode.
   - SetZoneLightData: Lerp into the new light settings over the transition duration.
   - TransitionToOriginal: Lerp into the original light settings over the transition duration.
 
-**LightDataID** 
+**LightDataID**\
 LightSettingsDataBlock ID to change zone lights to.
 - Type: uint
 - Default: 0
 
-**TransitionDuration**
+**TransitionDuration**\
 Time to transition to new light settings.
 - Type: float
 - Default: 0.5
 
-**Seed**
+**Seed**\
 If Seed is 0, then it rolls a random number each time the event executes.
 - Type: int
 - Default: 0
@@ -345,7 +345,7 @@ An event to alert any sleeping enemies in a zone.
   "SpecialNumber": -1
 }
 ```
-**SpecialNumber**
+**SpecialNumber**\
 If -1, use all areas in zone. Otherwise use specific area (starts at 0).
 - Type: int
 - Default: -1
@@ -376,7 +376,7 @@ An event to either kill or despawn enemies in a zone.
   <summary><b>Fields (expand)</b></summary>
 <br>
 
-**Type**
+**Type**\
 Change cleanup mode.
 - Type: CleanUpType (enum)
 - Default: "Despawn"
@@ -384,35 +384,35 @@ Change cleanup mode.
   - Despawn
   - Kill
   
-**AreaIndex**
+**AreaIndex**\
 If -1, use all areas in zone. Otherwise use specific area (starts at 0).
 - Type: int
 - Default: -1
 
-**AreaBlacklist**
+**AreaBlacklist**\
 An array of areas to ignore when AreaIndex is -1. Example: the elevator room in Zone_0.
 - Type: int[]
 
-**IncludeHibernate**
+**IncludeHibernate**\
 Include sleeping enemies in cleanup.
 - Type: bool
 - Default: true
 
-**IncludeHibernate**
+**IncludeHibernate**\
 Include aggressive enemies in cleanup.
 - Type: bool
 - Default: true
 
-**IncludeScout**
+**IncludeScout**\
 Include scouts in cleanup.
 - Type: bool
 - Default: true
 
-**ExcludeEnemyID**
+**ExcludeEnemyID**\
 Exclude these enemy IDs in cleanup (blacklist).
 - Type: uint[]
 
-**IncludeOnlyID**
+**IncludeOnlyID**\
 Only cleanup these enemy IDs (whitelist).
 - Type: uint[]
 
@@ -454,36 +454,36 @@ Will attempt to spawn hibernates 3.5 meters from players, and 2.3 meters from ot
   <summary><b>Fields (expand)</b></summary>
 <br>
 
-**Enabled**
+**Enabled**\
 If Enabled is true after five failed attempts spawning a hibernate, cope and spawn enemy anyways.
 - Type: bool
 - Default: true
 
-**AreaIndex**
+**AreaIndex**\
 If -1, use all areas in zone. Otherwise use specific area (starts at 0). 
 - Type: int
 - Default: -1
 
-**AreaBlacklist**
+**AreaBlacklist**\
 An array of areas to ignore when AreaIndex is -1. Example: the elevator room in Zone_0.
 - Type: int[]
 
-**EnemyID**
+**EnemyID**\
 Enemy ID to spawn. Unless someone asks for it, there is neither a general field nor fallback for this.
 - Type: uint
 - Default: 0
 
-**Count**
+**Count**\
 Number of hibernates to spawn.
 - Fallback: `SpawnHibernates`-nested (priority). General field (preferred).
 - Type: int
 
-**Position**
+**Position**\
 Can be used when Count = 1, otherwise it's random. Must be on valid nav mesh.
 - Fallback: `SpawnHibernates`-nested (preferred, priority). General field (accepted).
 - Type: Vector3
 
-**Rotation**
+**Rotation**\
 Used when Count = 1, otherwise it's random.
 - Type: Vector3
 - Default: (0, 0, 0)
@@ -558,21 +558,21 @@ Biss,
 Buss
 ```
 
-**AreaIndex**
+**AreaIndex**\
 If -1, use all areas in zone. Otherwise use specific area (starts at 0).
 - Type: int
 - Default: -1
 
-**AreaBlacklist**
+**AreaBlacklist**\
 An array of areas to ignore when AreaIndex is -1. Example: the elevator room in Zone_0.
 - Type: int[]
 
-**Count**
+**Count**\
 Position for scout(s) to spawn at.
 - Fallback: `SpawnScouts`-nested (priority). General field (accepted).
 - Type: int
 
-**Position**
+**Position**\
 If used, must be on valid nav mesh.
 - Type: Vector3
 - Default: (0, 0, 0)
@@ -710,25 +710,25 @@ Note that as of the current version, commands added by this event persist throug
 **AddTerminalCommand**
 - Alt. Name: AddCommand
 
-**TerminalIndex**
+**TerminalIndex**\
 Index of the terminal in the zone. Starts at 0.
 - Type: int
 - Default: 0
 
-**Command**
+**Command**\
 Can't contain spaces or be empty.
 - Type: string
 
-**CommandNumber**
+**CommandNumber**\
 Is internally incremented by 50 to not overlap with the vanilla TERM_Command enum, which has an underlying type of a byte. So you should not exceed 205.
 - Type: int
 - Default: 6
 
-**CommandDesc**
+**CommandDesc**\
 Can be left empty.
 - Type: LocaleText
 
-**AutoIndentCommandDesc**
+**AutoIndentCommandDesc**\
 AWO did not previously indent the command description.
 - Type: bool
 - Default: false
@@ -736,17 +736,17 @@ AWO did not previously indent the command description.
 **PostCommandOutputs**
 - Type: List[TerminalOutput]
 
-**CommandsEvents**
+**CommandsEvents**\
 Has the same behavior and bugs as vanilla terminal command events with the ChainPuzzle field used.\
 Note that chained puzzles activated by this event may be incompatible with [ExtraChainedPuzzleCustomization](https://thunderstore.io/c/gtfo/p/Inas07/ExtraChainedPuzzleCustomization/).
 - Type: List[WardenObjectiveEventData]
 
-**ProgressWaitBeforeEvents**
+**ProgressWaitBeforeEvents**\
 AWO did not previously add the three second wait after inputting a terminal command.
 - Type: bool
 - Default: false
 
-**SpecialCommandRule**
+**SpecialCommandRule**\
 Repeatability of the terminal command. Same as vanilla.
 - Type: TERM_CommandRule (enum)
 - Default: "Normal"
@@ -783,22 +783,22 @@ Note that there may be some issues when hiding AWO-added commands (prefer deleti
 **HideTerminalCommand**
 - Alt. Name: HideCommand
 
-**TerminalIndex**
+**TerminalIndex**\
 Index of the terminal in the zone. Starts at 0.
 - Type: int
 - Default: 0
 
-**CommandEnum**
+**CommandEnum**\
 Use this field only for vanilla terminal commands. Is mutually exclusive with CommandNumber.
 - Type: TERM_Command (enum: byte)
 - Default: "None"
 
-**CommandNumber**
+**CommandNumber**\
 Is internally incremented by 50. Use this field only for AWO-added terminal commands. Is mutually exclusive with CommandEnum.
 - Type: int
 - Default: 0
 
-**DeleteCommand**
+**DeleteCommand**\
 Deletes the command from the terminal.
 - Type: bool
 - Default: false
@@ -830,17 +830,17 @@ An event to unhide commands on a terminal.
 **UnhideTerminalCommand**
 - Alt. Name: UnhideCommand
 
-**TerminalIndex**
+**TerminalIndex**\
 Index of the terminal in the zone. Starts at 0.
 - Type: int
 - Default: 0
 
-**CommandEnum**
+**CommandEnum**\
 Use this field only for vanilla terminal commands. Is mutually exclusive with CommandNumber.
 - Type: TERM_Command (enum: byte)
 - Default: "None"
 
-**CommandNumber**
+**CommandNumber**\
 Is internally incremented by 50. Use this field only for AWO-added terminal commands. Is mutually exclusive with CommandEnum.
 Type: int
 - Default: 0
@@ -869,7 +869,7 @@ If you run a door-related AWO event on any state-change event (e.g. EventsOnAppr
 </details>
 <br>
 
-**SpecialNumber**
+**SpecialNumber**\
 Use this field instead of ChainPuzzle when being used in a terminal command. Both fields cannot be used at the same time.
 - Type: int
 - Default: -1
@@ -897,19 +897,19 @@ Identical to how you would set up a blood door in your LevelLayout datablocks.
   <summary><b>Fields (expand)</b></summary>
 <br>
 
-**HasActiveEnemyWave**
+**HasActiveEnemyWave**\
 Sets up door as a blood door, or removes it from the door.
 - Type: bool
 
-**EnemyGroupInfrontOfDoor**
+**EnemyGroupInfrontOfDoor**\
 10cc typo moment. References an EnemyGroup datablock to spawn right behind the door.
 - Type: uint
 
-**EnemyGroupInArea**
+**EnemyGroupInArea**\
 References an EnemyGroup datablock to spawn further back into the area behind the door.
 - Type: uint
 
-**EnemyGroupsInArea**
+**EnemyGroupsInArea**\
 Determines how many times the EnemyGroupInArea should be spawned.
 - Type: int
 
@@ -936,38 +936,38 @@ An event to give resources to players.
   <summary><b>Fields (expand)</b></summary>
 <br>
 
-**Health**
+**Health**\
 Gives health, where 1.0 = 100% health.
 - Type: float
 
-**MainAmmo**
+**MainAmmo**\
 Gives ammo to the main weapon, where 1.0 = x5 ammo pack uses.
 - Type: float
 
-**SpecialAmmo**
+**SpecialAmmo**\
 Gives ammo to the special weapon, where 1.0 = x5 ammo pack uses.
 - Type: float
 
-**ToolAmmo**
+**ToolAmmo**\
 Gives ammo to the tool, where 1.0 = x5 tool pack uses.
 - Type: float
 
-**PlayerFilter**
+**PlayerFilter**\
 List of players to give resources to. Gets the Xth player to join the lobby to give resources to.
 - Type: List[PlayerIndex]
 - Default: [0, 1, 2, 3]
 
-**FullTeamOverflow**
+**FullTeamOverflow**\
 Useful if you're using GiveResource and want to support extended players from LobbyExpansion. Only works if the number of players in the lobby is at least five and the first four players are PlayerFilter.
 - Type: bool
 - Default: true
 
-**UseLocation**
+**UseLocation**\
 Give resources only if players are in the specified location.
 - Type: bool
 - Default: false
 
-**IncludeSupplyEfficiency**
+**IncludeSupplyEfficiency**\
 Applies player's respective booster effects for ammo and health gain (AmmoSupport and HealSupport).
 - Type: bool
 - Default: false
