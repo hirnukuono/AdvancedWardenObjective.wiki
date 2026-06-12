@@ -10,7 +10,7 @@ VEO checks if any of the supported events have populated, non-default fields for
   "DimensionIndex": 0
 }
 ```
-**DimensionIndex**
+**DimensionIndex**\
 Turn off all lights in the specified dimension, by default dimension 0.
 
 ## AllLightsOn
@@ -20,7 +20,7 @@ Turn off all lights in the specified dimension, by default dimension 0.
   "DimensionIndex": 0
 }
 ```
-**DimensionIndex**
+**DimensionIndex**\
 Turn on all lights in the specified dimension, by default dimension 0.
 
 ## PlaySound
@@ -35,7 +35,7 @@ Turn on all lights in the specified dimension, by default dimension 0.
   }
 }
 ```
-**Position**
+**Position**\
 If not default value, play non-global sounds from position.
 
 ## SpawnEnemyOnPoint
@@ -52,8 +52,8 @@ If not default value, play non-global sounds from position.
   "Enabled": false
 }
 ```
-**Position** 
+**Position**\
 If not default value, spawn enemies from position. Note: must be on, above, or below valid nav mesh to spawn.
 
-**Count**
+**Count**\
 Spawn X number of enemies, if not 0.
