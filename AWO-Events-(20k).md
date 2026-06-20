@@ -822,115 +822,128 @@ Hide or unhide the nav marker.
 - Type: bool
 - Default: true
 
-**WorldEventObjectFilter**\
+**WorldEventObjectFilter**
 - Alt. Name: SpecialText
 - Position Fallback: Position
   - If Position is zero and WorldEventObjectFilter is not empty, exists, and is enabled, then use the position of the world event object instead.
 - Type: string
 
 **Style**\
-The type of nav marker to spawn. There are a *lot* of styles. Note: NavMarkerOption is a [flag enum](https://learn.microsoft.com/en-us/dotnet/fundamentals/runtime-libraries/system-flagsattribute).
+The type of nav marker to spawn. There are a *lot* of styles.
 - Type: NavMarkerOption (enum: ulong)
 - Default: 10 (Waypoint | Distance)
 
 <details>
   <summary>Accepted Values (expand)</summary>
 
+Note: NavMarkerOption is a [flag enum](https://learn.microsoft.com/en-us/dotnet/fundamentals/runtime-libraries/system-flagsattribute) which is used to represent a boolean value, or combination of boolean values, as a single integer. Each boolean value as its own unique integer. As an easy example if you wanted to set a flag describing a food using the following values:
 ```
-Empty = 0uL
-Player = 1uL
-Waypoint = 2uL
-EdgeArrow = 4uL
-Distance = 8uL
-Title = 0x10uL
-Selection = 0x20uL
-Ping = 0x40uL
-Enemy = 0x80uL
-DroneDiscovery = 0x100uL
-LookAt = 0x200uL
-Ammo = 0x400uL
-Health = 0x800uL
-Loot = 0x1000uL
-Terminal = 0x2000uL
-Caution = 0x4000uL
-HSU = 0x8000uL
-Door = 0x10000uL
-PlayerInCompass = 0x20000uL
-Sign = 0x40000uL
-ResourceLocker = 0x80000uL
-ResourceBox = 0x100000uL
-Generator = 0x200000uL
-Disinfection = 0x400000uL
-CarryItem = 0x800000uL
-BulkheadMain = 0x1000000uL
-BulkheadSecondary = 0x2000000uL
-BulkheadThird = 0x4000000uL
-Consumables = 0x8000000uL
-ObjectivePickup = 0x10000000uL
-ToolRefill = 0x20000000uL
-SecurityDoor = 0x40000000uL
-BulkheadDoor = 0x80000000uL
-ApexDoor = 0x100000000uL
-BloodDoor = 0x200000000uL
-SecurityDoorCheckpoint = 0x400000000uL
-BulkheadDoorCheckpoint = 0x800000000uL
-ApexDoorCheckpoint = 0x1000000000uL
-BloodDoorCheckpoint = 0x2000000000uL
-BulkheadDC = 0x4000000000uL
-PlayerTitle = 0x11uL
-EdgeArrowTitle = 0x14uL
-EdgeArrowTitlePing = 0x54uL
-PlayerTitleDistance = 0x19uL
-WaypointTitle = 0x12uL
-WaypointTitleDistance = 0x1AuL
-WaypointTitleDistancePing = 0x5AuL
-WaypointPing = 0x42uL
-SelectionTitleDistance = 0x38uL
-LookatDistance = 0x208uL
-LookatTitleDistance = 0x218uL
-EnemyDistance = 0x88uL
-EnemyTitleDistance = 0x98uL
-AmmoDistance = 0x408uL
-AmmoTitleDistance = 0x418uL
-HealthDistance = 0x808uL
-HealthTitleDistance = 0x818uL
-LootDistance = 0x1008uL
-LootTitleDistance = 0x1018uL
-TerminalDistance = 0x2008uL
-TerminalTitleDistance = 0x2018uL
-CautionDistance = 0x4008uL
-CautionTitleDistance = 0x4018uL
-HSUDistance = 0x8008uL
-HSUTitleDistance = 0x8018uL
-DoorDistance = 0x10008uL
-DoorTitleDistance = 0x10018uL
-SignDistance = 0x40008uL
-SignTitleDistance = 0x40018uL
-ResourceLockerDistance = 0x80008uL
-ResourceLockerTitleDistance = 0x80018uL
-ResourceBoxDistance = 0x100008uL
-ResourceBoxTitleDistance = 0x100018uL
-GeneratorDistance = 0x200008uL
-GeneratorTitleDistance = 0x200018uL
-DisinfectionDistance = 0x400008uL
-DisinfectionTitleDistance = 0x400018uL
-CarryItemDistance = 0x800008uL
-CarryItemTitleDistance = 0x800018uL
-BulkheadMainTitleDistance = 0x1000018uL
-BulkheadSecondaryTitleDistance = 0x2000018uL
-BulkheadThirdTitleDistance = 0x4000018uL
-ConsumableTitleDistance = 0x8000018uL
-ObjectivePickupDistance = 0x10000018uL
-ToolRefillDistance = 0x20000018uL
-SecurityDoorDistance = 0x40000018uL
-BulkheadDoorDistance = 0x80000018uL
-ApexDoorDistance = 0x100000018uL
-BloodDoorDistance = 0x200000018uL
-SecurityDoorCheckpointDistance = 0x400000018uL
-BulkheadDoorCheckpointDistance = 0x800000018uL
-ApexDoorCheckpointDistance = 0x1000000018uL
-BloodDoorCheckpointDistance = 0x2000000018uL
-BulkheadDCDistance = 0x4000000018uL
+1 - Hot
+2 - Cold
+4 - Spicy
+8 - Sour
+16 - Sweet
+32 - Bitter
+64 - Salty
+```
+You'd set the flag to be the combination of the values you want to be true. For example if a food was cold and sweet, the required values would be 2 + 16 which gives 18. If it were the inverse and you needed to set every other condition to be false, you would instead add 1 + 4 + 8 + 32 + 64 and set the flag as 109. 
+
+The default value for the Style field in the event is 2 + 8 which gives 10, combining the waypoint and distance styles. If you need only one style (example: "CautionDistance") then you may use the string name instead of the integer, same as normal enums.
+```
+Empty = 0
+Player = 1
+Waypoint = 2
+EdgeArrow = 4
+Distance = 8
+Title = 16
+Selection = 32
+Ping = 64
+Enemy = 128
+DroneDiscovery = 256
+LookAt = 512
+Ammo = 1024
+Health = 2048
+Loot = 4096
+Terminal = 8192
+Caution = 16384
+HSU = 32768
+Door = 65536
+PlayerInCompass = 131072
+Sign = 262144
+ResourceLocker = 524288
+ResourceBox = 1048576
+Generator = 2097152
+Disinfection = 4194304
+CarryItem = 8388608
+BulkheadMain = 16777216
+BulkheadSecondary = 33554432
+BulkheadThird = 67108864
+Consumables = 134217728
+ObjectivePickup = 268435456
+ToolRefill = 536870912
+SecurityDoor = 1073741824
+BulkheadDoor = 2147483648
+ApexDoor = 4294967296
+BloodDoor = 8589934592
+SecurityDoorCheckpoint = 17179869184
+BulkheadDoorCheckpoint = 34359738368
+ApexDoorCheckpoint = 68719476736
+BloodDoorCheckpoint = 137438953472
+BulkheadDC = 274877906944
+PlayerTitle = 17
+EdgeArrowTitle = 20
+EdgeArrowTitlePing = 84
+PlayerTitleDistance = 25
+WaypointTitle = 18
+WaypointTitleDistance = 26
+WaypointTitleDistancePing = 90
+WaypointPing = 66
+SelectionTitleDistance = 56
+LookatDistance = 520
+LookatTitleDistance = 536
+EnemyDistance = 136
+EnemyTitleDistance = 152
+AmmoDistance = 1032
+AmmoTitleDistance = 1048
+HealthDistance = 2056
+HealthTitleDistance = 2072
+LootDistance = 4104
+LootTitleDistance = 4120
+TerminalDistance = 8200
+TerminalTitleDistance = 8216
+CautionDistance = 16392
+CautionTitleDistance = 16408
+HSUDistance = 32776
+HSUTitleDistance = 32792
+DoorDistance = 65544
+DoorTitleDistance = 65560
+SignDistance = 262152
+SignTitleDistance = 262168
+ResourceLockerDistance = 524296
+ResourceLockerTitleDistance = 524312
+ResourceBoxDistance = 1048584
+ResourceBoxTitleDistance = 1048600
+GeneratorDistance = 2097160
+GeneratorTitleDistance = 2097176
+DisinfectionDistance = 4194312
+DisinfectionTitleDistance = 4194328
+CarryItemDistance = 8388616
+CarryItemTitleDistance = 8388632
+BulkheadMainTitleDistance = 16777240
+BulkheadSecondaryTitleDistance = 33554456
+BulkheadThirdTitleDistance = 67108888
+ConsumableTitleDistance = 134217752
+ObjectivePickupDistance = 268435480
+ToolRefillDistance = 536870936
+SecurityDoorDistance = 1073741848
+BulkheadDoorDistance = 2147483672
+ApexDoorDistance = 4294967320
+BloodDoorDistance = 8589934616
+SecurityDoorCheckpointDistance = 17179869208
+BulkheadDoorCheckpointDistance = 34359738392
+ApexDoorCheckpointDistance = 68719476760
+BloodDoorCheckpointDistance = 137438953496
+BulkheadDCDistance = 274877906968
 ```
 
 </details>
@@ -942,7 +955,7 @@ Custom text in the nav marker. Only shown depending on the style.
 
 **Color**\
 Accepts most HTML colors or hex values. Default is the R8 purple WE nav marker color.\
-The objective green color is `#60A226`. Woods is `#C21F4E`, Dauda is `#18935E`, Hackett is `#20558C`,Bishop is `#7A1A8E`.
+The objective green color is `#60A226`. Woods is `#C21F4E`, Dauda is `#18935E`, Hackett is `#20558C`, Bishop is `#7A1A8E`.
 - Type: Color
 - Default: `#B36FF6`
 
