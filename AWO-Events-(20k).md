@@ -836,7 +836,7 @@ The type of nav marker to spawn. There are a *lot* of styles.
 <details>
   <summary>Accepted Values (expand)</summary>
 
-Note: NavMarkerOption is a [flag enum](https://learn.microsoft.com/en-us/dotnet/fundamentals/runtime-libraries/system-flagsattribute) which is used to represent a boolean value, or combination of boolean values, as a single integer. Each boolean value as its own unique integer. As an easy example if you wanted to set a flag describing a food using the following values:
+Note: NavMarkerOption is a [flag enum](https://learn.microsoft.com/en-us/dotnet/fundamentals/runtime-libraries/system-flagsattribute) which is used to represent a boolean value, or combination of boolean values, as a single integer. Each boolean value has its own unique integer. As an easy example if you wanted to set a flag describing a food using the following values:
 ```
 1 - Hot
 2 - Cold
@@ -846,9 +846,9 @@ Note: NavMarkerOption is a [flag enum](https://learn.microsoft.com/en-us/dotnet/
 32 - Bitter
 64 - Salty
 ```
-You'd set the flag to be the combination of the values you want to be true. For example if a food was cold and sweet, the required values would be 2 + 16 which gives 18. If it were the inverse and you needed to set every other condition to be false, you would instead add 1 + 4 + 8 + 32 + 64 and set the flag as 109. 
+You'd set the flag to be the combination of the values you want to be true. For example if a food was cold and sweet, the required values would be 2 + 16 which gives 18. If it were the inverse and you needed to set every other condition to be true, you would instead add 1 + 4 + 8 + 32 + 64 and set the flag as 109. 
 
-The default value for the Style field in the event is 2 + 8 which gives 10, combining the waypoint and distance styles. If you need only one style (example: "CautionDistance") then you may use the string name instead of the integer, same as normal enums.
+The default value for the Style field in the event is 2 + 8 which gives 10, combining the waypoint and distance styles. If you need only one style (example: "CautionDistance") then you may use the string name instead of the integer, same as normal enums. Make sure the value isn’t larger than a 64 bit integer. You should also be able to use hex.
 ```
 Empty = 0
 Player = 1
