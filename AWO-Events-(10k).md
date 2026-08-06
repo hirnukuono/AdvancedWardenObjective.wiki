@@ -434,6 +434,9 @@ An event to spawn hibernating enemies in a zone.
     "AreaIndex": -1,
     "AreaBlacklist": [], 
     "EnemyID": 0,    
+    "PlacementRandomWeight": 0.25,
+    "PlacementScore": 1.0,
+    "ResetPlacementInfo": false,
     "Position": {
       "x": 0.0,
       "y": 0.0,
@@ -448,14 +451,18 @@ An event to spawn hibernating enemies in a zone.
   "WorldEventObjectFilter": ""
 }
 ```
-Will attempt to spawn hibernates 3.5 meters from players, and 2.3 meters from other enemies.
+Now uses the same placement logic as vanilla. This gives a few benefits:
+- Enemies will spawn away from walls and objects far more consistently.
+- Enemies spawning on boxes is much rarer if not impossible.
+- Spawn locations will not conflict with vanilla spawns (until space runs out).
 
 <details>
   <summary><b>Fields (expand)</b></summary>
-<br>
+
+Note: Will attempt to spawn enemies at least 3.5 meters away from players in the same area. Only 100 spawn locations are stored per-area in a circular array. If more than 100 hibernates spawn in an area, it will cycle back to the beginning and spawn enemies on top of each other. 
 
 **Enabled**\
-If Enabled is true after five failed attempts spawning a hibernate, cope and spawn enemy anyways.
+If Enabled is true after ten failed attempts spawning a hibernate, cope and spawn the enemy anyways.
 - Type: bool
 - Default: true
 
@@ -477,6 +484,21 @@ Enemy ID to spawn. Unless someone asks for it, there is neither a general field 
 Number of hibernates to spawn.
 - Fallback: `SpawnHibernates`-nested (priority). General field (preferred).
 - Type: int
+
+**PlacementRandomWeight**\
+Determines how much randomness contributes to the "available room" an area has when finding a spawn area. At 0, it prioritizes the most "empty" area. At 1, it picks among areas with equal chance.
+- Type: float
+- Default: 0.25
+
+**PlacementScore**\
+Determines how much "room" each enemy spawn takes up in the area they're placed in.
+- Type: float
+- Default: 1.0
+
+**ResetPlacementInfo**\
+Resets the internal position cycle back to the start. Can be used if you are replacing previous spawns and duplicates with them don't matter, such as when the players have not reached the target area(s).
+- Type: bool
+- Default: false
 
 **Position**\
 Can be used when Count = 1, otherwise it's random. Must be on valid nav mesh.
