@@ -493,7 +493,7 @@ Determines how much randomness contributes to the "available room" an area has w
 **PlacementScore**\
 Determines how much "room" each enemy spawn takes up in the area they're placed in.
 - Type: float
-- Default: 1.0
+- Default: 3.0
 
 **ResetPlacementInfo**\
 Resets the internal position cycle back to the start. Can be used if you are replacing previous spawns and duplicates with them don't matter, such as when the players have not reached the target area(s).
