@@ -435,7 +435,7 @@ An event to spawn hibernating enemies in a zone.
     "AreaBlacklist": [], 
     "EnemyID": 0,    
     "PlacementRandomWeight": 0.25,
-    "PlacementScore": 1.0,
+    "PlacementScore": 3.0,
     "ResetPlacementInfo": false,
     "Position": {
       "x": 0.0,
