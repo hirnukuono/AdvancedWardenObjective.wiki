@@ -1,4 +1,4 @@
-This feature allows you to retrieve the 1-3 digit randomly-assigned serial number for any item in the game that can be queried on a terminal. Additionally, you can extract the formatted zone alias number for zones in any dimension and layer. Enable Verbose logging in the config to see a list of every item TSL found in the level.
+This feature allows you to retrieve the 1-3 digit randomly-assigned serial number for any item in the game that can be queried on a terminal. Additionally, you can extract the uplink address and formatted zone alias number for terminals and zones in any dimension or layer. Enable Verbose logging in the config to see a list of every item TSL found in the level.
 
 ## How To Use
 In any text that is formatted by the game, such as the objective, subobjective, custom subobjectives, and warden intel, add the regex tag(s) for the items/zones you want to be inserted. Similar to how you would use the vanilla regex tags (internally referred to as text fragments) like `[SPECIAL_COMMAND]` or `[EXTRACTION_ZONE]`. TSL also works in security door text, terminal text, and in most AWO events which accept a text field.
@@ -40,21 +40,28 @@ Here is one more example. This time we want the first terminal in dimension inde
   ]
 }
 ```
+
+### Misc
+- Zone alias format: `[ZONE_0_0_0]`
+- Uplink address format (EOS & IPv6 supported): `[UPLINK_0_0_0_0]` same as the terminal format `[TERMINAL_0_0_0_0]`
+- Reads terminal command help text and post-output text.
+
 ![TSL_MP](https://github.com/user-attachments/assets/1267eb2b-1efb-4524-b847-0a5eac180be6)
 ![TSL_term](https://github.com/user-attachments/assets/97c30b0f-7c2e-4356-936d-40f0e575647c)
 
 ## How to use in your plugin
-Make a call to `AWO.Modules.TSL.SerialLookupManager.ParseTextFragments(string input)`. If you don't want to directly reference the AWO assembly in your plugin, you can access it through GTFO.API.InteropAPI! 
+Make a call to `AWO.Modules.TSL.SerialLookupManager.ParseTextFragments(string input)`. If you don't want to directly reference the AWO assembly in your plugin, you can access it through GTFO.API.InteropAPI:
 ```c#
 string input = "Go to [ZONE_0_1_2]";
 string? str = InteropAPI.Call("TSL.ParseTextFragments", input);
 ```
-This will return null if [`InteropAPI`](https://github.com/GTFO-Modding/GTFO-API/blob/cd77914af9eee3a5d9106a4128c5fa3bc02d7ec0/GTFO-API/API/InteropAPI.cs) doesn't have the call registered, the same string if TSL found no regex tags or a new parsed string if there were any. Note that TSL is not initialized until on build done. `LG_SecurityDoor_Locks` are parsed on enter level.
+This will return null if [`InteropAPI`](https://github.com/GTFO-Modding/GTFO-API/blob/cd77914af9eee3a5d9106a4128c5fa3bc02d7ec0/GTFO-API/API/InteropAPI.cs) doesn't have the call registered, the same string if TSL found no regex tags, or a new parsed string if there were any. Note that TSL is not initialized until after on build done. `LG_SecurityDoor_Locks` and terminal text are parsed on enter level.
 
 ## Important Note
 - TSL references the original spawn location, regardless of if the item is moved to a different location. It does not update mid-level.
+- TSL is setup after `GTFO.API.LevelAPI.OnBuildDone` in `AmorLib.Events.LevelEvents.OnBuildDoneLate`. 
 - Custom items are supported. See [TerminalQueryAPI](https://thunderstore.io/c/gtfo/p/JarheadHME/TerminalQueryAPI/) for more info.
-- You can prefix the dimension/layer/zone as long as it doesn't have any underscores or numbers.
+- You can prefix the dimension/layer/zone as long as the prefix doesn't have any underscores or numbers.
 - Most multi-word terminal items are also accepted.
 - Some items do not have serial numbers. For example: the MWP and HSU activator machines. These items are not implicitly supported by TSL, but can be modified to become compatible.
 
