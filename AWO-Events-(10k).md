@@ -353,7 +353,7 @@ If -1, use all areas in zone. Otherwise use specific area (starts at 0).
 ## CleanupEnemiesInZone
 An event to either kill or despawn enemies in a zone.
 - AllowArrayableGlobalIndex
-- Arrayable<WEE_CleanupEnemiesData>
+- [WEE_CleanupEnemiesData]
 ```jsonc
 {
   "Type": 10018, // CleanupEnemiesInZone
@@ -421,7 +421,7 @@ Only cleanup these enemy IDs (whitelist).
 ## SpawnHibernateInZone
 An event to spawn hibernating enemies in a zone.
 - AllowArrayableGlobalIndex
-- Arrayable<WEE_SpawnHibernateData>
+- [WEE_SpawnHibernateData]
 ```jsonc
 {
   "Type": 10019, // SpawnHibernateInZone
@@ -446,7 +446,8 @@ An event to spawn hibernating enemies in a zone.
       "x": 0.0,
       "y": 0.0,
       "z": 0.0
-    }
+    },
+    "RandomizeRotation": false
   },
   "WorldEventObjectFilter": ""
 }
@@ -506,9 +507,14 @@ Can be used when Count = 1, otherwise it's random. Must be on valid nav mesh.
 - Type: Vector3
 
 **Rotation**\
-Used when Count = 1, otherwise it's random.
+Used when Count = 1. If Count > 1, then this field is ignored and the enemy rotation is random.
 - Type: Vector3
 - Default: (0, 0, 0)
+
+**RandomizeRotation**\
+If Count = 1 and this field is true, then the Rotation field above is ignored and the enemy rotation is random.
+- Type: bool
+- Default: false
 
 **WorldEventObjectFilter**
 - Alt. Name: SpecialText
@@ -521,7 +527,7 @@ Used when Count = 1, otherwise it's random.
 ## SpawnScoutInZone
 An event to spawn scouts in a zone.
 - AllowArrayableGlobalIndex
-- Arrayable<WEE_SpawnScoutData>
+- Arrayable[WEE_SpawnScoutData]
 ```jsonc
 {
   "Type": 10020, // SpawnScoutInZone
@@ -703,7 +709,7 @@ MAX_COUNT = 44
 ## AddTerminalCommand
 Add commands to a terminal mid-level. Enables adding more than five commands to a terminal!
 - AllowArrayableGlobalIndex
-- Arrayable<WEE_AddTerminalCommand>
+- Arrayable[WEE_AddTerminalCommand]
 ```jsonc
 {
   "Type": 10024, // AddTerminalCommand
@@ -782,7 +788,7 @@ Repeatability of the terminal command. Same as vanilla.
 ## HideTerminalCommand
 Hide or delete commands, similiar to the vanilla event.
 - AllowArrayableGlobalIndex
-- Arrayable<WEE_HideTerminalCommand>
+- Arrayable[WEE_HideTerminalCommand]
 ```jsonc
 {
   "Type": 10025, // HideTerminalCommand
@@ -830,7 +836,7 @@ Deletes the command from the terminal.
 ## UnhideTerminalCommand
 An event to unhide commands on a terminal.
 - AllowArrayableGlobalIndex
-- Arrayable<WEE_UnhideTerminalCommand>
+- [WEE_UnhideTerminalCommand]
 ```jsonc
 {
   "Type": 10026, // UnhideTerminalCommand
