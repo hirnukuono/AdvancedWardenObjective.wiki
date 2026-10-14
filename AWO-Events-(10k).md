@@ -995,3 +995,29 @@ Applies player's respective booster effects for ammo and health gain (AmmoSuppor
 - Default: false
 
 </details>
+
+## ForceResetChainPuzzle
+An event to reset chained puzzles, removing all scan progress and requiring them to be completed again. Positions do not change.
+```jsonc
+{
+  "Type": 10030, // ForceResetChainPuzzle
+  "ChainPuzzle": 0,  
+  "DimensionIndex": 0,
+  "Layer": 0,
+  "LocalIndex": 0,
+  "Enabled": true,
+  "SpecialNumber": -1
+}
+```
+When resetting a security door alarm, use DimensionIndex/Layer/LocalIndex. When resetting a chained puzzle, elsewhere, use ChainPuzzle/SpecialNumber.\
+When ChainPuzzle or SpecialNumber are used, this event only completes the first active, matching chained puzzle (FIFO). For example, if two chained puzzles with ID 4 are active, then the first scan that was activated will be the one that is completed.
+
+**Enabled**\
+If the chained puzzle are currently active and Enabled is true, resets back to the first scan and remains active. Otherwise, all scans are reset and shut off completely. Persistent/Error alarms are not disabled if the puzzle is shut off in this way and may be triggered again.
+- Type: bool
+- Default: true
+
+**SpecialNumber**\
+Use this field instead of ChainPuzzle when being used in a terminal command. Both fields cannot be used at the same time.
+- Type: int
+- Default: -1
