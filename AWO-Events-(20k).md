@@ -1,12 +1,19 @@
 # Amor's Events
 ## NestedEvent
 Extremely useful for organization, multi-conditioned events, and checking a condition (for vanilla events) after a delay.\
-Execute all events without any randomization.
+Execute all events without any randomization. Either format is accepted.
+```jsonc
+{
+  "Type": 20000, // NestedEvent
+  "Events": []
+}
+```
 ```jsonc
 {
   "Type": 20000, // NestedEvent
   "NestedEvent": {
     "Type": "ActivateAll",
+    "PlayerFilter": [],
     "EventsToActivate": []
   }
 }
@@ -25,6 +32,11 @@ Change nested event mode.
   - RandomAny: Randomly select events.
   - RandomWeighted: Randomly select weighted groups of events.
 
+**PlayerFilter**\
+Restricts the NestedEvent to execute only when the number of players is above a minimum value or within a range. If set to a single value, there must be at least that many players in the lobby for the event to run. If set to a range of two values (`[min, max]`), there must be at least as many players as the first value and no more players than the second value.
+- Type: Arrayable[int]
+- Default: 0
+
 **EventsToActivate**\
 List of events to execute.
 - Type: List[WardenObjectiveEventData]
@@ -41,6 +53,7 @@ Randomly execute events in a uniform fashion: each event has an equal chance of 
     "Type": "RandomAny", 
     "MaxRandomEvents": 1,
     "AllowRepeatsInRandom": false,
+    "PlayerFilter": [],
     "EventsToActivate": []
   }
 }
@@ -69,6 +82,11 @@ Allow events to be rerolled after being selected.
 - Type: bool
 - Default false
 
+**PlayerFilter**\
+Restricts the NestedEvent to execute only when the number of players is above a minimum value or within a range. If set to a single value, there must be at least that many players in the lobby for the event to run. If set to a range of two values (`[min, max]`), there must be at least as many players as the first value and no more players than the second value.
+- Type: Arrayable[int]
+- Default: 0
+
 **EventsToActivate**\
 List of events to randomly execute.
 - Type: List[WardenObjectiveEventData]
@@ -85,6 +103,7 @@ Randomly execute groups of events in a weighted fashion. It's easier to visualiz
     "Type": "RandomWeighted",
     "MaxRandomEvents": 1, 
     "AllowRepeatsInRandom": false,
+    "PlayerFilter": [],
     "EventsToActivate": [],
     "WheelOfEvents": [
       {
@@ -121,6 +140,11 @@ Amount of times to spin the wheel.
 If false, remove groups from the wheel after selection. (See RepeatCount and IsInfinite, otherwise.)
 - Type: bool
 - Default false
+
+**PlayerFilter**\
+Restricts the NestedEvent to execute only when the number of players is above a minimum value or within a range. If set to a single value, there must be at least that many players in the lobby for the event to run. If set to a range of two values (`[min, max]`), there must be at least as many players as the first value and no more players than the second value.
+- Type: Arrayable[int]
+- Default: 0
 
 **EventsToActivate**\
 Events here can still be executed! Events with Trigger 0/1 (None/OnStart) will run first before any wheel spins, 2 (OnMid) after each wheel spin, and 3 (OnEnd) after wheel is done spinning.
@@ -204,7 +228,7 @@ An event to stop an active event loop.
 }
 ```
 
-**Count**\ 
+**Count**\
 Stop the specified EventLoop index. If -1, stop all event loops.
 - Type: int
 - Default: 0
@@ -235,6 +259,12 @@ This version enables more than four player warps, multiple dimensions in one eve
     "WarpBigPickups": true,
     "SendBigPickupsToHost": false,
     "FullTeamOverflow": false,
+    "FromLocation": {
+        "Enabled": false,
+        "DimensionIndex": 0,
+        "Layer": 0,
+        "LocalIndex": 0
+    },
     "TPData": [
       {
         "PlayerIndex": 0,
@@ -307,6 +337,20 @@ Send all big pickups to the host instead. The same conditions for WarpBigPickups
 Useful if you're using TeleportPlayer for a full warp but want to support extended players from [LobbyExpansion](https://thunderstore.io/c/gtfo/p/Cactus/LobbyExpansion/). Only works if the number of players in the lobby is at least five, there are four TeleportDatas, and there are no TeleportDatas for extended player indices.
 - Type: bool
 - Default: false
+
+**FromLocation**\
+If enabled, only teleports players found in the specified zone(s). TPData's PlayerIndex is changed to be the Xth player in the specified zone(s), in lobby join order.
+- Type: FromLocationData
+
+**Enabled**\
+Whether to enable or disable the FromLocation filter.
+- Type: bool
+- Default: false
+
+**DimensionIndex/Layer/LocalIndex**\
+Which global index(s) FromLocation will search. Can be lists to search multiple zones.
+- Type: Arrayable[eDimensionIndex/LG_LayerType/eLocalZoneIndex] (enums)
+- Default: Reality/MainLayer/Zone_0 (0/0/0)
 
 **TPData**\
 List of warp data for specific players. Can be greater than 4.
@@ -771,7 +815,7 @@ Use this field instead of ChainPuzzle when being used in a terminal command. Bot
 ## SpawnNavMarker
 An event to spawn nav markers such as the purple ones used in R8.
 - AllowArrayableGlobalIndex
-- Arrayable<WEE_NavMarkerData>
+- Arrayable[WEE_NavMarkerData]
 ```jsonc
 {
   "Type": 20010, // SpawnNavMarker
@@ -1189,7 +1233,6 @@ An epic alternative to the UpdateCustomSubObjective (Type 11) event!
 ![mps in my b4](https://github.com/user-attachments/assets/1997f657-e707-4ee3-8bcc-dd4a0767dc08)
 
 </details>
-<br>
 
 Adding a new MP. Can define as many at one time as desired.
 ```jsonc
@@ -1572,7 +1615,7 @@ Some voicelines will only play if the intensity state is X, whereas some change 
 ## SetTerminalLog
 An event to add logs to a terminal. These logs can also execute events.
 - AllowArrayableGlobalIndex
-- Arrayable<WEE_SetTerminalLog>
+- Arrayable[WEE_SetTerminalLog]
 
 Adding a log file.
 ```jsonc
@@ -1714,7 +1757,6 @@ An event to add custom (fake) objective items to the hud.
 ![john fortnite](https://github.com/user-attachments/assets/306aa03a-ef12-4de3-8f69-2beb8461c6ce)
 
 </details>
-<br>
 
 Add new PocketItems to the hud. Can define as many at one time as desired.
 ```jsonc
@@ -1837,7 +1879,6 @@ An event to apply an effect similiar to [SetBlackoutEnabled](https://github.com/
   "Enabled": true
 }
 ```
-Note that there's a small bug I'm too lazy to fix where in some circumstances with DoInteractWeakDoorsInZone the weakdoor buttons can become interactable again. For now, rerun this event afterwards to fix it.
 
 ## PickupSentries
 An event to pickup all placed sentry guns.
